@@ -39,8 +39,8 @@ the Week 2 database work.
 
 ## Demo logins
 
-| Role | Email | Password |
-| --- | --- | --- |
+| Role  | Email                  | Password            |
+| ----- | ---------------------- | ------------------- |
 | Admin | `admin@barangay.local` | `BarangayDemo2026!` |
 | Staff | `staff@barangay.local` | `BarangayDemo2026!` |
 
@@ -81,15 +81,3 @@ php artisan migrate:fresh --seed
 Visit `/login`, sign in with the Admin and Staff demo accounts, and verify
 that registration creates a Staff account. Use SQLite in the test environment
 or your configured local MySQL database.
-
-## Team module handoff
-
-Course branch naming convention: `dev-member1-[Surname]`. Member 2 owns the
-household/resident module; Member 3 owns certificate requests. Their migrations
-should use the existing foreign keys and models, and all database access
-should use Eloquent. This local workspace task does not create branches, push,
-or open a pull request.
-
-Before final submission, add the group's section and member list, the final
-ERD image, module screenshots, each member's branch/module assignment, and the
-course-required documentation.
