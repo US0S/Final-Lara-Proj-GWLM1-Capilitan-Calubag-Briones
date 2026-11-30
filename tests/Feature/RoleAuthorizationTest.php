@@ -2,6 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Models\CertificateRequest;
+use App\Models\CertificateType;
+use App\Models\Household;
+use App\Models\Payment;
+use App\Models\Purok;
+use App\Models\Resident;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -17,11 +23,21 @@ class RoleAuthorizationTest extends TestCase
 
         $this->assertDatabaseCount('users', 10);
         $this->assertDatabaseCount('puroks', 10);
-        $this->assertDatabaseCount('households', 10);
-        $this->assertDatabaseCount('residents', 20);
+        $this->assertDatabaseCount('households', 200);
+        $this->assertDatabaseCount('residents', 600);
         $this->assertDatabaseCount('certificate_types', 10);
-        $this->assertDatabaseCount('certificate_requests', 10);
-        $this->assertDatabaseCount('payments', 10);
+        $this->assertDatabaseCount('certificate_requests', 100);
+        $this->assertDatabaseCount('payments', 70);
+        $this->assertSame(
+            1000,
+            User::query()->count()
+                + Purok::query()->count()
+                + Household::query()->count()
+                + Resident::query()->count()
+                + CertificateType::query()->count()
+                + CertificateRequest::query()->count()
+                + Payment::query()->count(),
+        );
         $this->assertDatabaseHas('users', [
             'email' => 'admin@barangay.local',
             'role' => 'admin',

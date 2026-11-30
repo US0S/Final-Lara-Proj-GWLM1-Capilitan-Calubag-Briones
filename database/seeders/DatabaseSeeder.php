@@ -101,13 +101,15 @@ class DatabaseSeeder extends Seeder
         ];
         $households = [];
 
-        foreach ($puroks as $index => $purok) {
+        for ($number = 1; $number <= 200; $number++) {
+            $purok = $puroks[intdiv($number - 1, 20)];
+
             $households[] = Household::query()->updateOrCreate(
-                ['household_code' => sprintf('HH-%03d', $index + 1)],
+                ['household_code' => sprintf('HH-%04d', $number)],
                 [
                     'purok_id' => $purok->id,
-                    'house_number' => (string) (10 + ($index * 2)),
-                    'street' => $streets[$index],
+                    'house_number' => (string) (10 + (($number - 1) % 40)),
+                    'street' => $streets[($number - 1) % count($streets)],
                 ],
             );
         }
@@ -121,54 +123,64 @@ class DatabaseSeeder extends Seeder
      */
     private function seedResidents(array $households): array
     {
-        $profiles = [
-            ['Mila', 'Santos', 'female', '1964-04-12', 'married', true, 'Vendor', 'Senior Citizen'],
-            ['Ramon', 'Santos', 'male', '1960-11-03', 'married', true, 'Driver', null],
-            ['Lorna', 'Reyes', 'female', '1987-02-15', 'married', true, 'Teacher', null],
-            ['Mario', 'Reyes', 'male', '1985-09-20', 'married', true, 'Carpenter', null],
-            ['Nena', 'Dela Cruz', 'female', '1958-07-07', 'widowed', true, 'Retired', 'Senior Citizen'],
-            ['Paolo', 'Dela Cruz', 'male', '2001-01-19', 'single', false, 'Student', null],
-            ['Rita', 'Mendoza', 'female', '1993-06-22', 'single', true, 'Clerk', null],
-            ['Samuel', 'Mendoza', 'male', '1990-12-01', 'married', true, 'Mechanic', null],
-            ['Teresita', 'Bautista', 'female', '1971-03-30', 'married', true, 'Cook', null],
-            ['Victor', 'Bautista', 'male', '1968-05-14', 'married', true, 'Farmer', null],
-            ['Wendy', 'Garcia', 'female', '1998-08-09', 'single', true, 'Sales Associate', null],
-            ['Xavier', 'Garcia', 'male', '2004-10-28', 'single', false, 'Student', null],
-            ['Yolanda', 'Ramos', 'female', '1955-02-25', 'widowed', true, 'Retired', 'Senior Citizen'],
-            ['Zandro', 'Ramos', 'male', '1982-04-17', 'married', true, 'Electrician', null],
-            ['Amelia', 'Villanueva', 'female', '1979-01-08', 'married', true, 'Caregiver', null],
-            ['Berto', 'Villanueva', 'male', '1977-07-26', 'married', true, 'Fisher', null],
-            ['Celia', 'Flores', 'female', '2000-09-11', 'single', true, 'Cashier', 'PWD'],
-            ['Dante', 'Flores', 'male', '1997-12-16', 'single', true, 'Laborer', null],
-            ['Estela', 'Navarro', 'female', '1989-05-05', 'married', true, 'Seamstress', null],
-            ['Fabian', 'Navarro', 'male', '1988-03-21', 'married', true, 'Welder', null],
+        $firstNames = [
+            'Mila', 'Ramon', 'Lorna', 'Mario', 'Nena', 'Paolo', 'Rita', 'Samuel', 'Teresita', 'Victor',
+            'Wendy', 'Xavier', 'Yolanda', 'Zandro', 'Amelia', 'Berto', 'Celia', 'Dante', 'Estela', 'Fabian',
+            'Grace', 'Hernando', 'Imelda', 'Jaime', 'Katrina', 'Leonardo', 'Maribel', 'Nestor', 'Olivia', 'Pedro',
+            'Rosario', 'Salvador', 'Trinidad', 'Urbano', 'Victoria', 'Wilfredo', 'Anita', 'Bernardo', 'Corazon', 'Domingo',
+        ];
+        $middleNames = [
+            'Aguilar', 'Bautista', 'Castillo', 'Domingo', 'Espinoza', 'Fernandez', 'Gonzales', 'Herrera', 'Ibarra', 'Jimenez',
+            'Labrador', 'Manalo', 'Natividad', 'Ocampo', 'Pascual', 'Quizon', 'Rivera', 'Soriano', 'Tolentino', 'Uy',
+        ];
+        $lastNames = [
+            'Santos', 'Reyes', 'Dela Cruz', 'Mendoza', 'Bautista', 'Garcia', 'Ramos', 'Villanueva', 'Flores', 'Navarro',
+            'Aquino', 'Castro', 'Dizon', 'Enriquez', 'Francisco', 'Gomez', 'Hernandez', 'Ignacio', 'Lopez', 'Mercado',
+        ];
+        $occupations = [
+            'Farmer', 'Vendor', 'Driver', 'Teacher', 'Carpenter', 'Clerk', 'Mechanic', 'Cook', 'Fisher', 'Electrician',
+            'Caregiver', 'Cashier', 'Laborer', 'Seamstress', 'Welder', 'Student', 'Small Business Owner', 'Construction Worker',
         ];
         $residents = [];
 
-        foreach ($profiles as $index => $profile) {
-            $household = $households[intdiv($index, 2)];
-            $resident = Resident::query()->updateOrCreate(
-                [
-                    'household_id' => $household->id,
-                    'first_name' => $profile[0],
-                    'last_name' => $profile[1],
-                ],
-                [
-                    'sex' => $profile[2],
-                    'birth_date' => $profile[3],
-                    'civil_status' => $profile[4],
-                    'is_registered_voter' => $profile[5],
-                    'occupation' => $profile[6],
-                    'sector' => $profile[7],
-                    'residency_status' => 'active',
-                ],
-            );
+        foreach ($households as $householdIndex => $household) {
+            for ($member = 0; $member < 3; $member++) {
+                $number = ($householdIndex * 3) + $member;
+                $firstName = $firstNames[($number * 7) % count($firstNames)];
+                $lastName = $lastNames[($householdIndex * 3 + $member) % count($lastNames)];
+                $year = 1950 + ($number % 57);
+                $month = 1 + (($number * 7) % 12);
+                $day = 1 + (($number * 11) % 28);
+                $age = now()->year - $year;
+                $sector = $age >= 60
+                    ? 'Senior Citizen'
+                    : ($number % 23 === 0 ? 'PWD' : null);
 
-            $residents[] = $resident;
-        }
+                $resident = Resident::query()->updateOrCreate(
+                    [
+                        'household_id' => $household->id,
+                        'first_name' => $firstName,
+                        'last_name' => $lastName,
+                    ],
+                    [
+                        'middle_name' => $middleNames[($number * 11) % count($middleNames)],
+                        'suffix' => $number % 73 === 0 ? 'Jr.' : null,
+                        'sex' => $number % 2 === 0 ? 'female' : 'male',
+                        'birth_date' => sprintf('%04d-%02d-%02d', $year, $month, $day),
+                        'civil_status' => ['single', 'married', 'widowed', 'single'][$number % 4],
+                        'is_registered_voter' => $age >= 18 && $number % 17 !== 0,
+                        'occupation' => $occupations[$number % count($occupations)],
+                        'sector' => $sector,
+                        'residency_status' => $number % 97 === 0 ? 'transferred' : 'active',
+                    ],
+                );
 
-        foreach ($households as $index => $household) {
-            $household->update(['head_resident_id' => $residents[$index * 2]->id]);
+                $residents[] = $resident;
+
+                if ($member === 0) {
+                    $household->update(['head_resident_id' => $resident->id]);
+                }
+            }
         }
 
         return $residents;
@@ -210,42 +222,61 @@ class DatabaseSeeder extends Seeder
      */
     private function seedRequestsAndPayments(array $residents, array $types, array $users): void
     {
-        $statuses = ['released', 'released', 'released', 'pending', 'approved', 'rejected', 'released', 'pending', 'approved', 'released'];
-        $paidRequests = [0, 1, 2, 6, 8, 9];
+        $purposes = [
+            'Employment application',
+            'School enrollment',
+            'Medical assistance',
+            'Local business permit',
+            'Housing assistance',
+            'Travel requirement',
+            'Scholarship application',
+            'Personal records',
+        ];
 
-        foreach ($statuses as $index => $status) {
-            $requestedAt = now()->subDays(20 - $index);
-            $paid = in_array($index, $paidRequests, true);
+        for ($number = 1; $number <= 100; $number++) {
+            $index = $number - 1;
+            $status = match (true) {
+                $index < 40 => 'released',
+                $index < 60 => 'approved',
+                $index < 70 => 'rejected',
+                default => 'pending',
+            };
+            $paid = $index < 60;
             $processed = $status !== 'pending';
-            $orNumber = $paid ? sprintf('OR-2026-%04d', $index + 1) : null;
+            $requestedAt = now()->subDays(100 - $index);
+            $orNumber = $paid ? sprintf('OR-2026-%04d', $number) : null;
+            $resident = $residents[$index * 3];
+            $certificateType = $types[$index % count($types)];
 
             $request = CertificateRequest::query()->updateOrCreate(
-                ['control_number' => sprintf('CERT-2026-%04d', $index + 1)],
+                ['control_number' => sprintf('CERT-2026-%04d', $number)],
                 [
-                    'resident_id' => $residents[$index]->id,
-                    'certificate_type_id' => $types[$index]->id,
+                    'resident_id' => $resident->id,
+                    'certificate_type_id' => $certificateType->id,
                     'processed_by' => $processed ? $users['processor']->id : null,
-                    'purpose' => ['Employment', 'School enrollment', 'Medical assistance'][$index % 3],
+                    'purpose' => $purposes[$index % count($purposes)],
                     'status' => $status,
                     'or_number' => $orNumber,
                     'requested_at' => $requestedAt,
                     'processed_at' => $processed ? $requestedAt->copy()->addDay() : null,
                     'released_at' => $status === 'released' ? $requestedAt->copy()->addDays(2) : null,
-                    'remarks' => $status === 'rejected' ? 'Incomplete supporting documents.' : null,
+                    'remarks' => $status === 'rejected' ? 'Supporting documentation requires follow-up.' : null,
                 ],
             );
 
-            Payment::query()->updateOrCreate(
-                ['certificate_request_id' => $request->id],
-                [
-                    'received_by' => $paid ? $users['staff']->id : null,
-                    'or_number' => $orNumber,
-                    'amount' => $types[$index]->fee,
-                    'status' => $paid ? 'paid' : ($status === 'rejected' ? 'refunded' : 'pending'),
-                    'payment_method' => $paid ? 'cash' : null,
-                    'paid_at' => $paid ? $requestedAt->copy()->addDay() : null,
-                ],
-            );
+            if ($index < 70) {
+                Payment::query()->updateOrCreate(
+                    ['certificate_request_id' => $request->id],
+                    [
+                        'received_by' => $users['staff']->id,
+                        'or_number' => $orNumber,
+                        'amount' => $certificateType->fee,
+                        'status' => $paid ? 'paid' : 'refunded',
+                        'payment_method' => 'cash',
+                        'paid_at' => $requestedAt->copy()->addDay(),
+                    ],
+                );
+            }
         }
     }
 }

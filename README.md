@@ -67,9 +67,24 @@ Tables and relationships:
 - `users` can process certificate requests.
 - `certificate_requests` has many `payments`; users can record payments.
 
-`DatabaseSeeder` inserts at least ten demo records for each application
-table: ten users, Puroks, households, certificate types, requests, and
-payments, plus twenty residents.
+`DatabaseSeeder` creates exactly 1,000 demo records across the seven core
+tables on a fresh database:
+
+| Table | Seeded records |
+| --- | ---: |
+| `users` | 10 |
+| `puroks` | 10 |
+| `households` | 200 |
+| `residents` | 600 |
+| `certificate_types` | 10 |
+| `certificate_requests` | 100 |
+| `payments` | 70 |
+
+Resident names are composed from local name lists and linked to 200 households
+across ten Puroks, with three residents per household and varied demographics
+and residency statuses. Requests include released, approved, rejected, and
+pending examples; payment records include paid and refunded examples. The total
+is the sum of these seven core-table rows, not Laravel's framework tables.
 
 ## Verify the foundation
 
