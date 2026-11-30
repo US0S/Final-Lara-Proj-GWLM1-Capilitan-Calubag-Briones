@@ -26,6 +26,11 @@ npm install
 npm run dev
 ```
 
+Make sure the MySQL or MariaDB service is running and listening on the host and
+port configured in `.env` before migrating. A `Connection refused` error means
+Laravel cannot reach the database server; start the service or correct `DB_HOST`
+and `DB_PORT` before retrying.
+
 In another terminal:
 
 ```sh
