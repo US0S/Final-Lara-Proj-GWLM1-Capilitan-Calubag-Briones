@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { router, usePage } from '@inertiajs/vue3';
-import { Check, ChevronsUpDown, Plus, Users } from '@lucide/vue';
-import { computed, onMounted, onUnmounted, ref } from 'vue';
-import CreateTeamModal from '@/components/CreateTeamModal.vue';
-import { Button } from '@/components/ui/button';
+import { router, usePage } from "@inertiajs/vue3";
+import { Check, ChevronsUpDown, Plus, Users } from "@lucide/vue";
+import { computed, onMounted, onUnmounted, ref } from "vue";
+import CreateTeamModal from "@/components/CreateTeamModal.vue";
+import { Button } from "@/components/ui/button";
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -11,9 +11,9 @@ import {
     DropdownMenuLabel,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { switchMethod } from '@/routes/teams';
-import type { Team } from '@/types';
+} from "@/components/ui/dropdown-menu";
+import { switchMethod } from "@/routes/teams";
+import type { Team } from "@/types";
 
 const props = withDefaults(
     defineProps<{
@@ -36,24 +36,20 @@ const updateIsMobile = () => {
 const currentTeam = computed(() => page.props.currentTeam);
 const teams = computed(() => page.props.teams ?? []);
 const menuContentClass = computed(() =>
-    props.inHeader
-        ? 'w-56'
-        : 'w-(--reka-dropdown-menu-trigger-width) min-w-56 rounded-lg',
+    props.inHeader ? "w-56" : "w-(--reka-dropdown-menu-trigger-width) min-w-56 rounded-lg",
 );
 const teamItemClass = computed(() =>
-    props.inHeader ? 'cursor-pointer gap-2' : 'cursor-pointer gap-2 p-2',
+    props.inHeader ? "cursor-pointer gap-2" : "cursor-pointer gap-2 p-2",
 );
-const checkIconClass = computed(() =>
-    props.inHeader ? 'ml-auto size-4' : 'ml-auto h-4 w-4',
-);
-const plusIconClass = computed(() => (props.inHeader ? 'size-4' : 'h-4 w-4'));
+const checkIconClass = computed(() => (props.inHeader ? "ml-auto size-4" : "ml-auto h-4 w-4"));
+const plusIconClass = computed(() => (props.inHeader ? "size-4" : "h-4 w-4"));
 
 const switchTeam = (team: Team) => {
     const previousTeamSlug = currentTeam.value?.slug;
 
     router.visit(switchMethod(team.slug), {
         onFinish: () => {
-            if (!previousTeamSlug || typeof window === 'undefined') {
+            if (!previousTeamSlug || typeof window === "undefined") {
                 router.reload();
 
                 return;
@@ -76,13 +72,13 @@ const switchTeam = (team: Team) => {
 };
 
 onMounted(() => {
-    mediaQuery = window.matchMedia('(max-width: 767px)');
+    mediaQuery = window.matchMedia("(max-width: 767px)");
     updateIsMobile();
-    mediaQuery.addEventListener('change', updateIsMobile);
+    mediaQuery.addEventListener("change", updateIsMobile);
 });
 
 onUnmounted(() => {
-    mediaQuery?.removeEventListener('change', updateIsMobile);
+    mediaQuery?.removeEventListener("change", updateIsMobile);
 });
 </script>
 
@@ -119,7 +115,7 @@ onUnmounted(() => {
                                 : 'truncate font-semibold'
                         "
                     >
-                        {{ currentTeam?.name ?? 'Select team' }}
+                        {{ currentTeam?.name ?? "Select team" }}
                     </span>
                 </div>
                 <ChevronsUpDown
@@ -138,9 +134,7 @@ onUnmounted(() => {
             :align="props.inHeader ? 'end' : 'start'"
             :side-offset="props.inHeader ? undefined : 4"
         >
-            <DropdownMenuLabel class="text-xs text-muted-foreground">
-                Teams
-            </DropdownMenuLabel>
+            <DropdownMenuLabel class="text-xs text-muted-foreground"> Teams </DropdownMenuLabel>
             <DropdownMenuItem
                 v-for="team in teams"
                 :key="team.id"
@@ -149,10 +143,7 @@ onUnmounted(() => {
                 @click="switchTeam(team)"
             >
                 {{ team.name }}
-                <Check
-                    v-if="currentTeam?.id === team.id"
-                    :class="checkIconClass"
-                />
+                <Check v-if="currentTeam?.id === team.id" :class="checkIconClass" />
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <CreateTeamModal>

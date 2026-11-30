@@ -3,18 +3,18 @@ export type UseInitialsReturn = {
 };
 
 function getInitial(name: string): string {
-    return Array.from(name)[0] ?? '';
+    return Array.from(name)[0] ?? "";
 }
 
 export function getInitials(fullName?: string): string {
     if (!fullName) {
-        return '';
+        return "";
     }
 
     const names = fullName.trim().split(/\s+/u).filter(Boolean);
 
     if (names.length === 0) {
-        return '';
+        return "";
     }
 
     if (names.length === 1) {

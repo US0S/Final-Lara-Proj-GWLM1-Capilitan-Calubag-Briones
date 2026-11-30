@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { Form } from '@inertiajs/vue3';
-import { computed, ref } from 'vue';
-import InputError from '@/components/InputError.vue';
-import { Button } from '@/components/ui/button';
+import { Form } from "@inertiajs/vue3";
+import { computed, ref } from "vue";
+import InputError from "@/components/InputError.vue";
+import { Button } from "@/components/ui/button";
 import {
     Dialog,
     DialogClose,
@@ -11,11 +11,11 @@ import {
     DialogFooter,
     DialogHeader,
     DialogTitle,
-} from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { destroy } from '@/routes/teams';
-import type { Team } from '@/types';
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { destroy } from "@/routes/teams";
+import type { Team } from "@/types";
 
 type Props = {
     team: Team;
@@ -24,10 +24,10 @@ type Props = {
 
 const props = defineProps<Props>();
 const emit = defineEmits<{
-    'update:open': [value: boolean];
+    "update:open": [value: boolean];
 }>();
 
-const confirmationName = ref('');
+const confirmationName = ref("");
 const formKey = ref(0);
 
 const canDeleteTeam = computed(() => {
@@ -35,10 +35,10 @@ const canDeleteTeam = computed(() => {
 });
 
 const handleOpenChange = (nextOpen: boolean) => {
-    emit('update:open', nextOpen);
+    emit("update:open", nextOpen);
 
     if (!nextOpen) {
-        confirmationName.value = '';
+        confirmationName.value = "";
         formKey.value++;
     }
 };
@@ -57,8 +57,7 @@ const handleOpenChange = (nextOpen: boolean) => {
                 <DialogHeader>
                     <DialogTitle>Are you sure?</DialogTitle>
                     <DialogDescription>
-                        This action cannot be undone. This will permanently
-                        delete the team
+                        This action cannot be undone. This will permanently delete the team
                         <strong>"{{ props.team.name }}"</strong>.
                     </DialogDescription>
                 </DialogHeader>

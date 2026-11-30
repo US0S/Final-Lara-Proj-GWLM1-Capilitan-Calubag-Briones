@@ -33,7 +33,9 @@ class VerificationNotificationTest extends TestCase
 
         $this->actingAs($user)
             ->post(route('verification.send'))
-            ->assertRedirect('/dashboard');
+            ->assertRedirect(route('dashboard', [
+                'current_team' => $user->currentTeam->slug,
+            ], absolute: false));
 
         Notification::assertNothingSent();
     }

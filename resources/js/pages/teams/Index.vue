@@ -1,20 +1,15 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
-import { Eye, LogOut, Pencil, Plus } from '@lucide/vue';
-import { ref } from 'vue';
-import CreateTeamModal from '@/components/CreateTeamModal.vue';
-import Heading from '@/components/Heading.vue';
-import LeaveTeamModal from '@/components/LeaveTeamModal.vue';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import {
-    Tooltip,
-    TooltipContent,
-    TooltipProvider,
-    TooltipTrigger,
-} from '@/components/ui/tooltip';
-import { edit, index } from '@/routes/teams';
-import type { Team } from '@/types';
+import { Head, Link } from "@inertiajs/vue3";
+import { Eye, LogOut, Pencil, Plus } from "@lucide/vue";
+import { ref } from "vue";
+import CreateTeamModal from "@/components/CreateTeamModal.vue";
+import Heading from "@/components/Heading.vue";
+import LeaveTeamModal from "@/components/LeaveTeamModal.vue";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { edit, index } from "@/routes/teams";
+import type { Team } from "@/types";
 
 type Props = {
     teams: Team[];
@@ -25,7 +20,7 @@ defineProps<Props>();
 const leaveTeamDialogOpen = ref(false);
 const teamLeaving = ref<Team | null>(null);
 
-const canLeaveTeam = (team: Team) => !team.isPersonal && team.role !== 'owner';
+const canLeaveTeam = (team: Team) => !team.isPersonal && team.role !== "owner";
 
 const openLeaveTeamDialog = (team: Team) => {
     teamLeaving.value = team;
@@ -36,7 +31,7 @@ defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: 'Teams',
+                title: "Teams",
                 href: index(),
             },
         ],
@@ -58,9 +53,7 @@ defineOptions({
             />
 
             <CreateTeamModal>
-                <Button data-test="teams-new-team-button">
-                    <Plus /> New team
-                </Button>
+                <Button data-test="teams-new-team-button"> <Plus /> New team </Button>
             </CreateTeamModal>
         </div>
 
@@ -75,9 +68,7 @@ defineOptions({
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="font-medium">{{ team.name }}</span>
-                            <Badge v-if="team.isPersonal" variant="secondary">
-                                Personal
-                            </Badge>
+                            <Badge v-if="team.isPersonal" variant="secondary"> Personal </Badge>
                         </div>
                         <span class="text-sm text-muted-foreground">
                             {{ team.roleLabel }}
@@ -142,10 +133,7 @@ defineOptions({
                 </TooltipProvider>
             </div>
 
-            <p
-                v-if="teams.length === 0"
-                class="py-8 text-center text-muted-foreground"
-            >
+            <p v-if="teams.length === 0" class="py-8 text-center text-muted-foreground">
                 You don't belong to any teams yet.
             </p>
         </div>

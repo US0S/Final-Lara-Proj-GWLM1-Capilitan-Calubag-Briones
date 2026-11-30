@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import type { LinkComponentBaseProps, Method } from '@inertiajs/core';
-import { Link } from '@inertiajs/vue3';
+import type { LinkComponentBaseProps, Method } from "@inertiajs/core";
+import { Link } from "@inertiajs/vue3";
 
 type Props = {
-    href: LinkComponentBaseProps['href'];
+    href: LinkComponentBaseProps["href"];
     tabindex?: number;
     method?: Method;
     as?: string;

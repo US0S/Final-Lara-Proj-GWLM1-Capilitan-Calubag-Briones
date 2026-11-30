@@ -33,21 +33,19 @@ return [
     |
     */
 
-    'pages' => [
+    'ensure_pages_exist' => false,
 
-        'paths' => [
-            resource_path('js/pages'),
-        ],
+    'page_paths' => [
+        resource_path('js/pages'),
+    ],
 
-        'extensions' => [
-            'js',
-            'jsx',
-            'svelte',
-            'ts',
-            'tsx',
-            'vue',
-        ],
-
+    'page_extensions' => [
+        'js',
+        'jsx',
+        'svelte',
+        'ts',
+        'tsx',
+        'vue',
     ],
 
     /*
@@ -62,9 +60,18 @@ return [
     */
 
     'testing' => [
-
         'ensure_pages_exist' => true,
-
+        'page_paths' => [
+            resource_path('js/pages'),
+        ],
+        'page_extensions' => [
+            'js',
+            'jsx',
+            'svelte',
+            'ts',
+            'tsx',
+            'vue',
+        ],
     ],
 
 ];

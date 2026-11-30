@@ -76,15 +76,15 @@ Tables and relationships:
 `DatabaseSeeder` creates exactly 1,000 demo records across the seven core
 tables on a fresh database:
 
-| Table | Seeded records |
-| --- | ---: |
-| `users` | 10 |
-| `puroks` | 10 |
-| `households` | 200 |
-| `residents` | 600 |
-| `certificate_types` | 10 |
-| `certificate_requests` | 100 |
-| `payments` | 70 |
+| Table                  | Seeded records |
+| ---------------------- | -------------: |
+| `users`                |             10 |
+| `puroks`               |             10 |
+| `households`           |            200 |
+| `residents`            |            600 |
+| `certificate_types`    |             10 |
+| `certificate_requests` |            100 |
+| `payments`             |             70 |
 
 Resident names are composed from local name lists and linked to 200 households
 across ten Puroks, with three residents per household and varied demographics

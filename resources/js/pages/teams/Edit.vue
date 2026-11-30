@@ -1,40 +1,29 @@
 <script setup lang="ts">
-import { Form, Head, router } from '@inertiajs/vue3';
-import { ChevronDown, Mail, UserPlus, X } from '@lucide/vue';
-import { computed, ref } from 'vue';
-import CancelInvitationModal from '@/components/CancelInvitationModal.vue';
-import DeleteTeamModal from '@/components/DeleteTeamModal.vue';
-import Heading from '@/components/Heading.vue';
-import InputError from '@/components/InputError.vue';
-import InviteMemberModal from '@/components/InviteMemberModal.vue';
-import RemoveMemberModal from '@/components/RemoveMemberModal.vue';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { Form, Head, router } from "@inertiajs/vue3";
+import { ChevronDown, Mail, UserPlus, X } from "@lucide/vue";
+import { computed, ref } from "vue";
+import CancelInvitationModal from "@/components/CancelInvitationModal.vue";
+import DeleteTeamModal from "@/components/DeleteTeamModal.vue";
+import Heading from "@/components/Heading.vue";
+import InputError from "@/components/InputError.vue";
+import InviteMemberModal from "@/components/InviteMemberModal.vue";
+import RemoveMemberModal from "@/components/RemoveMemberModal.vue";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
     DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import {
-    Tooltip,
-    TooltipContent,
-    TooltipProvider,
-    TooltipTrigger,
-} from '@/components/ui/tooltip';
-import { useInitials } from '@/composables/useInitials';
-import { edit, index, update } from '@/routes/teams';
-import { update as updateMember } from '@/routes/teams/members';
-import type {
-    RoleOption,
-    Team,
-    TeamInvitation,
-    TeamMember,
-    TeamPermissions,
-} from '@/types';
+} from "@/components/ui/dropdown-menu";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { useInitials } from "@/composables/useInitials";
+import { edit, index, update } from "@/routes/teams";
+import { update as updateMember } from "@/routes/teams/members";
+import type { RoleOption, Team, TeamInvitation, TeamMember, TeamPermissions } from "@/types";
 
 type Props = {
     team: Team;
@@ -50,7 +39,7 @@ defineOptions({
     layout: (props: { team: Team }) => ({
         breadcrumbs: [
             {
-                title: 'Teams',
+                title: "Teams",
                 href: index(),
             },
             {
@@ -71,9 +60,7 @@ const cancelInvitationDialogOpen = ref(false);
 const invitationToCancel = ref<TeamInvitation | null>(null);
 
 const pageTitle = computed(() =>
-    props.permissions.canUpdateTeam
-        ? `Edit ${props.team.name}`
-        : `View ${props.team.name}`,
+    props.permissions.canUpdateTeam ? `Edit ${props.team.name}` : `View ${props.team.name}`,
 );
 
 const updateMemberRole = (member: TeamMember, newRole: string) => {
@@ -108,11 +95,7 @@ const confirmCancelInvitation = (invitation: TeamInvitation) => {
                 description="Update your team name and settings"
             />
 
-            <Form
-                v-bind="update.form(team.slug)"
-                class="space-y-6"
-                v-slot="{ errors, processing }"
-            >
+            <Form v-bind="update.form(team.slug)" class="space-y-6" v-slot="{ errors, processing }">
                 <div class="grid gap-2">
                     <Label for="name">Team name</Label>
                     <Input
@@ -126,11 +109,7 @@ const confirmCancelInvitation = (invitation: TeamInvitation) => {
                 </div>
 
                 <div class="flex items-center gap-4">
-                    <Button
-                        type="submit"
-                        data-test="team-save-button"
-                        :disabled="processing"
-                    >
+                    <Button type="submit" data-test="team-save-button" :disabled="processing">
                         Save
                     </Button>
                 </div>
@@ -148,9 +127,7 @@ const confirmCancelInvitation = (invitation: TeamInvitation) => {
                     variant="small"
                     title="Team members"
                     :description="
-                        permissions.canCreateInvitation
-                            ? 'Manage who belongs to this team'
-                            : ''
+                        permissions.canCreateInvitation ? 'Manage who belongs to this team' : ''
                     "
                 />
 
@@ -177,9 +154,7 @@ const confirmCancelInvitation = (invitation: TeamInvitation) => {
                                 :src="member.avatar"
                                 :alt="member.name"
                             />
-                            <AvatarFallback>{{
-                                getInitials(member.name)
-                            }}</AvatarFallback>
+                            <AvatarFallback>{{ getInitials(member.name) }}</AvatarFallback>
                         </Avatar>
                         <div>
                             <div class="font-medium">
@@ -192,22 +167,11 @@ const confirmCancelInvitation = (invitation: TeamInvitation) => {
                     </div>
 
                     <div class="flex items-center gap-2">
-                        <DropdownMenu
-                            v-if="
-                                member.role !== 'owner' &&
-                                permissions.canUpdateMember
-                            "
-                        >
+                        <DropdownMenu v-if="member.role !== 'owner' && permissions.canUpdateMember">
                             <DropdownMenuTrigger as-child>
-                                <Button
-                                    data-test="member-role-trigger"
-                                    variant="outline"
-                                    size="sm"
-                                >
+                                <Button data-test="member-role-trigger" variant="outline" size="sm">
                                     {{ member.role_label }}
-                                    <ChevronDown
-                                        class="ml-2 h-4 w-4 opacity-50"
-                                    />
+                                    <ChevronDown class="ml-2 h-4 w-4 opacity-50" />
                                 </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent>
@@ -215,9 +179,7 @@ const confirmCancelInvitation = (invitation: TeamInvitation) => {
                                     v-for="role in availableRoles"
                                     :key="role.value"
                                     data-test="member-role-option"
-                                    @click="
-                                        updateMemberRole(member, role.value)
-                                    "
+                                    @click="updateMemberRole(member, role.value)"
                                 >
                                     {{ role.label }}
                                 </DropdownMenuItem>
@@ -228,10 +190,7 @@ const confirmCancelInvitation = (invitation: TeamInvitation) => {
                         </Badge>
 
                         <TooltipProvider
-                            v-if="
-                                member.role !== 'owner' &&
-                                permissions.canRemoveMember
-                            "
+                            v-if="member.role !== 'owner' && permissions.canRemoveMember"
                         >
                             <Tooltip>
                                 <TooltipTrigger as-child>
@@ -307,10 +266,7 @@ const confirmCancelInvitation = (invitation: TeamInvitation) => {
         </div>
 
         <!-- Danger Zone -->
-        <div
-            v-if="permissions.canDeleteTeam && !team.isPersonal"
-            class="space-y-6"
-        >
+        <div v-if="permissions.canDeleteTeam && !team.isPersonal" class="space-y-6">
             <Heading
                 variant="small"
                 title="Delete team"
@@ -319,13 +275,9 @@ const confirmCancelInvitation = (invitation: TeamInvitation) => {
             <div
                 class="space-y-4 rounded-lg border border-red-100 bg-red-50 p-4 dark:border-red-200/10 dark:bg-red-700/10"
             >
-                <div
-                    class="relative space-y-0.5 text-red-600 dark:text-red-100"
-                >
+                <div class="relative space-y-0.5 text-red-600 dark:text-red-100">
                     <p class="font-medium">Warning</p>
-                    <p class="text-sm">
-                        Please proceed with caution, this cannot be undone.
-                    </p>
+                    <p class="text-sm">Please proceed with caution, this cannot be undone.</p>
                 </div>
                 <Button
                     data-test="delete-team-button"

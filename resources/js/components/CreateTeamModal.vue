@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { Form } from '@inertiajs/vue3';
-import { ref } from 'vue';
-import InputError from '@/components/InputError.vue';
-import { Button } from '@/components/ui/button';
+import { Form } from "@inertiajs/vue3";
+import { ref } from "vue";
+import InputError from "@/components/InputError.vue";
+import { Button } from "@/components/ui/button";
 import {
     Dialog,
     DialogClose,
@@ -12,10 +12,10 @@ import {
     DialogHeader,
     DialogTitle,
     DialogTrigger,
-} from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { store } from '@/routes/teams';
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { store } from "@/routes/teams";
 
 const open = ref(false);
 const formKey = ref(0);
@@ -66,11 +66,7 @@ function handleOpenChange(value: boolean) {
                         <Button variant="secondary"> Cancel </Button>
                     </DialogClose>
 
-                    <Button
-                        type="submit"
-                        data-test="create-team-submit"
-                        :disabled="processing"
-                    >
+                    <Button type="submit" data-test="create-team-submit" :disabled="processing">
                         Create team
                     </Button>
                 </DialogFooter>

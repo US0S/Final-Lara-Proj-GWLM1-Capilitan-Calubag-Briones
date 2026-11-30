@@ -31,11 +31,13 @@ class Resident extends Model
         ];
     }
 
+    /** @return BelongsTo<Household, $this> */
     public function household(): BelongsTo
     {
         return $this->belongsTo(Household::class);
     }
 
+    /** @return HasMany<CertificateRequest, $this> */
     public function certificateRequests(): HasMany
     {
         return $this->hasMany(CertificateRequest::class);

@@ -17,6 +17,7 @@ class CertificateType extends Model
         ];
     }
 
+    /** @return HasMany<CertificateRequest, $this> */
     public function requests(): HasMany
     {
         return $this->hasMany(CertificateRequest::class);

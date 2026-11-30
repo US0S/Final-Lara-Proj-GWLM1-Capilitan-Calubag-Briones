@@ -31,21 +31,25 @@ class CertificateRequest extends Model
         ];
     }
 
+    /** @return BelongsTo<Resident, $this> */
     public function resident(): BelongsTo
     {
         return $this->belongsTo(Resident::class);
     }
 
+    /** @return BelongsTo<CertificateType, $this> */
     public function certificateType(): BelongsTo
     {
         return $this->belongsTo(CertificateType::class);
     }
 
+    /** @return BelongsTo<User, $this> */
     public function processor(): BelongsTo
     {
         return $this->belongsTo(User::class, 'processed_by');
     }
 
+    /** @return HasMany<Payment, $this> */
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class);

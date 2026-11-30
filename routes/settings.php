@@ -19,6 +19,11 @@ Route::middleware(['auth'])->group(function () {
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('settings/profile', [ProfileController::class, 'destroy'])->name('settings.profile.destroy');
 
+    Route::post('settings/invitations/{invitation}/accept', [TeamInvitationController::class, 'accept'])
+        ->name('invitations.accept');
+    Route::delete('settings/invitations/{invitation}/decline', [TeamInvitationController::class, 'decline'])
+        ->name('invitations.decline');
+
     Route::get('settings/security', [SecurityController::class, 'edit'])
         ->middleware(RequirePassword::class)
         ->name('security.edit');

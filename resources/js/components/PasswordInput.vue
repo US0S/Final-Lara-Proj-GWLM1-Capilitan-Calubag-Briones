@@ -1,19 +1,19 @@
 <script setup lang="ts">
-import { Eye, EyeOff } from '@lucide/vue';
-import { ref, useTemplateRef } from 'vue';
-import type { HTMLAttributes } from 'vue';
-import { Input } from '@/components/ui/input';
-import { cn } from '@/lib/utils';
+import { Eye, EyeOff } from "@lucide/vue";
+import { ref, useTemplateRef } from "vue";
+import type { HTMLAttributes } from "vue";
+import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
 
 defineOptions({ inheritAttrs: false });
 
 const props = defineProps<{
-    class?: HTMLAttributes['class'];
+    class?: HTMLAttributes["class"];
     autofocus?: boolean;
 }>();
 
 const showPassword = ref(false);
-const inputRef = useTemplateRef('inputRef');
+const inputRef = useTemplateRef("inputRef");
 
 defineExpose({
     $el: inputRef,

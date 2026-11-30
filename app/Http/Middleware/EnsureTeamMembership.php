@@ -18,8 +18,11 @@ class EnsureTeamMembership
      */
     public function handle(Request $request, Closure $next, ?string $minimumRole = null): Response
     {
-        [$user, $team] = [$request->user(), $this->team($request)];
+        if (! $request->route('current_team') && ! $request->route('team')) {
+            return $next($request);
+        }
 
+        [$user, $team] = [$request->user(), $this->team($request)];
         abort_if(! $user || ! $team || ! $user->belongsToTeam($team), 403);
 
         $this->ensureTeamMemberHasRequiredRole($user, $team, $minimumRole);

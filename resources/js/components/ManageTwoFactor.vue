@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { Form } from '@inertiajs/vue3';
-import { ShieldCheck } from '@lucide/vue';
-import { onUnmounted, ref } from 'vue';
-import Heading from '@/components/Heading.vue';
-import TwoFactorRecoveryCodes from '@/components/TwoFactorRecoveryCodes.vue';
-import TwoFactorSetupModal from '@/components/TwoFactorSetupModal.vue';
-import { Button } from '@/components/ui/button';
-import { useTwoFactorAuth } from '@/composables/useTwoFactorAuth';
-import { disable, enable } from '@/routes/two-factor';
+import { Form } from "@inertiajs/vue3";
+import { ShieldCheck } from "@lucide/vue";
+import { onUnmounted, ref } from "vue";
+import Heading from "@/components/Heading.vue";
+import TwoFactorRecoveryCodes from "@/components/TwoFactorRecoveryCodes.vue";
+import TwoFactorSetupModal from "@/components/TwoFactorSetupModal.vue";
+import { Button } from "@/components/ui/button";
+import { useTwoFactorAuth } from "@/composables/useTwoFactorAuth";
+import { disable, enable } from "@/routes/two-factor";
 
 export type Props = {
     canManageTwoFactor?: boolean;
@@ -35,14 +35,11 @@ onUnmounted(() => clearTwoFactorAuthData());
             description="Manage your two-factor authentication settings"
         />
 
-        <div
-            v-if="!twoFactorEnabled"
-            class="flex flex-col items-start justify-start space-y-4"
-        >
+        <div v-if="!twoFactorEnabled" class="flex flex-col items-start justify-start space-y-4">
             <p class="text-sm text-muted-foreground">
-                When you enable two-factor authentication, you will be prompted
-                for a secure pin during login. This pin can be retrieved from a
-                TOTP-supported application on your phone.
+                When you enable two-factor authentication, you will be prompted for a secure pin
+                during login. This pin can be retrieved from a TOTP-supported application on your
+                phone.
             </p>
 
             <div>
@@ -55,27 +52,20 @@ onUnmounted(() => clearTwoFactorAuthData());
                     @success="showSetupModal = true"
                     #default="{ processing }"
                 >
-                    <Button type="submit" :disabled="processing">
-                        Enable 2FA
-                    </Button>
+                    <Button type="submit" :disabled="processing"> Enable 2FA </Button>
                 </Form>
             </div>
         </div>
 
         <div v-else class="flex flex-col items-start justify-start space-y-4">
             <p class="text-sm text-muted-foreground">
-                You will be prompted for a secure, random pin during login,
-                which you can retrieve from the TOTP-supported application on
-                your phone.
+                You will be prompted for a secure, random pin during login, which you can retrieve
+                from the TOTP-supported application on your phone.
             </p>
 
             <div class="relative inline">
                 <Form v-bind="disable.form()" #default="{ processing }">
-                    <Button
-                        variant="destructive"
-                        type="submit"
-                        :disabled="processing"
-                    >
+                    <Button variant="destructive" type="submit" :disabled="processing">
                         Disable 2FA
                     </Button>
                 </Form>

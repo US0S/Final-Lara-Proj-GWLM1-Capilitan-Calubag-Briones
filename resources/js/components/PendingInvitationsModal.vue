@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import { router } from '@inertiajs/vue3';
-import { ref } from 'vue';
-import TeamInvitationController from '@/actions/App/Http/Controllers/Teams/TeamInvitationController';
-import { Button } from '@/components/ui/button';
+import { router } from "@inertiajs/vue3";
+import { ref } from "vue";
+import TeamInvitationController from "@/actions/App/Http/Controllers/Teams/TeamInvitationController";
+import { Button } from "@/components/ui/button";
 import {
     Dialog,
     DialogContent,
     DialogDescription,
     DialogHeader,
     DialogTitle,
-} from '@/components/ui/dialog';
-import type { DashboardInvitation } from '@/types';
+} from "@/components/ui/dialog";
+import type { DashboardInvitation } from "@/types";
 
 type Props = {
     invitations: DashboardInvitation[];
@@ -61,8 +61,7 @@ const declineInvitation = (invitation: DashboardInvitation) => {
                     <div class="space-y-1">
                         <p class="font-medium">{{ invitation.team.name }}</p>
                         <p class="text-sm text-muted-foreground">
-                            {{ invitation.inviterName }} invited you to join
-                            this team.
+                            {{ invitation.inviterName }} invited you to join this team.
                         </p>
                     </div>
 
