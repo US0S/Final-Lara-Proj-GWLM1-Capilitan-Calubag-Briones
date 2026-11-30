@@ -22,6 +22,7 @@ Configure the MySQL connection in `.env`, create the database, then run:
 
 ```sh
 php artisan migrate:fresh --seed
+php artisan wayfinder:generate --with-form --no-interaction
 npm install
 npm run dev
 ```
