@@ -8,7 +8,7 @@ Admin/Staff roles, relational migrations, Eloquent models, and demo seed data.
 - PHP 8.3+ (the existing Composer project requires PHP 8.3)
 - Composer
 - Node.js and npm
-- MySQL or MariaDB
+- pgAdmin
 
 ## Local setup
 
@@ -27,7 +27,7 @@ npm install
 npm run dev
 ```
 
-Make sure the MySQL or MariaDB service is running and listening on the host and
+Make sure the pgAdmin service is running and listening on the host and
 port configured in `.env` before migrating. A `Connection refused` error means
 Laravel cannot reach the database server; start the service or correct `DB_HOST`
 and `DB_PORT` before retrying.
