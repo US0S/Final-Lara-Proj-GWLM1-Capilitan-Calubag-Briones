@@ -14,11 +14,15 @@ class DashboardTest extends TestCase
 {
     use RefreshDatabase;
 
+    private function teamDashboardUrl(User $user): string
+    {
+        return route('teams.dashboard', [
+            'current_team' => $user->currentTeam->slug,
+        ]);
+    }
+
     public function test_guests_are_redirected_to_the_login_page()
     {
-        $user = User::factory()->create();
-        $team = $user->currentTeam;
-
         $response = $this->get(route('dashboard'));
         $response->assertRedirect(route('login'));
     }
@@ -32,7 +36,7 @@ class DashboardTest extends TestCase
             ->actingAs($user)
             ->get(route('dashboard'));
 
-        $response->assertOk();
+        $response->assertOk()->assertSee('Dashboard');
     }
 
     public function test_dashboard_includes_pending_invitations_for_the_authenticated_user()
@@ -51,7 +55,7 @@ class DashboardTest extends TestCase
 
         $response = $this
             ->actingAs($invitedUser)
-            ->get(route('dashboard'));
+            ->get($this->teamDashboardUrl($invitedUser));
 
         $response->assertOk();
         $response->assertInertia(fn (Assert $page) => $page
@@ -81,7 +85,7 @@ class DashboardTest extends TestCase
 
         $response = $this
             ->actingAs($invitedUser)
-            ->get(route('dashboard'));
+            ->get($this->teamDashboardUrl($invitedUser));
 
         $response->assertOk();
         $response->assertInertia(fn (Assert $page) => $page
@@ -106,7 +110,7 @@ class DashboardTest extends TestCase
 
         $response = $this
             ->actingAs($invitedUser)
-            ->get(route('dashboard'));
+            ->get($this->teamDashboardUrl($invitedUser));
 
         $response->assertOk();
         $response->assertInertia(fn (Assert $page) => $page
@@ -135,7 +139,7 @@ class DashboardTest extends TestCase
 
         $response = $this
             ->actingAs($invitedUser)
-            ->get(route('dashboard'));
+            ->get($this->teamDashboardUrl($invitedUser));
 
         $response->assertOk();
         $response->assertInertia(fn (Assert $page) => $page

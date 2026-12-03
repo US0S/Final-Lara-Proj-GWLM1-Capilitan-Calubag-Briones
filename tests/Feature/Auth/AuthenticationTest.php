@@ -8,6 +8,12 @@ test('login screen can be rendered', function () {
     $response->assertStatus(200);
 });
 
+test('authenticated users visiting the login page are sent to the dashboard', function () {
+    $this->actingAs(User::factory()->create())
+        ->get('/login')
+        ->assertRedirect(route('dashboard'));
+});
+
 test('users can authenticate using the login screen', function () {
     $user = User::factory()->create();
 
@@ -18,6 +24,30 @@ test('users can authenticate using the login screen', function () {
 
     $this->assertAuthenticated();
     $response->assertRedirect(route('dashboard', absolute: false));
+});
+
+test('inertia login performs a full-page navigation to the blade dashboard', function () {
+    $user = User::factory()->create();
+
+    $this->withHeaders(['X-Inertia' => 'true'])
+        ->post('/login', [
+            'email' => $user->email,
+            'password' => 'password',
+        ])
+        ->assertStatus(409)
+        ->assertHeader('X-Inertia-Location', route('dashboard'));
+});
+
+test('users who select remember me are remembered after login', function () {
+    $user = User::factory()->create(['remember_token' => null]);
+
+    $this->post('/login', [
+        'email' => $user->email,
+        'password' => 'password',
+        'remember' => true,
+    ])->assertRedirect(route('dashboard', absolute: false));
+
+    $this->assertNotNull($user->fresh()->remember_token);
 });
 
 test('users can not authenticate with invalid password', function () {

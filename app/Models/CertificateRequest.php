@@ -5,7 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
     'control_number',
@@ -14,7 +13,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'processed_by',
     'purpose',
     'status',
-    'or_number',
     'requested_at',
     'processed_at',
     'released_at',
@@ -47,11 +45,5 @@ class CertificateRequest extends Model
     public function processor(): BelongsTo
     {
         return $this->belongsTo(User::class, 'processed_by');
-    }
-
-    /** @return HasMany<Payment, $this> */
-    public function payments(): HasMany
-    {
-        return $this->hasMany(Payment::class);
     }
 }

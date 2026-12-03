@@ -26,6 +26,7 @@ import { useCurrentUrl } from "@/composables/useCurrentUrl";
 import { getInitials } from "@/composables/useInitials";
 import { toUrl } from "@/lib/utils";
 import { dashboard } from "@/routes";
+import { dashboard as teamDashboard } from "@/routes/teams";
 import type { BreadcrumbItem, NavItem } from "@/types";
 
 type Props = {
@@ -41,7 +42,7 @@ const auth = computed(() => page.props.auth);
 const { isCurrentUrl, whenCurrentUrl } = useCurrentUrl();
 
 const dashboardUrl = computed(() =>
-    page.props.currentTeam ? dashboard(page.props.currentTeam.slug).url : dashboard().url,
+    page.props.currentTeam ? teamDashboard(page.props.currentTeam.slug).url : dashboard().url,
 );
 
 const activeItemStyles = "text-neutral-900 dark:bg-neutral-800 dark:text-neutral-100";

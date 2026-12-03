@@ -17,12 +17,13 @@ import {
     SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { dashboard } from "@/routes";
+import { dashboard as teamDashboard } from "@/routes/teams";
 import type { NavItem } from "@/types";
 
 const page = usePage();
 
 const dashboardUrl = computed(() =>
-    page.props.currentTeam ? dashboard(page.props.currentTeam.slug).url : dashboard().url,
+    page.props.currentTeam ? teamDashboard(page.props.currentTeam.slug).url : dashboard().url,
 );
 
 const mainNavItems = computed<NavItem[]>(() => [

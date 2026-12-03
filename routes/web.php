@@ -3,24 +3,68 @@
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Middleware\EnsureTeamMembership;
-use Illuminate\Foundation\Application;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
-Route::get('/', function () {
-    return Inertia::render('Welcome', [
-        'canLogin' => Route::has('login'),
-        'canRegister' => Route::has('register'),
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
+$roleView = static function (Request $request, string $page) {
+    $isAdmin = $request->user()->isAdmin();
+
+    return match ($page) {
+        'dashboard' => $isAdmin ? view('admin.dashboard') : view('staff.dashboard'),
+        'resident' => $isAdmin ? view('admin.resident') : view('staff.resident'),
+        'blotter' => $isAdmin ? view('admin.blotter') : view('staff.blotter'),
+        'account-settings' => $isAdmin
+            ? view('admin.account-settings')
+            : view('staff.account-settings'),
+        default => abort(404),
+    };
+};
+
+Route::get('/', function (Request $request) {
+    if (! $request->user()) {
+        return redirect()->guest(route('login'));
+    }
+
+    return to_route('dashboard');
 })->name('home');
 
-Route::get('/{current_team?}/dashboard', DashboardController::class)
-    ->middleware(['auth', 'verified', EnsureTeamMembership::class])
-    ->name('dashboard');
+Route::middleware('auth')->group(function () use ($roleView) {
+    Route::get('/dashboard', fn (Request $request) => $roleView(
+        $request,
+        'dashboard',
+    ))->name('dashboard');
 
-Route::middleware('auth')->group(function () {
+    Route::get('/{current_team}/dashboard', DashboardController::class)
+        ->middleware(['verified', EnsureTeamMembership::class])
+        ->name('teams.dashboard');
+
+    Route::get('/residents', fn (Request $request) => $roleView(
+        $request,
+        'resident',
+    ))->name('residents.index');
+
+    Route::get('/blotter', fn (Request $request) => $roleView(
+        $request,
+        'blotter',
+    ))->name('blotter.index');
+
+    Route::get('/settings', fn (Request $request) => $roleView(
+        $request,
+        'account-settings',
+    ))->name('settings.edit');
+
+    Route::middleware('admin')->group(function () {
+        Route::view('/staff', 'admin.staff')->name('admin.staff.index');
+        Route::view('/reports', 'admin.report')->name('admin.reports.index');
+        Route::view('/logs', 'admin.log')->name('admin.logs.index');
+    });
+
+    Route::middleware('staff')->group(function () {
+        Route::view('/households', 'staff.households')->name('households.index');
+        Route::view('/certificate-requests', 'staff.certificate-requests')
+            ->name('certificates.index');
+    });
+
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
