@@ -8,8 +8,7 @@ Admin/Staff roles, relational migrations, Eloquent models, and demo seed data.
 - PHP 8.3+ (the existing Composer project requires PHP 8.3)
 - Composer
 - Node.js and npm
-  <<<<<<< HEAD
-- MySQL server
+- MySQL server (pgAdmin is optional)
 
 ## Run locally
 
@@ -49,38 +48,6 @@ Open `http://127.0.0.1:8000` in your browser. For an existing database, use
 `php artisan migrate:fresh --seed` rebuilds the database from scratch and
 **deletes all existing data**.
 
-=======
-
-- pgAdmin
-
-## Local setup
-
-```sh
-composer install
-copy .env.example .env
-php artisan key:generate
-```
-
-Configure the MySQL connection in `.env`, create the database, then run:
-
-```sh
-php artisan migrate:fresh --seed
-php artisan wayfinder:generate --with-form --no-interaction
-npm install
-npm run dev
-```
-
-Make sure the pgAdmin service is running and listening on the host and
-port configured in `.env` before migrating. A `Connection refused` error means
-Laravel cannot reach the database server; start the service or correct `DB_HOST`
-and `DB_PORT` before retrying.
-
-In another terminal:
-
-```sh
-php artisan serve
-```
-
 ## Demo logins
 
 | Role  | Email                  | Password            |
@@ -109,20 +76,10 @@ Tables and relationships:
 - `residents` has many `certificate_requests`.
 - `certificate_types` has many `certificate_requests`.
 - `users` can process certificate requests.
-  <<<<<<< HEAD
-- `blotter_records` can reference resident complainants/respondents and the staff user who recorded them.
-
-`DatabaseSeeder` creates 930 demo records across the six seeded core tables on
-
 - `blotter_records` can reference resident complainants/respondents and the staff user who recorded them.
 
 `DatabaseSeeder` creates 930 demo records across the six seeded core tables on
 a fresh database. Blotter records start empty:
-
-- `certificate_requests` has many `payments`; users can record payments.
-
-`DatabaseSeeder` creates exactly 1,000 demo records across the seven core
-tables on a fresh database:
 
 | Table                  | Seeded records |
 | ---------------------- | -------------: |
@@ -132,7 +89,6 @@ tables on a fresh database:
 | `residents`            |            600 |
 | `certificate_types`    |             10 |
 | `certificate_requests` |            100 |
-| `blotter_records`      |              0 |
 
 Resident names are composed from local name lists and linked to 200 households
 across ten Puroks, with three residents per household and varied demographics
@@ -141,11 +97,10 @@ pending examples. The current schema drops the former payments table and
 request receipt-number field. The total is the sum of the six seeded core-table
 rows, not Laravel's framework tables.
 
-The Admin and Staff Blade shells are available at `/admin/*` and `/staff/*`
-after signing in with the corresponding role. Their page content sections are
-intentionally blank; each page has its own starter CSS and JavaScript assets.
-pending examples; payment records include paid and refunded examples. The total
-is the sum of these seven core-table rows, not Laravel's framework tables.
+The role-aware Blade shell is available at `/dashboard`, with module pages at
+`/staff`, `/residents`, `/households`, `/certificate-requests`, `/blotter`,
+`/reports`, `/logs`, and `/settings`. Page content is intentionally blank and
+ready for module implementation.
 
 ## Verify the foundation
 

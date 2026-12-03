@@ -5,10 +5,6 @@ namespace Database\Seeders;
 use App\Models\CertificateRequest;
 use App\Models\CertificateType;
 use App\Models\Household;
-<<<<<<< HEAD
-=======
-use App\Models\Payment;
->>>>>>> 5ad025881dfd1e4a6ce8e4154c30edc4762f5553
 use App\Models\Purok;
 use App\Models\Resident;
 use App\Models\User;
@@ -27,11 +23,7 @@ class DatabaseSeeder extends Seeder
             $residents = $this->seedResidents($households);
             $types = $this->seedCertificateTypes();
 
-<<<<<<< HEAD
             $this->seedCertificateRequests($residents, $types, $users);
-=======
-            $this->seedRequestsAndPayments($residents, $types, $users);
->>>>>>> 5ad025881dfd1e4a6ce8e4154c30edc4762f5553
         });
     }
 
@@ -227,11 +219,7 @@ class DatabaseSeeder extends Seeder
      * @param  array<int, CertificateType>  $types
      * @param  array{admin: User, staff: User, processor: User}  $users
      */
-<<<<<<< HEAD
     private function seedCertificateRequests(array $residents, array $types, array $users): void
-=======
-    private function seedRequestsAndPayments(array $residents, array $types, array $users): void
->>>>>>> 5ad025881dfd1e4a6ce8e4154c30edc4762f5553
     {
         $purposes = [
             'Employment application',
@@ -252,15 +240,8 @@ class DatabaseSeeder extends Seeder
                 $index < 70 => 'rejected',
                 default => 'pending',
             };
-<<<<<<< HEAD
             $processed = $status !== 'pending';
             $requestedAt = now()->subDays(100 - $index);
-=======
-            $paid = $index < 60;
-            $processed = $status !== 'pending';
-            $requestedAt = now()->subDays(100 - $index);
-            $orNumber = $paid ? sprintf('OR-2026-%04d', $number) : null;
->>>>>>> 5ad025881dfd1e4a6ce8e4154c30edc4762f5553
             $resident = $residents[$index * 3];
             $certificateType = $types[$index % count($types)];
 
@@ -272,33 +253,12 @@ class DatabaseSeeder extends Seeder
                     'processed_by' => $processed ? $users['processor']->id : null,
                     'purpose' => $purposes[$index % count($purposes)],
                     'status' => $status,
-<<<<<<< HEAD
-=======
-                    'or_number' => $orNumber,
->>>>>>> 5ad025881dfd1e4a6ce8e4154c30edc4762f5553
                     'requested_at' => $requestedAt,
                     'processed_at' => $processed ? $requestedAt->copy()->addDay() : null,
                     'released_at' => $status === 'released' ? $requestedAt->copy()->addDays(2) : null,
                     'remarks' => $status === 'rejected' ? 'Supporting documentation requires follow-up.' : null,
                 ],
             );
-<<<<<<< HEAD
-=======
-
-            if ($index < 70) {
-                Payment::query()->updateOrCreate(
-                    ['certificate_request_id' => $request->id],
-                    [
-                        'received_by' => $users['staff']->id,
-                        'or_number' => $orNumber,
-                        'amount' => $certificateType->fee,
-                        'status' => $paid ? 'paid' : 'refunded',
-                        'payment_method' => 'cash',
-                        'paid_at' => $requestedAt->copy()->addDay(),
-                    ],
-                );
-            }
->>>>>>> 5ad025881dfd1e4a6ce8e4154c30edc4762f5553
         }
     }
 }

@@ -9,10 +9,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-<<<<<<< HEAD
 use Illuminate\Database\Eloquent\Relations\HasMany;
-=======
->>>>>>> 5ad025881dfd1e4a6ce8e4154c30edc4762f5553
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
@@ -64,7 +61,6 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     {
         return $this->role === 'admin';
     }
-<<<<<<< HEAD
 
     /** @return HasMany<CertificateRequest, $this> */
     public function processedCertificateRequests(): HasMany
@@ -77,6 +73,4 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     {
         return $this->hasMany(BlotterRecord::class, 'recorded_by');
     }
-=======
->>>>>>> 5ad025881dfd1e4a6ce8e4154c30edc4762f5553
 }

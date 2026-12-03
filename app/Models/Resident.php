@@ -42,7 +42,6 @@ class Resident extends Model
     {
         return $this->hasMany(CertificateRequest::class);
     }
-<<<<<<< HEAD
 
     /** @return HasMany<BlotterRecord, $this> */
     public function filedBlotterRecords(): HasMany
@@ -55,6 +54,4 @@ class Resident extends Model
     {
         return $this->hasMany(BlotterRecord::class, 'respondent_id');
     }
-=======
->>>>>>> 5ad025881dfd1e4a6ce8e4154c30edc4762f5553
 }

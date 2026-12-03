@@ -3,7 +3,6 @@
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Middleware\EnsureTeamMembership;
-<<<<<<< HEAD
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -56,26 +55,6 @@ Route::middleware('auth')->group(function () use ($roleView) {
             ->name('certificates.index');
     });
 
-=======
-use Illuminate\Foundation\Application;
-use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
-
-Route::get('/', function () {
-    return Inertia::render('Welcome', [
-        'canLogin' => Route::has('login'),
-        'canRegister' => Route::has('register'),
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
-})->name('home');
-
-Route::get('/{current_team?}/dashboard', DashboardController::class)
-    ->middleware(['auth', 'verified', EnsureTeamMembership::class])
-    ->name('dashboard');
-
-Route::middleware('auth')->group(function () {
->>>>>>> 5ad025881dfd1e4a6ce8e4154c30edc4762f5553
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
