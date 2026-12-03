@@ -1,5 +1,4 @@
 <script setup>
-import Checkbox from "@/components/Checkbox.vue";
 import GuestLayout from "@/layouts/GuestLayout.vue";
 import InputError from "@/components/InputError.vue";
 import InputLabel from "@/components/InputLabel.vue";
@@ -30,7 +29,10 @@ const submit = () => {
 </script>
 
 <template>
-    <GuestLayout>
+    <GuestLayout
+        title="Sign in"
+        description="Sign in to your Barangay Records account."
+    >
         <Head title="Log in" />
 
         <div v-if="status" class="mb-4 text-sm font-medium text-green-600">
@@ -70,8 +72,14 @@ const submit = () => {
             </div>
 
             <div class="mt-4 block">
-                <label class="flex items-center">
-                    <Checkbox name="remember" v-model:checked="form.remember" />
+                <label for="remember" class="flex items-center">
+                    <input
+                        id="remember"
+                        v-model="form.remember"
+                        name="remember"
+                        type="checkbox"
+                        class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:focus:ring-indigo-600 dark:focus:ring-offset-gray-800"
+                    />
                     <span class="ms-2 text-sm text-gray-600 dark:text-gray-400">Remember me</span>
                 </label>
             </div>

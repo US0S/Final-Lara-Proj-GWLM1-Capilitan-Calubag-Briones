@@ -8,35 +8,45 @@ Admin/Staff roles, relational migrations, Eloquent models, and demo seed data.
 - PHP 8.3+ (the existing Composer project requires PHP 8.3)
 - Composer
 - Node.js and npm
-- pgAdmin
+- MySQL server
 
-## Local setup
+## Run locally
 
-```sh
+Open PowerShell in the project directory and install the dependencies:
+
+```powershell
 composer install
-copy .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 php artisan key:generate
+npm install
 ```
 
-Configure the MySQL connection in `.env`, create the database, then run:
+Configure the MySQL connection in `.env` and create the database named in
+`DB_DATABASE` (the example uses `barangay_records`). Make sure the MySQL server
+is running, then apply the migrations and seed the local demo accounts/data:
 
-```sh
-php artisan migrate:fresh --seed
+```powershell
+php artisan migrate --seed
 php artisan wayfinder:generate --with-form --no-interaction
-npm install
+```
+
+In one PowerShell window, start the Vite development server and leave it
+running:
+
+```powershell
 npm run dev
 ```
 
-Make sure the pgAdmin service is running and listening on the host and
-port configured in `.env` before migrating. A `Connection refused` error means
-Laravel cannot reach the database server; start the service or correct `DB_HOST`
-and `DB_PORT` before retrying.
+In a second PowerShell window, start Laravel:
 
-In another terminal:
-
-```sh
+```powershell
 php artisan serve
 ```
+
+Open `http://127.0.0.1:8000` in your browser. For an existing database, use
+`php artisan migrate` to apply pending schema changes without reseeding.
+`php artisan migrate:fresh --seed` rebuilds the database from scratch and
+**deletes all existing data**.
 
 The local project was created with Laravel 13 and Fortify-based authentication.
 Its existing authentication handlers render Blade login and registration
@@ -71,10 +81,10 @@ Tables and relationships:
 - `residents` has many `certificate_requests`.
 - `certificate_types` has many `certificate_requests`.
 - `users` can process certificate requests.
-- `certificate_requests` has many `payments`; users can record payments.
+- `blotter_records` can reference resident complainants/respondents and the staff user who recorded them.
 
-`DatabaseSeeder` creates exactly 1,000 demo records across the seven core
-tables on a fresh database:
+`DatabaseSeeder` creates 930 demo records across the six seeded core tables on
+a fresh database. Blotter records start empty:
 
 | Table                  | Seeded records |
 | ---------------------- | -------------: |
@@ -84,13 +94,18 @@ tables on a fresh database:
 | `residents`            |            600 |
 | `certificate_types`    |             10 |
 | `certificate_requests` |            100 |
-| `payments`             |             70 |
+| `blotter_records`      |              0 |
 
 Resident names are composed from local name lists and linked to 200 households
 across ten Puroks, with three residents per household and varied demographics
 and residency statuses. Requests include released, approved, rejected, and
-pending examples; payment records include paid and refunded examples. The total
-is the sum of these seven core-table rows, not Laravel's framework tables.
+pending examples. The current schema drops the former payments table and
+request receipt-number field. The total is the sum of the six seeded core-table
+rows, not Laravel's framework tables.
+
+The Admin and Staff Blade shells are available at `/admin/*` and `/staff/*`
+after signing in with the corresponding role. Their page content sections are
+intentionally blank; each page has its own starter CSS and JavaScript assets.
 
 ## Verify the foundation
 

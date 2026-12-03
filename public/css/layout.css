@@ -1,0 +1,242 @@
+:root {
+    color-scheme: light;
+    font-family: Arial, Helvetica, sans-serif;
+    --brand-green: #04391A;
+    --brand-green-hover: #075227;
+    --brand-green-light: #B7E4C4;
+    --white: #FFFFFF;
+    background: var(--white);
+    color: var(--brand-green);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    background: var(--white);
+}
+
+.application-shell {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+    background: var(--white);
+}
+
+.site-navigation {
+    position: fixed;
+    z-index: 20;
+    inset: 0 auto 0 0;
+    display: flex;
+    width: 248px;
+    height: 100vh;
+    min-height: 100vh;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: 18px 12px;
+    border-right: 1px solid var(--brand-green);
+    background: var(--brand-green);
+}
+
+.site-header {
+    display: flex;
+    min-height: 64px;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 24px;
+    border-bottom: 1px solid #DCE7DF;
+    background: var(--white);
+}
+
+.application-main {
+    display: flex;
+    width: calc(100% - 248px);
+    min-height: 100vh;
+    margin-left: 248px;
+    min-width: 0;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 8px 18px;
+    color: var(--white);
+    text-decoration: none;
+}
+
+.brand strong,
+.brand small {
+    display: block;
+}
+
+.brand strong {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.brand small {
+    margin-top: 3px;
+    color: #D3E5D8;
+    font-size: 11px;
+}
+
+.brand-mark {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    place-items: center;
+    border: 1px solid var(--white);
+    border-radius: 9px;
+    background: var(--white);
+    color: var(--brand-green);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.navigation-label {
+    margin: 14px 10px 8px;
+    color: #D3E5D8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.navigation {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.navigation-link {
+    display: flex;
+    width: 100%;
+    min-height: 42px;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: #F1F7F3;
+    font: inherit;
+    font-size: 13px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease;
+}
+
+.navigation-link:hover,
+.navigation-link:focus-visible {
+    background: var(--brand-green-hover);
+    color: var(--white);
+}
+
+.navigation-link.is-active {
+    background: var(--white);
+    color: var(--brand-green);
+    font-weight: 700;
+}
+
+.navigation-link:focus-visible,
+.navigation-toggle:focus-visible {
+    outline: 2px solid var(--brand-green-light);
+    outline-offset: 2px;
+}
+
+.navigation-icon {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    color: currentColor;
+}
+
+.logout-form {
+    margin-top: auto;
+}
+
+.navigation-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid #B8CCBE;
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--brand-green);
+    cursor: pointer;
+}
+
+.navigation-toggle svg {
+    width: 20px;
+    height: 20px;
+}
+
+.page-title {
+    flex: 1;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.user-role {
+    color: #315F42;
+    font-size: 12px;
+}
+
+.workspace {
+    flex: 1;
+    min-width: 0;
+    padding: 24px;
+    background: var(--white);
+}
+
+@media (max-width: 760px) {
+    .site-navigation {
+        width: min(280px, 85vw);
+        min-height: 100vh;
+        transform: translateX(-100%);
+        transition: transform 160ms ease;
+        box-shadow: 12px 0 28px rgba(4, 57, 26, 0.22);
+    }
+
+    .site-navigation.is-open {
+        transform: translateX(0);
+    }
+
+    .application-main {
+        width: 100%;
+        min-height: 100vh;
+        margin-left: 0;
+    }
+
+    .site-header {
+        min-height: 60px;
+        padding: 8px 14px;
+    }
+
+    .navigation-toggle {
+        display: flex;
+    }
+
+    .page-title {
+        font-size: 15px;
+    }
+
+    .workspace {
+        padding: 16px;
+    }
+}
