@@ -35,16 +35,16 @@ defineProps<{
     min-height: 100vh;
     place-items: center;
     padding: 24px;
-    background: #FFFFFF;
-    color: #04391A;
+    background: #ffffff;
+    color: #04391a;
 }
 
 .auth-card {
     width: min(100%, 440px);
     padding: 32px;
-    border: 1px solid #E5E7EB;
+    border: 1px solid #e5e7eb;
     border-radius: 12px;
-    background: #FFFFFF;
+    background: #ffffff;
 }
 
 .auth-brand {
@@ -52,7 +52,7 @@ defineProps<{
     align-items: center;
     gap: 12px;
     margin-bottom: 28px;
-    color: #04391A;
+    color: #04391a;
     text-decoration: none;
 }
 
@@ -63,8 +63,8 @@ defineProps<{
     flex: 0 0 44px;
     place-items: center;
     border-radius: 8px;
-    background: #04391A;
-    color: #FFFFFF;
+    background: #04391a;
+    color: #ffffff;
     font-size: 13px;
     font-weight: 700;
 }
@@ -81,7 +81,7 @@ defineProps<{
 }
 
 .auth-brand-caption {
-    color: #04391A;
+    color: #04391a;
     font-size: 12px;
 }
 
@@ -91,14 +91,14 @@ defineProps<{
 
 .auth-heading h1 {
     margin: 0;
-    color: #04391A;
+    color: #04391a;
     font-size: 22px;
     font-weight: 700;
 }
 
 .auth-heading p {
     margin: 8px 0 0;
-    color: #04391A;
+    color: #04391a;
     font-size: 14px;
     line-height: 1.5;
 }
@@ -115,7 +115,7 @@ defineProps<{
 
 .auth-form :deep(label),
 .auth-form :deep(label span) {
-    color: #04391A;
+    color: #04391a;
 }
 
 .auth-form :deep(input:not([type="checkbox"])) {
@@ -123,19 +123,19 @@ defineProps<{
     min-height: 44px;
     margin-top: 7px;
     padding: 10px 12px;
-    border: 1px solid #E5E7EB;
+    border: 1px solid #e5e7eb;
     border-radius: 6px;
-    background: #FFFFFF;
-    color: #04391A;
+    background: #ffffff;
+    color: #04391a;
     box-shadow: none;
 }
 
 .auth-form :deep(input[type="checkbox"]) {
     width: 16px;
     height: 16px;
-    border: 1px solid #E5E7EB;
-    background: #FFFFFF;
-    accent-color: #04391A;
+    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    accent-color: #04391a;
 }
 
 .auth-form :deep(input:focus-visible) {
@@ -145,7 +145,7 @@ defineProps<{
 }
 
 .auth-form :deep(a) {
-    color: #04391A;
+    color: #04391a;
 }
 
 .auth-form :deep(a:hover) {
@@ -157,8 +157,8 @@ defineProps<{
     padding: 10px 16px;
     border: 0;
     border-radius: 6px;
-    background: #04391A;
-    color: #FFFFFF;
+    background: #04391a;
+    color: #ffffff;
     font: inherit;
     font-size: 14px;
     font-weight: 600;
@@ -177,7 +177,7 @@ defineProps<{
 
 .auth-form :deep([class*="text-red-"]),
 .auth-form :deep([class*="text-green-"]) {
-    color: #04391A;
+    color: #04391a;
 }
 
 @media (max-width: 480px) {

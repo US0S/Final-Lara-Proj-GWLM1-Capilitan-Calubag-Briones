@@ -6,9 +6,19 @@ use App\Http\Middleware\EnsureTeamMembership;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-$roleView = static fn (Request $request, string $view) => view(
-    ($request->user()->isAdmin() ? 'admin.' : 'staff.').$view,
-);
+$roleView = static function (Request $request, string $page) {
+    $isAdmin = $request->user()->isAdmin();
+
+    return match ($page) {
+        'dashboard' => $isAdmin ? view('admin.dashboard') : view('staff.dashboard'),
+        'resident' => $isAdmin ? view('admin.resident') : view('staff.resident'),
+        'blotter' => $isAdmin ? view('admin.blotter') : view('staff.blotter'),
+        'account-settings' => $isAdmin
+            ? view('admin.account-settings')
+            : view('staff.account-settings'),
+        default => abort(404),
+    };
+};
 
 Route::get('/', function (Request $request) {
     if (! $request->user()) {

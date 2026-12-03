@@ -29,10 +29,7 @@ const submit = () => {
 </script>
 
 <template>
-    <GuestLayout
-        title="Sign in"
-        description="Sign in to your Barangay Records account."
-    >
+    <GuestLayout title="Sign in" description="Sign in to your Barangay Records account.">
         <Head title="Log in" />
 
         <div v-if="status" class="mb-4 text-sm font-medium text-green-600">
