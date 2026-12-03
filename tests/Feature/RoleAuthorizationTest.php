@@ -5,12 +5,19 @@ namespace Tests\Feature;
 use App\Models\CertificateRequest;
 use App\Models\CertificateType;
 use App\Models\Household;
+<<<<<<< HEAD
+=======
+use App\Models\Payment;
+>>>>>>> 5ad025881dfd1e4a6ce8e4154c30edc4762f5553
 use App\Models\Purok;
 use App\Models\Resident;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+<<<<<<< HEAD
 use Illuminate\Support\Facades\Schema;
+=======
+>>>>>>> 5ad025881dfd1e4a6ce8e4154c30edc4762f5553
 use Tests\TestCase;
 
 class RoleAuthorizationTest extends TestCase
@@ -27,19 +34,31 @@ class RoleAuthorizationTest extends TestCase
         $this->assertDatabaseCount('residents', 600);
         $this->assertDatabaseCount('certificate_types', 10);
         $this->assertDatabaseCount('certificate_requests', 100);
+<<<<<<< HEAD
         $this->assertSame(
             930,
+=======
+        $this->assertDatabaseCount('payments', 70);
+        $this->assertSame(
+            1000,
+>>>>>>> 5ad025881dfd1e4a6ce8e4154c30edc4762f5553
             User::query()->count()
                 + Purok::query()->count()
                 + Household::query()->count()
                 + Resident::query()->count()
                 + CertificateType::query()->count()
+<<<<<<< HEAD
                 + CertificateRequest::query()->count(),
         );
         $this->assertFalse(Schema::hasTable('payments'));
         $this->assertFalse(Schema::hasColumn('certificate_requests', 'or_number'));
         $this->assertTrue(Schema::hasTable('blotter_records'));
         $this->assertTrue(Schema::hasColumn('households', 'head_resident_id'));
+=======
+                + CertificateRequest::query()->count()
+                + Payment::query()->count(),
+        );
+>>>>>>> 5ad025881dfd1e4a6ce8e4154c30edc4762f5553
         $this->assertDatabaseHas('users', [
             'email' => 'admin@barangay.local',
             'role' => 'admin',
@@ -55,11 +74,17 @@ class RoleAuthorizationTest extends TestCase
         $this->seed(DatabaseSeeder::class);
 
         foreach (['admin@barangay.local', 'staff@barangay.local'] as $email) {
+<<<<<<< HEAD
+=======
+            $user = User::query()->where('email', $email)->firstOrFail();
+
+>>>>>>> 5ad025881dfd1e4a6ce8e4154c30edc4762f5553
             $this->post(route('login'), [
                 'email' => $email,
                 'password' => 'BarangayDemo2026!',
             ])->assertRedirect(route('dashboard', absolute: false));
 
+<<<<<<< HEAD
             $this->assertAuthenticatedAs(User::query()->where('email', $email)->firstOrFail());
             $this->post(route('logout'));
         }
@@ -175,4 +200,10 @@ class RoleAuthorizationTest extends TestCase
         $this->post(route('logout'))->assertRedirect('/');
         $this->assertGuest();
     }
+=======
+            $this->assertAuthenticatedAs($user);
+            $this->post(route('logout'));
+        }
+    }
+>>>>>>> 5ad025881dfd1e4a6ce8e4154c30edc4762f5553
 }

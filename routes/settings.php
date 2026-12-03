@@ -10,6 +10,11 @@ use Illuminate\Auth\Middleware\RequirePassword;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth'])->group(function () {
+<<<<<<< HEAD
+=======
+    Route::redirect('settings', '/settings/profile');
+
+>>>>>>> 5ad025881dfd1e4a6ce8e4154c30edc4762f5553
     Route::get('settings/profile', [ProfileController::class, 'edit'])->name('settings.profile.edit');
     Route::patch('settings/profile', [ProfileController::class, 'update'])->name('settings.profile.update');
 });

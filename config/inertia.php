@@ -48,8 +48,11 @@ return [
         'vue',
     ],
 
+<<<<<<< HEAD
     'use_script_element_for_initial_page' => true,
 
+=======
+>>>>>>> 5ad025881dfd1e4a6ce8e4154c30edc4762f5553
     /*
     |--------------------------------------------------------------------------
     | Testing

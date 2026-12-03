@@ -32,7 +32,11 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
+<<<<<<< HEAD
         return redirect(route('dashboard', absolute: false));
+=======
+        return redirect()->intended(route('dashboard', absolute: false));
+>>>>>>> 5ad025881dfd1e4a6ce8e4154c30edc4762f5553
     }
 
     /**

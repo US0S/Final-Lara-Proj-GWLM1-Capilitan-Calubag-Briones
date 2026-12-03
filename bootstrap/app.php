@@ -4,7 +4,10 @@ use App\Http\Middleware\AdminMiddleware;
 use App\Http\Middleware\HandleAppearance;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\SetTeamUrlDefaults;
+<<<<<<< HEAD
 use App\Http\Middleware\StaffMiddleware;
+=======
+>>>>>>> 5ad025881dfd1e4a6ce8e4154c30edc4762f5553
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -18,11 +21,16 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+<<<<<<< HEAD
         $middleware->redirectUsersTo('/dashboard');
 
         $middleware->alias([
             'admin' => AdminMiddleware::class,
             'staff' => StaffMiddleware::class,
+=======
+        $middleware->alias([
+            'admin' => AdminMiddleware::class,
+>>>>>>> 5ad025881dfd1e4a6ce8e4154c30edc4762f5553
         ]);
 
         $middleware->web(append: [

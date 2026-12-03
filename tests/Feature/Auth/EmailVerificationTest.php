@@ -28,7 +28,13 @@ test('email can be verified', function () {
 
     Event::assertDispatched(Verified::class);
     expect($user->fresh()->hasVerifiedEmail())->toBeTrue();
+<<<<<<< HEAD
     $response->assertRedirect(route('dashboard', absolute: false).'?verified=1');
+=======
+    $response->assertRedirect(route('dashboard', [
+        'current_team' => $user->currentTeam->slug,
+    ], absolute: false).'?verified=1');
+>>>>>>> 5ad025881dfd1e4a6ce8e4154c30edc4762f5553
 });
 
 test('email is not verified with invalid hash', function () {

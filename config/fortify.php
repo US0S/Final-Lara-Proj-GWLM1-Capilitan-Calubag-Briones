@@ -163,6 +163,10 @@ return [
     'features' => [
         Features::registration(),
         Features::resetPasswords(),
+<<<<<<< HEAD
+=======
+        Features::emailVerification(),
+>>>>>>> 5ad025881dfd1e4a6ce8e4154c30edc4762f5553
         Features::twoFactorAuthentication([
             'confirm' => true,
             'confirmPassword' => true,
