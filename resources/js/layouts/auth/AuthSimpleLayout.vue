@@ -12,9 +12,13 @@ defineProps<{
     <main class="auth-shell">
         <section class="auth-card">
             <Link :href="home()" class="auth-brand">
-                <span class="auth-brand-mark" aria-hidden="true">BR</span>
+                <img
+                    class="auth-brand-seal"
+                    src="/images/barangay-bahaghari-logo.png"
+                    alt="Barangay Bahaghari official seal"
+                />
                 <span class="auth-brand-copy">
-                    <span class="auth-brand-name">Barangay Records</span>
+                    <span class="auth-brand-name">Barangay Bahaghari</span>
                     <span class="auth-brand-caption">Records &amp; Issuance System</span>
                 </span>
             </Link>
@@ -56,17 +60,16 @@ defineProps<{
     text-decoration: none;
 }
 
-.auth-brand-mark {
-    display: grid;
-    width: 44px;
-    height: 44px;
-    flex: 0 0 44px;
-    place-items: center;
-    border-radius: 8px;
-    background: #04391a;
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: 700;
+.auth-brand-seal {
+    display: block;
+    width: 100px;
+    height: 100px;
+    flex: 0 0 100px;
+    padding: 2px;
+    border: 2px solid #d6a64f;
+    border-radius: 50%;
+    background: #ffffff;
+    object-fit: cover;
 }
 
 .auth-brand-copy {
@@ -136,6 +139,20 @@ defineProps<{
     border: 1px solid #e5e7eb;
     background: #ffffff;
     accent-color: #04391a;
+}
+
+.auth-form :deep(input[type="checkbox"].remember-checkbox) {
+    width: 18px;
+    height: 18px;
+    border-color: #9ca3af;
+    appearance: auto;
+    accent-color: #04391a;
+    cursor: pointer;
+}
+
+.auth-form :deep(input[type="checkbox"].remember-checkbox:focus-visible) {
+    outline: 2px solid #d6a64f;
+    outline-offset: 2px;
 }
 
 .auth-form :deep(input:focus-visible) {

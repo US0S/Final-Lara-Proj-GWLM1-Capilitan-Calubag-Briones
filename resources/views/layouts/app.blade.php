@@ -29,16 +29,22 @@
                 ['label' => 'Blotter', 'route' => 'blotter.index', 'active' => 'blotter.*', 'icon' => 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M8 13h8 M8 17h8'],
                 ['label' => 'Account Settings', 'route' => 'settings.edit', 'active' => 'settings.edit', 'icon' => 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 0 0-1.76.58l-.05.07h-3.4l-.05-.07a1.7 1.7 0 0 0-1.76-.58l-.08.02-1.7-2.94.06-.06A1.7 1.7 0 0 0 9.6 15l-.09-.03v-3.4l.09-.03a1.7 1.7 0 0 0-.34-1.88l-.06-.06 1.7-2.94.08.02a1.7 1.7 0 0 0 1.76.58l.05-.07h3.4l.05.07a1.7 1.7 0 0 0 1.76.58l.08-.02 1.7 2.94-.06.06A1.7 1.7 0 0 0 19.4 12l.09.03v3.4z'],
             ];
+        $navigation = array_values(array_filter(
+            $navigation,
+            fn ($item) => \Illuminate\Support\Facades\Route::has($item['route']),
+        ));
         $currentPage = collect($navigation)->first(
             fn ($item) => request()->routeIs($item['active']),
         );
     @endphp
     <div class="application-shell">
         <aside class="site-navigation" id="primary-navigation" aria-label="Primary navigation">
-            <a class="brand" href="{{ route('dashboard') }}">
-                <span class="brand-mark" aria-hidden="true">BR</span>
+            <a class="brand" href="{{ Route::has('dashboard') ? route('dashboard') : route('home') }}">
+                <span class="brand-seal-wrap">
+                    <img class="brand-seal" src="{{ asset('images/barangay-bahaghari-logo.png') }}" alt="Barangay Bahaghari official seal">
+                </span>
                 <span>
-                    <strong>Barangay Records</strong>
+                    <strong>Barangay Bahaghari</strong>
                     <small>Records &amp; Issuance System</small>
                 </span>
             </a>
@@ -74,7 +80,10 @@
                     </svg>
                 </button>
                 <h1 class="page-title">@yield('page-title', $currentPage['label'] ?? 'Workspace')</h1>
-                <span class="user-role">{{ $isAdmin ? 'Administrator' : 'Staff' }}</span>
+                <span class="user-identity">
+                    <span class="user-name">{{ auth()->user()->name }}</span>
+                    <span class="user-role">{{ $isAdmin ? 'Administrator' : 'Staff' }}</span>
+                </span>
             </header>
             <main class="workspace">
                 @yield('content')
