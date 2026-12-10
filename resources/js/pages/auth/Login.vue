@@ -68,16 +68,16 @@ const submit = () => {
                 <InputError class="mt-2" :message="form.errors.password" />
             </div>
 
-            <div class="mt-4 block">
-                <label for="remember" class="flex items-center">
+            <div class="mt-4">
+                <label for="remember" class="remember-label">
                     <input
                         id="remember"
                         v-model="form.remember"
                         name="remember"
                         type="checkbox"
-                        class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:focus:ring-indigo-600 dark:focus:ring-offset-gray-800"
+                        class="remember-checkbox"
                     />
-                    <span class="ms-2 text-sm text-gray-600 dark:text-gray-400">Remember me</span>
+                    <span>Remember me</span>
                 </label>
             </div>
 
@@ -101,3 +101,14 @@ const submit = () => {
         </form>
     </GuestLayout>
 </template>
+
+<style scoped>
+.remember-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #4b5563;
+    font-size: 14px;
+    cursor: pointer;
+}
+</style>
