@@ -1,7 +1,7 @@
 # Barangay Records & Issuance System
 
-Week 2 foundation for the Barangay Records & Issuance System: authentication,
-Admin/Staff roles, relational migrations, Eloquent models, and demo seed data.
+Barangay Records & Issuance System with authentication, Admin/Staff roles,
+resident registry, relational migrations, and local demo accounts.
 
 ## Project requirements
 
@@ -23,10 +23,11 @@ npm install
 
 Configure the MySQL connection in `.env` and create the database named in
 `DB_DATABASE` (the example uses `barangay_records`). Make sure the MySQL server
-is running, then apply the migrations and seed the local demo accounts/data:
+is running, then apply the migrations and seed the two local demo accounts:
 
 ```powershell
 php artisan migrate --seed
+php artisan storage:link
 php artisan wayfinder:generate --with-form --no-interaction
 ```
 
@@ -55,10 +56,9 @@ Open `http://127.0.0.1:8000` in your browser. For an existing database, use
 | Admin | `admin@barangay.local` | `BarangayDemo2026!` |
 | Staff | `staff@barangay.local` | `BarangayDemo2026!` |
 
-The seeder makes ten demo accounts total, including the two shown above. The
-additional staff accounts are `staff01@barangay.local` through
-`staff08@barangay.local`, all with the same local-only demo password. Change
-or remove these credentials before any non-local deployment.
+The seeder creates only the two demo accounts shown above. Both use a
+local-only demo password; change or remove these credentials before any
+non-local deployment.
 
 Newly registered users always receive the `staff` role. The registration
 handler does not accept a submitted role, and `users.role` is excluded from
@@ -78,29 +78,32 @@ Tables and relationships:
 - `users` can process certificate requests.
 - `blotter_records` can reference resident complainants/respondents and the staff user who recorded them.
 
-`DatabaseSeeder` creates 930 demo records across the six seeded core tables on
-a fresh database. Blotter records start empty:
+`DatabaseSeeder` creates only the two demo login accounts on a fresh database.
+All barangay record tables start empty and can be populated through the
+application. Sample data is retained in `SampleBarangayDataSeeder` but disabled
+by default; uncomment its call in `DatabaseSeeder` when the UI is ready.
 
 | Table                  | Seeded records |
 | ---------------------- | -------------: |
-| `users`                |             10 |
-| `puroks`               |             10 |
-| `households`           |            200 |
-| `residents`            |            600 |
-| `certificate_types`    |             10 |
-| `certificate_requests` |            100 |
+| `users`                |              2 |
+| `puroks`               |              0 |
+| `households`           |              0 |
+| `residents`            |              0 |
+| `certificate_types`    |              0 |
+| `certificate_requests` |              0 |
 
-Resident names are composed from local name lists and linked to 200 households
-across ten Puroks, with three residents per household and varied demographics
-and residency statuses. Requests include released, approved, rejected, and
-pending examples. The current schema drops the former payments table and
-request receipt-number field. The total is the sum of the six seeded core-table
-rows, not Laravel's framework tables.
+All barangay record tables start empty; the Admin and Staff demo logins above
+are the only records created by the default seeder.
 
-The role-aware Blade shell is available at `/dashboard`, with module pages at
-`/staff`, `/residents`, `/households`, `/certificate-requests`, `/blotter`,
-`/reports`, `/logs`, and `/settings`. Page content is intentionally blank and
-ready for module implementation.
+The resident registry is available at `/residents` for Admin and Staff users.
+It supports resident profiles, household assignment, local photo uploads,
+search and demographic filters, and Admin-only deletion. Run
+`php artisan storage:link` to serve resident photos from local storage.
+
+The role-aware Blade shell is available at `/dashboard`, with deferred module
+pages at `/staff`, `/households`, `/certificate-requests`, `/blotter`,
+`/reports`, `/logs`, and `/settings`. Those pages remain intentionally blank
+until their modules are implemented.
 
 ## Verify the foundation
 

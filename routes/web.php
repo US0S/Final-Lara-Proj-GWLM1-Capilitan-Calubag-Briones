@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ResidentController;
 use App\Http\Middleware\EnsureTeamMembership;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -11,7 +12,6 @@ $roleView = static function (Request $request, string $page) {
 
     return match ($page) {
         'dashboard' => $isAdmin ? view('admin.dashboard') : view('staff.dashboard'),
-        'resident' => $isAdmin ? view('admin.resident') : view('staff.resident'),
         'blotter' => $isAdmin ? view('admin.blotter') : view('staff.blotter'),
         'account-settings' => $isAdmin
             ? view('admin.account-settings')
@@ -38,10 +38,10 @@ Route::middleware('auth')->group(function () use ($roleView) {
         ->middleware(['verified', EnsureTeamMembership::class])
         ->name('teams.dashboard');
 
-    Route::get('/residents', fn (Request $request) => $roleView(
-        $request,
-        'resident',
-    ))->name('residents.index');
+    Route::resource('residents', ResidentController::class)->except(['destroy']);
+    Route::delete('/residents/{resident}', [ResidentController::class, 'destroy'])
+        ->middleware('admin')
+        ->name('residents.destroy');
 
     Route::get('/blotter', fn (Request $request) => $roleView(
         $request,
