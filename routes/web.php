@@ -3,6 +3,7 @@
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ResidentController;
+use App\Http\Controllers\StaffController;
 use App\Http\Middleware\EnsureTeamMembership;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -54,7 +55,9 @@ Route::middleware('auth')->group(function () use ($roleView) {
     ))->name('settings.edit');
 
     Route::middleware('admin')->group(function () {
-        Route::view('/staff', 'admin.staff')->name('admin.staff.index');
+        Route::resource('staff', StaffController::class)
+            ->except(['show'])
+            ->names('admin.staff');
         Route::view('/reports', 'admin.report')->name('admin.reports.index');
         Route::view('/logs', 'admin.log')->name('admin.logs.index');
     });

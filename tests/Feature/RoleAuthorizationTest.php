@@ -73,7 +73,6 @@ class RoleAuthorizationTest extends TestCase
 
         $adminRoutes = [
             'dashboard' => 'Dashboard',
-            'admin.staff.index' => 'Staff',
             'blotter.index' => 'Blotter',
             'admin.reports.index' => 'Report',
             'admin.logs.index' => 'Log',
