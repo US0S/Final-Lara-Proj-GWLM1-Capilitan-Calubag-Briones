@@ -2,13 +2,9 @@
 
 namespace Tests\Feature;
 
-use App\Models\CertificateRequest;
-use App\Models\CertificateType;
-use App\Models\Household;
-use App\Models\Purok;
-use App\Models\Resident;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\SampleBarangayDataSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
@@ -17,25 +13,16 @@ class RoleAuthorizationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_database_seeder_creates_demo_records_for_each_core_table(): void
+    public function test_database_seeder_creates_only_the_two_demo_login_accounts(): void
     {
         $this->seed(DatabaseSeeder::class);
 
-        $this->assertDatabaseCount('users', 10);
-        $this->assertDatabaseCount('puroks', 10);
-        $this->assertDatabaseCount('households', 200);
-        $this->assertDatabaseCount('residents', 600);
-        $this->assertDatabaseCount('certificate_types', 10);
-        $this->assertDatabaseCount('certificate_requests', 100);
-        $this->assertSame(
-            930,
-            User::query()->count()
-                + Purok::query()->count()
-                + Household::query()->count()
-                + Resident::query()->count()
-                + CertificateType::query()->count()
-                + CertificateRequest::query()->count(),
-        );
+        $this->assertDatabaseCount('users', 2);
+        $this->assertDatabaseCount('puroks', 0);
+        $this->assertDatabaseCount('households', 0);
+        $this->assertDatabaseCount('residents', 0);
+        $this->assertDatabaseCount('certificate_types', 0);
+        $this->assertDatabaseCount('certificate_requests', 0);
         $this->assertFalse(Schema::hasTable('payments'));
         $this->assertFalse(Schema::hasColumn('certificate_requests', 'or_number'));
         $this->assertTrue(Schema::hasTable('blotter_records'));
@@ -48,6 +35,19 @@ class RoleAuthorizationTest extends TestCase
             'email' => 'staff@barangay.local',
             'role' => 'staff',
         ]);
+    }
+
+    public function test_optional_sample_data_seeder_populates_records_when_run_explicitly(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $this->seed(SampleBarangayDataSeeder::class);
+
+        $this->assertDatabaseCount('users', 2);
+        $this->assertDatabaseCount('puroks', 10);
+        $this->assertDatabaseCount('households', 200);
+        $this->assertDatabaseCount('residents', 600);
+        $this->assertDatabaseCount('certificate_types', 10);
+        $this->assertDatabaseCount('certificate_requests', 100);
     }
 
     public function test_seeded_admin_and_staff_accounts_can_log_in(): void
@@ -74,7 +74,6 @@ class RoleAuthorizationTest extends TestCase
         $adminRoutes = [
             'dashboard' => 'Dashboard',
             'admin.staff.index' => 'Staff',
-            'residents.index' => 'Resident',
             'blotter.index' => 'Blotter',
             'admin.reports.index' => 'Report',
             'admin.logs.index' => 'Log',
@@ -96,7 +95,6 @@ class RoleAuthorizationTest extends TestCase
 
         $staffRoutes = [
             'dashboard' => 'Dashboard',
-            'residents.index' => 'Resident',
             'households.index' => 'Households',
             'certificates.index' => 'Certificate Requests',
             'blotter.index' => 'Blotter',

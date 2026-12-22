@@ -14,6 +14,17 @@ test('authenticated users visiting the login page are sent to the dashboard', fu
         ->assertRedirect(route('dashboard'));
 });
 
+test('dashboard layout uses a cache-busted stylesheet URL', function () {
+    $response = $this->actingAs(User::factory()->create())
+        ->get(route('dashboard'));
+
+    $response->assertOk()
+        ->assertSee(
+            asset('css/layout.css').'?v='.filemtime(public_path('css/layout.css')),
+            false,
+        );
+});
+
 test('users can authenticate using the login screen', function () {
     $user = User::factory()->create();
 
