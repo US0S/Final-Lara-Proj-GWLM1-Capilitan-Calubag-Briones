@@ -10,8 +10,10 @@ use App\Http\Responses\RegisterResponse;
 use App\Http\Responses\TwoFactorLoginResponse;
 use App\Http\Responses\VerifyEmailResponse;
 use App\Models\TeamInvitation;
+use App\Models\User;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
@@ -44,8 +46,28 @@ class FortifyServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureActions();
+        $this->configureAuthentication();
         $this->configureViews();
         $this->configureRateLimiting();
+    }
+
+    private function configureAuthentication(): void
+    {
+        Fortify::authenticateUsing(function (Request $request): ?User {
+            $email = $request->input(Fortify::username());
+            $password = $request->input('password');
+
+            if (! is_string($email) || ! is_string($password)) {
+                return null;
+            }
+
+            $user = User::query()
+                ->where(Fortify::username(), Str::lower($email))
+                ->where('is_active', true)
+                ->first();
+
+            return $user && Hash::check($password, $user->password) ? $user : null;
+        });
     }
 
     /**
