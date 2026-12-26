@@ -23,6 +23,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::define('isAdmin', fn (User $user): bool => $user->isAdmin());
+        Gate::define('admin-only', fn (User $user): bool => $user->isAdmin());
 
         Vite::prefetch(concurrency: 3);
     }

@@ -30,10 +30,8 @@ Route::get('/', function (Request $request) {
 })->name('home');
 
 Route::middleware('auth')->group(function () use ($roleView) {
-    Route::get('/dashboard', fn (Request $request) => $roleView(
-        $request,
-        'dashboard',
-    ))->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+        ->name('dashboard');
 
     Route::get('/{current_team}/dashboard', DashboardController::class)
         ->middleware(['verified', EnsureTeamMembership::class])

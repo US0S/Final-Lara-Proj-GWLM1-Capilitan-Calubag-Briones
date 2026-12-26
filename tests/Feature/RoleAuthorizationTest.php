@@ -13,16 +13,16 @@ class RoleAuthorizationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_database_seeder_creates_only_the_two_demo_login_accounts(): void
+    public function test_database_seeder_creates_demo_accounts_and_sample_records(): void
     {
         $this->seed(DatabaseSeeder::class);
 
         $this->assertDatabaseCount('users', 2);
-        $this->assertDatabaseCount('puroks', 0);
-        $this->assertDatabaseCount('households', 0);
-        $this->assertDatabaseCount('residents', 0);
-        $this->assertDatabaseCount('certificate_types', 0);
-        $this->assertDatabaseCount('certificate_requests', 0);
+        $this->assertDatabaseCount('puroks', 10);
+        $this->assertDatabaseCount('households', 200);
+        $this->assertDatabaseCount('residents', 600);
+        $this->assertDatabaseCount('certificate_types', 10);
+        $this->assertDatabaseCount('certificate_requests', 100);
         $this->assertFalse(Schema::hasTable('payments'));
         $this->assertFalse(Schema::hasColumn('certificate_requests', 'or_number'));
         $this->assertTrue(Schema::hasTable('blotter_records'));
@@ -35,9 +35,15 @@ class RoleAuthorizationTest extends TestCase
             'email' => 'staff@barangay.local',
             'role' => 'staff',
         ]);
+
+        $this->actingAs(User::query()->where('role', 'admin')->firstOrFail())
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('600')
+            ->assertSee('Residents by Purok');
     }
 
-    public function test_optional_sample_data_seeder_populates_records_when_run_explicitly(): void
+    public function test_sample_data_seeder_can_be_rerun_without_duplicate_records(): void
     {
         $this->seed(DatabaseSeeder::class);
         $this->seed(SampleBarangayDataSeeder::class);
@@ -65,7 +71,7 @@ class RoleAuthorizationTest extends TestCase
         }
     }
 
-    public function test_admin_and_staff_shell_routes_are_role_restricted_and_content_is_empty(): void
+    public function test_admin_and_staff_workspace_routes_are_role_restricted(): void
     {
         $this->seed(DatabaseSeeder::class);
         $admin = User::query()->where('role', 'admin')->firstOrFail();
@@ -86,7 +92,9 @@ class RoleAuthorizationTest extends TestCase
             $response->assertOk()->assertSee($label);
             $response->assertSee('class="navigation-link is-active"', false);
             $response->assertSee('class="page-title">'.$label.'</h1>', false);
-            $this->assertMatchesRegularExpression('/<main class="workspace">\s*<\/main>/', $response->getContent());
+            if ($route !== 'dashboard') {
+                $this->assertMatchesRegularExpression('/<main class="workspace">\s*<\/main>/', $response->getContent());
+            }
         }
 
         $this->get(route('households.index'))->assertForbidden();
@@ -107,7 +115,9 @@ class RoleAuthorizationTest extends TestCase
             $response->assertOk()->assertSee($label);
             $response->assertSee('class="navigation-link is-active"', false);
             $response->assertSee('class="page-title">'.$label.'</h1>', false);
-            $this->assertMatchesRegularExpression('/<main class="workspace">\s*<\/main>/', $response->getContent());
+            if ($route !== 'dashboard') {
+                $this->assertMatchesRegularExpression('/<main class="workspace">\s*<\/main>/', $response->getContent());
+            }
             $response->assertDontSee('href="'.route('admin.staff.index').'"', false);
             $response->assertDontSee('href="'.route('admin.logs.index').'"', false);
             $response->assertDontSee('href="'.route('admin.reports.index').'"', false);

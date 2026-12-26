@@ -27,6 +27,8 @@ class SampleBarangayDataSeeder extends Seeder
         });
 
         Cache::forget('resident-registry.puroks.v2');
+        Cache::forget('dashboard.admin.metrics');
+        Cache::forget('dashboard.staff.metrics');
     }
 
     /**
