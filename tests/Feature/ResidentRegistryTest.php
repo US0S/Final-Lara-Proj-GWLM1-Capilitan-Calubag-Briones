@@ -29,7 +29,9 @@ class ResidentRegistryTest extends TestCase
             'photo' => $this->fakePng(),
         ]);
 
-        $resident = Resident::query()->firstOrFail();
+        $resident = Resident::query()
+            ->where('household_id', $household->id)
+            ->firstOrFail();
         $response->assertRedirect(route('residents.show', $resident));
         $this->assertMatchesRegularExpression('/^BB-\d{4}-\d{4}$/', $resident->resident_code);
         $this->assertSame($household->id, $resident->household_id);
@@ -96,10 +98,25 @@ class ResidentRegistryTest extends TestCase
             ->assertDontSee('Total registered')
             ->assertDontSee('Luis');
         $this->assertTrue(Cache::has('resident-registry.puroks.v2'));
-        $this->assertSame(
-            [['id' => $household->purok_id, 'name' => 'Purok 1']],
+        $this->assertCount(11, Cache::get('resident-registry.puroks.v2'));
+        $this->assertContains(
+            ['id' => $household->purok_id, 'name' => 'Test Purok'],
             Cache::get('resident-registry.puroks.v2'),
         );
+    }
+
+    public function test_resident_pagination_renders_compact_accessible_controls(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $staff = User::query()->where('role', 'staff')->firstOrFail();
+
+        $this->actingAs($staff)
+            ->get(route('residents.index'))
+            ->assertOk()
+            ->assertSee('class="pagination-nav"', false)
+            ->assertSee('Showing')
+            ->assertSee('Go to page 2')
+            ->assertDontSee('w-5 h-5', false);
     }
 
     public function test_resident_name_validation_rejects_invalid_characters(): void
@@ -115,7 +132,9 @@ class ResidentRegistryTest extends TestCase
             ]))
             ->assertSessionHasErrors('first_name');
 
-        $this->assertDatabaseCount('residents', 0);
+        $this->assertDatabaseMissing('residents', [
+            'first_name' => '<script>alert(1)</script>',
+        ]);
     }
 
     public function test_only_admin_can_delete_residents(): void
@@ -140,13 +159,13 @@ class ResidentRegistryTest extends TestCase
     private function createHousehold(): Household
     {
         $purok = Purok::query()->create([
-            'code' => 'P-01',
-            'name' => 'Purok 1',
+            'code' => 'TEST-01',
+            'name' => 'Test Purok',
         ]);
 
         return Household::query()->create([
             'purok_id' => $purok->id,
-            'household_code' => 'HH-0001',
+            'household_code' => 'TEST-HH-0001',
             'house_number' => '12',
             'street' => 'Rizal Street',
         ]);

@@ -1,6 +1,7 @@
 @extends('layouts.guest')
 
 @section('title', 'Choose a new password')
+@section('hide-brand', 'true')
 
 @section('content')
     <form method="POST" action="{{ route('password.store') }}" class="space-y-5">

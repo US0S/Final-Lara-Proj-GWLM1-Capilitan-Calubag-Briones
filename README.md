@@ -8,7 +8,7 @@ resident registry, relational migrations, and local demo accounts.
 - PHP 8.3+ (the existing Composer project requires PHP 8.3)
 - Composer
 - Node.js and npm
-- MySQL server (pgAdmin is optional)
+- MySQL server (pgAdmin is Recommended for database management)
 
 ## Run locally
 
@@ -23,7 +23,8 @@ npm install
 
 Configure the MySQL connection in `.env` and create the database named in
 `DB_DATABASE` (the example uses `barangay_records`). Make sure the MySQL server
-is running, then apply the migrations and seed the two local demo accounts:
+is running, then apply the migrations and seed the local demo accounts and
+sample barangay records:
 
 ```powershell
 php artisan migrate --seed
@@ -36,6 +37,8 @@ running:
 
 ```powershell
 npm run dev
+or
+npm run dev -- --host 127.0.0.1 --force
 ```
 
 In a second PowerShell window, start Laravel:
@@ -56,7 +59,8 @@ Open `http://127.0.0.1:8000` in your browser. For an existing database, use
 | Admin | `admin@barangay.local` | `BarangayDemo2026!` |
 | Staff | `staff@barangay.local` | `BarangayDemo2026!` |
 
-The seeder creates only the two demo accounts shown above. Both use a
+The seeder creates the two demo accounts shown above and sample barangay
+records for dashboard charts and module demonstrations. Both accounts use a
 local-only demo password; change or remove these credentials before any
 non-local deployment.
 
@@ -78,22 +82,17 @@ Tables and relationships:
 - `users` can process certificate requests.
 - `blotter_records` can reference resident complainants/respondents and the staff user who recorded them.
 
-`DatabaseSeeder` creates only the two demo login accounts on a fresh database.
-All barangay record tables start empty and can be populated through the
-application. Sample data is retained in `SampleBarangayDataSeeder` but disabled
-by default; uncomment its call in `DatabaseSeeder` when the UI is ready.
+`DatabaseSeeder` creates the demo login accounts and calls the repeatable
+`SampleBarangayDataSeeder` on a fresh database.
 
 | Table                  | Seeded records |
 | ---------------------- | -------------: |
 | `users`                |              2 |
-| `puroks`               |              0 |
-| `households`           |              0 |
-| `residents`            |              0 |
-| `certificate_types`    |              0 |
-| `certificate_requests` |              0 |
-
-All barangay record tables start empty; the Admin and Staff demo logins above
-are the only records created by the default seeder.
+| `puroks`               |             10 |
+| `households`           |            200 |
+| `residents`            |            600 |
+| `certificate_types`    |             10 |
+| `certificate_requests` |            100 |
 
 The resident registry is available at `/residents` for Admin and Staff users.
 It supports resident profiles, household assignment, local photo uploads,

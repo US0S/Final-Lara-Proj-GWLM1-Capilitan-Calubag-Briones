@@ -36,6 +36,7 @@
         $currentPage = collect($navigation)->first(
             fn ($item) => request()->routeIs($item['active']),
         );
+        $manilaNow = now()->timezone('Asia/Manila');
     @endphp
     <div class="application-shell">
         <aside class="site-navigation" id="primary-navigation" aria-label="Primary navigation">
@@ -72,6 +73,7 @@
                 </form>
             </nav>
         </aside>
+        <button class="navigation-backdrop" type="button" aria-label="Close navigation" data-navigation-backdrop hidden></button>
         <div class="application-main">
             <header class="site-header">
                 <button class="navigation-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation">
@@ -79,18 +81,24 @@
                         <path d="M4 6h16M4 12h16M4 18h16"></path>
                     </svg>
                 </button>
-                <h1 class="page-title">@yield('page-title', $currentPage['label'] ?? 'Workspace')</h1>
+                <div class="header-heading">
+                    <p class="header-breadcrumb">Barangay Bahaghari <span aria-hidden="true">/</span> Workspace</p>
+                    <h1 class="page-title">@yield('page-title', $currentPage['label'] ?? 'Workspace')</h1>
+                </div>
                 <span class="user-identity">
                     <span class="user-name">{{ auth()->user()->name }}</span>
                     <span class="user-role">{{ $isAdmin ? 'Administrator' : 'Staff' }}</span>
                 </span>
             </header>
             <main class="workspace">
+                @include('partials.flash-alerts')
                 @yield('content')
             </main>
         </div>
     </div>
     <script src="{{ asset('js/app.js') }}"></script>
+    <script src="{{ asset('js/global-ui.js') }}" defer></script>
+    @include('partials.delete-modal')
     @stack('scripts')
 </body>
 </html>

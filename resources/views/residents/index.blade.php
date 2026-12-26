@@ -12,13 +12,6 @@
 @endpush
 
 @section('content')
-    @if (session('success'))
-        <p class="resident-alert resident-alert-success" role="status">{{ session('success') }}</p>
-    @endif
-    @if (session('error'))
-        <p class="resident-alert resident-alert-error" role="alert">{{ session('error') }}</p>
-    @endif
-
     <section class="resident-heading">
         <div>
             <p class="resident-eyebrow">Barangay records</p>
@@ -170,8 +163,8 @@
                             <td>{{ $resident->is_registered_voter ? 'Yes' : 'No' }}</td>
                             <td class="resident-actions">
                                 <a href="{{ route('residents.edit', $resident) }}">Edit</a>
-                                @can('isAdmin')
-                                    <form method="POST" action="{{ route('residents.destroy', $resident) }}" data-delete-form>
+                                @can('admin-only')
+                                    <form method="POST" action="{{ route('residents.destroy', $resident) }}" data-delete-confirm data-delete-label="{{ trim($resident->first_name.' '.$resident->last_name) }}">
                                         @csrf
                                         @method('DELETE')
                                         <button class="resident-delete-link" type="submit">Delete</button>
@@ -185,6 +178,6 @@
                 </tbody>
             </table>
         </div>
-        <div class="resident-pagination">{{ $residents->links() }}</div>
+        <div class="resident-pagination">{{ $residents->links('partials.pagination') }}</div>
     </section>
 @endsection
