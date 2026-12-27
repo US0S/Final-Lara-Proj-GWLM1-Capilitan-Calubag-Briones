@@ -100,15 +100,6 @@ const submit = () => {
             </div>
         </form>
 
-        <p class="mt-6 text-center text-sm text-gray-600">
-            Don't have an account?
-            <a
-                :href="route('register')"
-                class="font-medium text-emerald-700 underline hover:text-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2"
-            >
-                Create a staff account
-            </a>
-        </p>
     </GuestLayout>
 </template>
 

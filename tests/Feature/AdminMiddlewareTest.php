@@ -28,23 +28,19 @@ class AdminMiddlewareTest extends TestCase
         $this->actingAs($admin)->delete('/_tests/admin-delete')->assertNoContent();
     }
 
-    public function test_public_registration_cannot_escalate_user_role(): void
+    public function test_public_registration_is_unavailable(): void
     {
-        $this->post(route('register'), [
+        $this->post('/register', [
             'name' => 'New Staff Member',
             'email' => 'new.staff@example.com',
             'password' => 'password',
             'password_confirmation' => 'password',
             'role' => 'admin',
         ])
-            ->assertRedirect(route('login'))
-            ->assertSessionHas('status', 'Account created successfully. Please sign in with your new credentials.');
+            ->assertNotFound();
 
-        $this->assertGuest();
-
-        $this->assertDatabaseHas('users', [
+        $this->assertDatabaseMissing('users', [
             'email' => 'new.staff@example.com',
-            'role' => 'staff',
         ]);
     }
 }

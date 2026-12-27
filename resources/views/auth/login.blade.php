@@ -22,8 +22,5 @@
             @endif
         </div>
         <button type="submit" class="w-full rounded-lg bg-emerald-700 px-4 py-3 text-sm font-semibold text-white hover:bg-emerald-800">Sign in</button>
-        @if (Route::has('register'))
-            <p class="text-center text-sm text-slate-600">New to the system? <a href="{{ route('register') }}" class="font-medium text-emerald-800 hover:underline">Create a staff account</a></p>
-        @endif
     </form>
 @endsection
