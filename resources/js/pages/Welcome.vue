@@ -65,7 +65,6 @@ function handleImageError() {
                             >
                                 Log in
                             </Link>
-
                         </template>
                     </nav>
                 </header>
