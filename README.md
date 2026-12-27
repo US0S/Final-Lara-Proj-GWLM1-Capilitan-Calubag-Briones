@@ -33,8 +33,7 @@ Capture screenshots in these locations when preparing the group presentation.
 - PHP 8.3+ (the existing Composer project requires PHP 8.3)
 - Composer
 - Node.js and npm
-- The database driver/server selected for the shared group environment, or
-  SQLite for local development when that database is unavailable
+- MySQL server (pgAdmin is Recommended for database management)
 
 ## Run locally
 
@@ -47,12 +46,10 @@ php artisan key:generate
 npm install
 ```
 
-Configure `.env` for the shared database driver and create the database named
-in `DB_DATABASE`. If the shared PostgreSQL server or its PHP PDO extension is
-unavailable locally, use SQLite without changing `.env.example`: set
-`DB_CONNECTION=sqlite` and `DB_DATABASE=database/database.sqlite`, then create
-the empty file before migrating. Apply the migrations and seed demo accounts,
-barangay records, and activity log entries:
+Configure the MySQL connection in `.env` and create the database named in
+`DB_DATABASE` (the example uses `barangay_records`). Make sure the MySQL server
+is running, then apply the migrations and seed the local demo accounts and
+sample barangay records:
 
 ```powershell
 php artisan migrate --seed
@@ -121,7 +118,6 @@ Tables and relationships:
 | `residents`            |            600 |
 | `certificate_types`    |             10 |
 | `certificate_requests` |            100 |
-| `staff_logs`           |             10 |
 
 The resident registry is available at `/residents` for Admin and Staff users.
 It supports resident profiles, household assignment, local photo uploads,

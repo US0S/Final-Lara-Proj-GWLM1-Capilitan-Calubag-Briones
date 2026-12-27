@@ -28,9 +28,6 @@ class DatabaseSeeder extends Seeder
             $user->forceFill(['role' => $account['role']])->save();
         }
 
-        $this->call([
-            SampleBarangayDataSeeder::class,
-            StaffLogSeeder::class,
-        ]);
+        $this->call(SampleBarangayDataSeeder::class);
     }
 }
