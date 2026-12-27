@@ -110,12 +110,7 @@
     align-items: flex-start;
     padding: 15px 16px 14px;
     border: 1px solid var(--border-soft);
-    border-top: 2px solid var(--brand-green);
     background: var(--surface);
-}
-
-.dashboard-kpi-gold {
-    border-top-color: var(--gold);
 }
 
 .dashboard-kpi p {

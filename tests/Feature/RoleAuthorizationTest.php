@@ -108,7 +108,6 @@ class RoleAuthorizationTest extends TestCase
             'certificates.index' => 'Certificate Requests',
             'blotter.index' => 'Blotter',
             'admin.reports.index' => 'Certificate Request Report',
-            'admin.logs.index' => 'Activity Logs',
             'settings.edit' => 'Account Settings',
         ];
 
@@ -125,10 +124,11 @@ class RoleAuthorizationTest extends TestCase
                 $this->assertMatchesRegularExpression('/<main class="workspace">\s*<\/main>/', $response->getContent());
             }
             $response->assertDontSee('href="'.route('admin.staff.index').'"', false);
+            $response->assertDontSee('href="'.route('admin.logs.index').'"', false);
         }
 
         $this->get(route('admin.staff.index'))->assertForbidden();
-        $this->get(route('admin.logs.index'))->assertOk();
+        $this->get(route('admin.logs.index'))->assertForbidden();
         $this->get(route('admin.reports.index'))->assertOk();
     }
 

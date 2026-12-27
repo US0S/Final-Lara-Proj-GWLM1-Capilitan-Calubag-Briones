@@ -33,7 +33,8 @@
             ];
         $navigation = array_values(array_filter(
             $navigation,
-            fn ($item) => \Illuminate\Support\Facades\Route::has($item['route']),
+            fn ($item) => \Illuminate\Support\Facades\Route::has($item['route'])
+                && ($isAdmin || $item['route'] !== 'admin.logs.index'),
         ));
         $currentPage = collect($navigation)->first(
             fn ($item) => request()->routeIs($item['active']),

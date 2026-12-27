@@ -65,12 +65,11 @@ Route::middleware('auth')->group(function () use ($roleView) {
     Route::get('/reports', [ReportsController::class, 'index'])->name('admin.reports.index');
     Route::post('/reports/print', [ReportsController::class, 'print'])->name('admin.reports.print');
 
-    Route::resource('logs', StaffLogController::class)
-        ->except(['destroy'])
-        ->names('admin.logs');
-    Route::delete('/logs/{log}', [StaffLogController::class, 'destroy'])
-        ->middleware('admin')
-        ->name('admin.logs.destroy');
+    Route::middleware('admin')->group(function () {
+        Route::resource('logs', StaffLogController::class)
+            ->only(['index', 'show'])
+            ->names('admin.logs');
+    });
 
     Route::middleware('staff')->group(function () {
         Route::view('/households', 'staff.households')->name('households.index');
