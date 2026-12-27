@@ -14,6 +14,21 @@ test('new users can register', function () {
         'password_confirmation' => 'password',
     ]);
 
+    $response
+        ->assertRedirect(route('login'))
+        ->assertSessionHas('status', 'Account created successfully. Please sign in with your new credentials.');
+
+    $this->assertGuest();
+    $this->assertDatabaseHas('users', [
+        'name' => 'Test User',
+        'email' => 'test@example.com',
+        'role' => 'staff',
+    ]);
+
+    $this->post(route('login'), [
+        'email' => 'test@example.com',
+        'password' => 'password',
+    ])->assertRedirect(route('dashboard', absolute: false));
+
     $this->assertAuthenticated();
-    $response->assertRedirect(route('dashboard', absolute: false));
 });

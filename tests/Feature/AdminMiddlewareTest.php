@@ -36,7 +36,11 @@ class AdminMiddlewareTest extends TestCase
             'password' => 'password',
             'password_confirmation' => 'password',
             'role' => 'admin',
-        ])->assertRedirect(route('dashboard'));
+        ])
+            ->assertRedirect(route('login'))
+            ->assertSessionHas('status', 'Account created successfully. Please sign in with your new credentials.');
+
+        $this->assertGuest();
 
         $this->assertDatabaseHas('users', [
             'email' => 'new.staff@example.com',
