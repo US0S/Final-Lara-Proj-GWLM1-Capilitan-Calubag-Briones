@@ -35,7 +35,7 @@ class MemberThreeModulesTest extends TestCase
             'date_to' => today()->subDay()->toDateString(),
         ]))->assertSessionHasErrors('date_to');
 
-        $this->assertDatabaseCount('staff_logs', 10);
+        $this->assertDatabaseCount('staff_logs', 0);
 
         $this->actingAs($staff)
             ->post(route('admin.reports.print'))
@@ -46,6 +46,8 @@ class MemberThreeModulesTest extends TestCase
             'action' => 'printed',
             'module' => 'reports',
         ]);
+
+        $this->assertDatabaseCount('staff_logs', 1);
     }
 
     public function test_staff_can_manage_logs_but_only_admin_can_delete_them(): void
