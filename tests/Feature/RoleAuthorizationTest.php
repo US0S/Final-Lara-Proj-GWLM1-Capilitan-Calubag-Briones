@@ -80,8 +80,8 @@ class RoleAuthorizationTest extends TestCase
         $adminRoutes = [
             'dashboard' => 'Dashboard',
             'blotter.index' => 'Blotter',
-            'admin.reports.index' => 'Report',
-            'admin.logs.index' => 'Log',
+            'admin.reports.index' => 'Certificate Request Report',
+            'admin.logs.index' => 'Activity Logs',
             'settings.edit' => 'Account Settings',
         ];
 
@@ -92,7 +92,9 @@ class RoleAuthorizationTest extends TestCase
             $response->assertOk()->assertSee($label);
             $response->assertSee('class="navigation-link is-active"', false);
             $response->assertSee('class="page-title">'.$label.'</h1>', false);
-            if ($route !== 'dashboard') {
+            if (in_array($route, ['blotter.index', 'dashboard'], true) === false) {
+                $this->assertStringNotContainsString('<main class="workspace"></main>', $response->getContent());
+            } elseif ($route !== 'dashboard') {
                 $this->assertMatchesRegularExpression('/<main class="workspace">\s*<\/main>/', $response->getContent());
             }
         }
@@ -105,6 +107,8 @@ class RoleAuthorizationTest extends TestCase
             'households.index' => 'Households',
             'certificates.index' => 'Certificate Requests',
             'blotter.index' => 'Blotter',
+            'admin.reports.index' => 'Certificate Request Report',
+            'admin.logs.index' => 'Activity Logs',
             'settings.edit' => 'Account Settings',
         ];
 
@@ -115,17 +119,17 @@ class RoleAuthorizationTest extends TestCase
             $response->assertOk()->assertSee($label);
             $response->assertSee('class="navigation-link is-active"', false);
             $response->assertSee('class="page-title">'.$label.'</h1>', false);
-            if ($route !== 'dashboard') {
+            if (in_array($route, ['blotter.index', 'dashboard'], true) === false) {
+                $this->assertStringNotContainsString('<main class="workspace"></main>', $response->getContent());
+            } elseif ($route !== 'dashboard') {
                 $this->assertMatchesRegularExpression('/<main class="workspace">\s*<\/main>/', $response->getContent());
             }
             $response->assertDontSee('href="'.route('admin.staff.index').'"', false);
-            $response->assertDontSee('href="'.route('admin.logs.index').'"', false);
-            $response->assertDontSee('href="'.route('admin.reports.index').'"', false);
         }
 
         $this->get(route('admin.staff.index'))->assertForbidden();
-        $this->get(route('admin.logs.index'))->assertForbidden();
-        $this->get(route('admin.reports.index'))->assertForbidden();
+        $this->get(route('admin.logs.index'))->assertOk();
+        $this->get(route('admin.reports.index'))->assertOk();
     }
 
     public function test_root_redirects_to_login_or_the_signed_in_users_role_dashboard(): void
