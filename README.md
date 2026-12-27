@@ -1,7 +1,32 @@
 # Barangay Records & Issuance System
 
-Barangay Records & Issuance System with authentication, Admin/Staff roles,
-resident registry, relational migrations, and local demo accounts.
+Barangay Records & Issuance System for managing resident records, certificate
+requests, staff activity, and account settings.
+
+## Member 3 contribution
+
+- **Group:** Barangay Records project team
+- **Group members:** Capilitan (Group Leader), Calubag, Briones (Nicholas Daniel)
+- **Section:** GWLM1
+- **System:** Barangay Records & Issuance System
+- **Member:** Nicholas Daniel (Member 3)
+- **Branch:** `dev-Member3-Briones`
+- **Modules:** Reports, Staff Activity Logs, and Account Settings
+
+### ERD overview
+
+Reports use `certificate_requests` as transaction records, related to
+`residents`, `certificate_types`, and the processing `users` account. Activity
+logs reference their user and actor accounts. Users retain the existing
+`admin`/`staff` role values.
+
+### Module screenshots
+
+- Reports: `docs/screenshots/reports.png`
+- Staff Logs: `docs/screenshots/staff-logs.png`
+- Account Settings: `docs/screenshots/account-settings.png`
+
+Capture screenshots in these locations when preparing the group presentation.
 
 ## Project requirements
 
@@ -99,10 +124,11 @@ It supports resident profiles, household assignment, local photo uploads,
 search and demographic filters, and Admin-only deletion. Run
 `php artisan storage:link` to serve resident photos from local storage.
 
-The role-aware Blade shell is available at `/dashboard`, with deferred module
-pages at `/staff`, `/households`, `/certificate-requests`, `/blotter`,
-`/reports`, `/logs`, and `/settings`. Those pages remain intentionally blank
-until their modules are implemented.
+The role-aware Blade shell is available at `/dashboard`. Admin and Staff can
+view filtered certificate request reports at `/reports`, browse and maintain
+activity logs at `/logs`, and update their own profile/password at `/settings`.
+Only Admin can delete activity logs. Reports can be printed from the report
+page, and report print actions are recorded in the activity log.
 
 ## Verify the foundation
 
@@ -113,4 +139,10 @@ php artisan migrate:fresh --seed
 
 Visit `/login`, sign in with the Admin and Staff demo accounts, and verify
 that registration creates a Staff account. Use SQLite in the test environment
-or your configured local MySQL database.
+or your configured PostgreSQL database.
+
+## Branch and review
+
+Member 3 work should remain on `dev-Member3-Briones` and be submitted to the
+group leader for review before merging. Do not commit `.env`, `vendor/`, or
+`node_modules/`.

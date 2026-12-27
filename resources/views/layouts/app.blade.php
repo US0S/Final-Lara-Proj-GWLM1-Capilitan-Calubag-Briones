@@ -17,8 +17,8 @@
                 ['label' => 'Staff', 'route' => 'admin.staff.index', 'active' => 'admin.staff.*', 'icon' => 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75'],
                 ['label' => 'Resident', 'route' => 'residents.index', 'active' => 'residents.*', 'icon' => 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8'],
                 ['label' => 'Blotter', 'route' => 'blotter.index', 'active' => 'blotter.*', 'icon' => 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M8 13h8 M8 17h8'],
-                ['label' => 'Report', 'route' => 'admin.reports.index', 'active' => 'admin.reports.*', 'icon' => 'M3 3v18h18 M18 17V9 M13 17V5 M8 17v-3'],
-                ['label' => 'Log', 'route' => 'admin.logs.index', 'active' => 'admin.logs.*', 'icon' => 'M8 6h13 M8 12h13 M8 18h13 M3 6h.01 M3 12h.01 M3 18h.01'],
+                ['label' => 'Reports', 'route' => 'admin.reports.index', 'active' => 'admin.reports.*', 'icon' => 'M3 3v18h18 M18 17V9 M13 17V5 M8 17v-3'],
+                ['label' => 'Activity Logs', 'route' => 'admin.logs.index', 'active' => 'admin.logs.*', 'icon' => 'M8 6h13 M8 12h13 M8 18h13 M3 6h.01 M3 12h.01 M3 18h.01'],
                 ['label' => 'Account Settings', 'route' => 'settings.edit', 'active' => 'settings.edit', 'icon' => 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 0 0-1.76.58l-.05.07h-3.4l-.05-.07a1.7 1.7 0 0 0-1.76-.58l-.08.02-1.7-2.94.06-.06A1.7 1.7 0 0 0 9.6 15l-.09-.03v-3.4l.09-.03a1.7 1.7 0 0 0-.34-1.88l-.06-.06 1.7-2.94.08.02a1.7 1.7 0 0 0 1.76.58l.05-.07h3.4l.05.07a1.7 1.7 0 0 0 1.76.58l.08-.02 1.7 2.94-.06.06A1.7 1.7 0 0 0 19.4 12l.09.03v3.4z'],
             ]
             : [
@@ -27,6 +27,8 @@
                 ['label' => 'Households', 'route' => 'households.index', 'active' => 'households.*', 'icon' => 'M3 10.5 12 3l9 7.5 M5 9v12h14V9 M9 21v-7h6v7'],
                 ['label' => 'Certificate Requests', 'route' => 'certificates.index', 'active' => 'certificates.*', 'icon' => 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M8 13h8 M8 17h8'],
                 ['label' => 'Blotter', 'route' => 'blotter.index', 'active' => 'blotter.*', 'icon' => 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M8 13h8 M8 17h8'],
+                ['label' => 'Reports', 'route' => 'admin.reports.index', 'active' => 'admin.reports.*', 'icon' => 'M3 3v18h18 M18 17V9 M13 17V5 M8 17v-3'],
+                ['label' => 'Activity Logs', 'route' => 'admin.logs.index', 'active' => 'admin.logs.*', 'icon' => 'M8 6h13 M8 12h13 M8 18h13 M3 6h.01 M3 12h.01 M3 18h.01'],
                 ['label' => 'Account Settings', 'route' => 'settings.edit', 'active' => 'settings.edit', 'icon' => 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 0 0-1.76.58l-.05.07h-3.4l-.05-.07a1.7 1.7 0 0 0-1.76-.58l-.08.02-1.7-2.94.06-.06A1.7 1.7 0 0 0 9.6 15l-.09-.03v-3.4l.09-.03a1.7 1.7 0 0 0-.34-1.88l-.06-.06 1.7-2.94.08.02a1.7 1.7 0 0 0 1.76.58l.05-.07h3.4l.05.07a1.7 1.7 0 0 0 1.76.58l.08-.02 1.7 2.94-.06.06A1.7 1.7 0 0 0 19.4 12l.09.03v3.4z'],
             ];
         $navigation = array_values(array_filter(
