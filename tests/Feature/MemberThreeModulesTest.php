@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\StaffLog;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\StaffLogSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
@@ -16,6 +17,7 @@ class MemberThreeModulesTest extends TestCase
     public function test_staff_can_filter_and_print_certificate_request_reports(): void
     {
         $this->seed(DatabaseSeeder::class);
+        $this->seed(StaffLogSeeder::class);
         $staff = User::query()->where('email', 'staff@barangay.local')->firstOrFail();
 
         $this->actingAs($staff)
@@ -28,6 +30,7 @@ class MemberThreeModulesTest extends TestCase
             ->assertOk()
             ->assertSee('CERT-2026-0071')
             ->assertSee('Certificate Request Report')
+            ->assertDontSee('Total filtered requests')
             ->assertDontSee('CERT-2026-0070');
 
         $this->get(route('admin.reports.index', [
@@ -48,7 +51,7 @@ class MemberThreeModulesTest extends TestCase
         ]);
     }
 
-    public function test_staff_can_manage_logs_but_only_admin_can_delete_them(): void
+    public function test_activity_logs_are_visible_and_manageable_only_by_admin(): void
     {
         $this->seed(DatabaseSeeder::class);
         $staff = User::query()->where('email', 'staff@barangay.local')->firstOrFail();
@@ -61,31 +64,37 @@ class MemberThreeModulesTest extends TestCase
             'status' => 'success',
             'description' => 'Reviewed resident record BB-2026-0010.',
         ];
+        $log = StaffLog::query()->create($payload + [
+            'actor_id' => $admin->id,
+            'subject_type' => 'resident_registry',
+        ]);
 
         $this->actingAs($staff)
             ->get(route('admin.logs.index'))
-            ->assertOk()
-            ->assertSee('Staff Activity Logs');
-
-        $this->post(route('admin.logs.store'), $payload)
-            ->assertRedirect();
-        $log = StaffLog::query()->where('action', 'reviewed')->firstOrFail();
-
-        $this->put(route('admin.logs.update', $log), array_merge($payload, ['status' => 'failed']))
-            ->assertRedirect(route('admin.logs.show', $log))
-            ->assertSessionHas('success');
-
-        $this->assertDatabaseHas('staff_logs', ['id' => $log->id, 'status' => 'failed']);
-
-        $this->delete(route('admin.logs.destroy', $log))->assertForbidden();
-        $this->assertDatabaseHas('staff_logs', ['id' => $log->id]);
+            ->assertForbidden();
 
         $this->actingAs($admin)
-            ->delete(route('admin.logs.destroy', $log))
-            ->assertRedirect(route('admin.logs.index'))
-            ->assertSessionHas('success');
+            ->get(route('admin.logs.index'))
+            ->assertOk()
+            ->assertSee('Staff Activity Logs')
+            ->assertDontSee('<th scope="col">Module</th>', false)
+            ->assertSee(route('admin.logs.show', $log), false)
+            ->assertDontSee('>Edit</a>', false)
+            ->assertDontSee('>Delete</a>', false)
+            ->assertDontSee('data-delete-trigger', false);
 
-        $this->assertDatabaseMissing('staff_logs', ['id' => $log->id]);
+        $this->get('/logs/create')->assertNotFound();
+        $this->post('/logs', $payload)->assertStatus(405);
+
+        $this->get(route('admin.logs.show', $log))
+            ->assertOk()
+            ->assertDontSee('<dt>Module</dt>', false)
+            ->assertDontSee('Edit entry');
+        $this->get('/logs/'.$log->id.'/edit')->assertNotFound();
+        $this->put('/logs/'.$log->id, $payload)->assertStatus(405);
+
+        $this->delete('/logs/'.$log->id)->assertStatus(405);
+        $this->assertDatabaseHas('staff_logs', ['id' => $log->id]);
     }
 
     public function test_users_can_update_own_profile_and_change_password_with_current_password(): void
@@ -137,6 +146,7 @@ class MemberThreeModulesTest extends TestCase
     public function test_failed_sign_in_is_recorded_as_a_failed_authentication_log(): void
     {
         $user = User::factory()->create();
+        $admin = User::factory()->create(['role' => 'admin']);
 
         $this->post(route('login'), [
             'email' => $user->email,
@@ -150,5 +160,15 @@ class MemberThreeModulesTest extends TestCase
             'status' => 'failed',
             'description' => 'A sign-in attempt failed.',
         ]);
+        $this->assertSame(1, StaffLog::query()
+            ->where('user_id', $user->id)
+            ->where('action', 'failed_login')
+            ->count());
+
+        $this->actingAs($admin)
+            ->get(route('admin.logs.index'))
+            ->assertOk()
+            ->assertSee('Failed Login')
+            ->assertSee('Failed');
     }
 }

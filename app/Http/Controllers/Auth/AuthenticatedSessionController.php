@@ -32,7 +32,6 @@ class AuthenticatedSessionController extends Controller
         $request->authenticate();
 
         $request->session()->regenerate();
-        AuditLogger::record($request->user(), 'login', 'authentication', 'Signed in.');
 
         return redirect(route('dashboard', absolute: false));
     }

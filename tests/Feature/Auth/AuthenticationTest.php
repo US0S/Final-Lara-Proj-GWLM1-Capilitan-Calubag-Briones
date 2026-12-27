@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\StaffLog;
 use App\Models\User;
 
 test('login screen can be rendered', function () {
@@ -35,6 +36,17 @@ test('users can authenticate using the login screen', function () {
 
     $this->assertAuthenticated();
     $response->assertRedirect(route('dashboard', absolute: false));
+    $this->assertDatabaseHas('staff_logs', [
+        'user_id' => $user->id,
+        'action' => 'login',
+        'module' => 'authentication',
+        'status' => 'success',
+        'description' => 'Signed in.',
+    ]);
+    $this->assertSame(1, StaffLog::query()
+        ->where('user_id', $user->id)
+        ->where('action', 'login')
+        ->count());
 });
 
 test('inertia login performs a full-page navigation to the blade dashboard', function () {
@@ -79,4 +91,9 @@ test('users can logout', function () {
 
     $this->assertGuest();
     $response->assertRedirect('/');
+    $this->assertDatabaseHas('staff_logs', [
+        'user_id' => $user->id,
+        'action' => 'logout',
+        'module' => 'authentication',
+    ]);
 });

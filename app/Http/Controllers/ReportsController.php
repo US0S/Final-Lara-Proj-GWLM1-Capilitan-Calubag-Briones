@@ -61,12 +61,6 @@ class ReportsController extends Controller
                 },
             );
 
-        $total = (clone $query)->count();
-        $statusCounts = collect(self::STATUSES)->mapWithKeys(
-            fn (string $label, string $status): array => [
-                $status => (clone $query)->where('status', $status)->count(),
-            ],
-        );
         $requests = $query
             ->latest('requested_at')
             ->paginate(20)
@@ -76,8 +70,6 @@ class ReportsController extends Controller
             'filters' => $filters,
             'requests' => $requests,
             'statuses' => self::STATUSES,
-            'statusCounts' => $statusCounts,
-            'total' => $total,
         ]);
     }
 

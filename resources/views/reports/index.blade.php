@@ -55,26 +55,13 @@
     </form>
     <p class="report-print-error no-print" data-print-error role="alert" hidden></p>
 
-    <section class="report-summary" aria-label="Filtered request summary">
-        <article class="report-card report-card-total">
-            <span>Total filtered requests</span>
-            <strong>{{ number_format($total) }}</strong>
-        </article>
-        @foreach ($statuses as $status => $label)
-            <article class="report-card">
-                <span>{{ $label }}</span>
-                <strong>{{ number_format($statusCounts[$status]) }}</strong>
-            </article>
-        @endforeach
-    </section>
-
     <section class="report-ledger" aria-label="Certificate requests">
         <div class="report-ledger-header">
             <div>
                 <h3>Certificate requests</h3>
                 <span>{{ number_format($requests->total()) }} matching records</span>
             </div>
-            <p class="report-generated">Generated {{ now()->timezone('Asia/Manila')->format('M j, Y g:i A') }}</p>
+            <p class="report-generated">{{ now()->timezone('Asia/Manila')->format('M j, Y g:i A') }}</p>
         </div>
         <div class="report-table-scroll">
             <table class="report-table">
