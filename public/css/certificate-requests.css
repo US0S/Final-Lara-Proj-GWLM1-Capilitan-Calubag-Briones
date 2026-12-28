@@ -1,4 +1,3 @@
-
 /* =========================================
    CERTIFICATE REQUESTS
    Barangay Bahaghari
@@ -55,7 +54,9 @@
     font-size: 0.88rem;
     font-weight: 650;
     text-decoration: none;
-    transition: background 0.15s ease, color 0.15s ease;
+    transition:
+        background 0.15s ease,
+        color 0.15s ease;
 }
 
 .request-button-primary {
@@ -487,14 +488,13 @@
     }
 }
 
-
 /* Destructive action styling */
 .request-delete-link {
     color: #dc2626;
     font-weight: 650;
 }
 
-. {
+.request-delete-link:hover {
     color: #b91c1c;
     text-decoration: underline;
 }

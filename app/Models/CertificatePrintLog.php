@@ -25,11 +25,17 @@ class CertificatePrintLog extends Model
         ];
     }
 
+    /**
+     * @return BelongsTo<IssuedCertificate, $this>
+     */
     public function issuedCertificate(): BelongsTo
     {
         return $this->belongsTo(IssuedCertificate::class);
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function printer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'printed_by');

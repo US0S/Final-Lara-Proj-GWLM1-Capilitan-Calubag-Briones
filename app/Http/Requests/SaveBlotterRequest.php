@@ -16,6 +16,9 @@ class SaveBlotterRequest extends FormRequest
             && in_array($user->role, ['admin', 'staff'], true);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function rules(): array
     {
         return [
@@ -77,56 +80,39 @@ class SaveBlotterRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'complainant_id.required' =>
-                'Please select a complainant.',
+            'complainant_id.required' => 'Please select a complainant.',
 
-            'complainant_id.exists' =>
-                'The selected complainant does not exist.',
+            'complainant_id.exists' => 'The selected complainant does not exist.',
 
-            'respondent_id.required' =>
-                'Please select a respondent.',
+            'respondent_id.required' => 'Please select a respondent.',
 
-            'respondent_id.exists' =>
-                'The selected respondent does not exist.',
+            'respondent_id.exists' => 'The selected respondent does not exist.',
 
-            'respondent_id.different' =>
-                'The complainant and respondent must be different residents.',
+            'respondent_id.different' => 'The complainant and respondent must be different residents.',
 
-            'incident_date.required' =>
-                'Please provide the incident date.',
+            'incident_date.required' => 'Please provide the incident date.',
 
-            'incident_date.date' =>
-                'Please provide a valid incident date.',
+            'incident_date.date' => 'Please provide a valid incident date.',
 
-            'incident_date.before_or_equal' =>
-                'The incident date cannot be in the future.',
+            'incident_date.before_or_equal' => 'The incident date cannot be in the future.',
 
-            'incident_time.date_format' =>
-                'Please provide a valid incident time.',
+            'incident_time.date_format' => 'Please provide a valid incident time.',
 
-            'location.required' =>
-                'Please provide the incident location.',
+            'location.required' => 'Please provide the incident location.',
 
-            'location.max' =>
-                'The location must not exceed 255 characters.',
+            'location.max' => 'The location must not exceed 255 characters.',
 
-            'incident_description.required' =>
-                'Please describe the incident.',
+            'incident_description.required' => 'Please describe the incident.',
 
-            'incident_description.max' =>
-                'The incident description must not exceed 10,000 characters.',
+            'incident_description.max' => 'The incident description must not exceed 10,000 characters.',
 
-            'action_taken.required_if' =>
-                'Please describe the action taken before updating the case to this status.',
+            'action_taken.required_if' => 'Please describe the action taken before updating the case to this status.',
 
-            'action_taken.max' =>
-                'The action taken must not exceed 10,000 characters.',
+            'action_taken.max' => 'The action taken must not exceed 10,000 characters.',
 
-            'status.required' =>
-                'Please select a case status.',
+            'status.required' => 'Please select a case status.',
 
-            'status.in' =>
-                'The selected case status is invalid.',
+            'status.in' => 'The selected case status is invalid.',
         ];
     }
 }

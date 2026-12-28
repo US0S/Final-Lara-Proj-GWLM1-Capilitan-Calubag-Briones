@@ -57,8 +57,7 @@ class CertificateRequestController extends Controller
             )
             ->when(
                 $filters['status'] ?? null,
-                fn (Builder $query, string $status) =>
-                    $query->where('status', $status)
+                fn (Builder $query, string $status) => $query->where('status', $status)
             )
             ->orderByDesc('requested_at')
             ->paginate(15)
@@ -73,15 +72,14 @@ class CertificateRequestController extends Controller
     public function create(): View
     {
         return view('certificates.requests.create', [
-            'certificateRequest' => new CertificateRequest(),
+            'certificateRequest' => new CertificateRequest,
             'residents' => Resident::query()
                 ->orderBy('last_name')
                 ->orderBy('first_name')
                 ->get(),
             'certificateTypes' => CertificateType::query()
                 ->where('is_active', true)
-                ->whereHas('templateSetting', fn (Builder $template) =>
-                    $template->where('is_active', true)
+                ->whereHas('templateSetting', fn (Builder $template) => $template->where('is_active', true)
                 )
                 ->orderBy('name')
                 ->get(),
@@ -95,7 +93,7 @@ class CertificateRequestController extends Controller
             $certificateType = CertificateType::query()
                 ->lockForUpdate()
                 ->findOrFail(
-                    $request->validated('certificate_type_id')
+                    (int) $request->validated('certificate_type_id')
                 );
 
             abort_unless(
@@ -169,8 +167,7 @@ class CertificateRequestController extends Controller
             && (
                 (float) $requiredFee <= 0
                 || $certificate_request->payments->contains(
-                    fn (Payment $payment) =>
-                        $payment->status === 'paid'
+                    fn (Payment $payment) => $payment->status === 'paid'
                         && (float) $payment->amount >= (float) $requiredFee
                 )
             );
@@ -246,7 +243,7 @@ class CertificateRequestController extends Controller
         ): void {
             $lockedRequest = CertificateRequest::query()
                 ->lockForUpdate()
-                ->findOrFail($certificate_request->getKey());
+                ->findOrFail((int) $certificate_request->getKey());
 
             abort_unless(
                 in_array(
@@ -274,7 +271,7 @@ class CertificateRequestController extends Controller
             abort_unless(
                 in_array(
                     $newStatus,
-                    $allowedTransitions[$lockedRequest->status] ?? [],
+                    $allowedTransitions[$lockedRequest->status],
                     true
                 ),
                 422,
@@ -284,7 +281,7 @@ class CertificateRequestController extends Controller
             $newCertificateType = CertificateType::query()
                 ->lockForUpdate()
                 ->findOrFail(
-                    $request->validated('certificate_type_id')
+                    (int) $request->validated('certificate_type_id')
                 );
 
             $typeChanged =
@@ -400,7 +397,7 @@ class CertificateRequestController extends Controller
         ): bool {
             $lockedRequest = CertificateRequest::query()
                 ->lockForUpdate()
-                ->findOrFail($certificate_request->getKey());
+                ->findOrFail((int) $certificate_request->getKey());
 
             if (
                 $lockedRequest->payments()->exists()

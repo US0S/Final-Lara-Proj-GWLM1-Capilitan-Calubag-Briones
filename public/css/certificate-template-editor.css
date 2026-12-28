@@ -1,4 +1,3 @@
-
 .template-editor {
     --editor-green: #04391a;
     --editor-gold: #76501d;
@@ -498,7 +497,6 @@
         padding: 16px;
     }
 }
-
 
 /* Certificate image upload controls */
 .editor-asset-card {

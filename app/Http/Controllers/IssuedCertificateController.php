@@ -8,8 +8,11 @@ use App\Models\IssuedCertificate;
 use App\Models\StaffLog;
 use App\Services\CertificateDocumentService;
 use App\Services\CertificateGenerationService;
+use App\Services\CertificatePlaceholderService;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -39,7 +42,7 @@ class IssuedCertificateController extends Controller
     /**
      * Display the searchable issued certificate registry.
      */
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $this->authorizeStaff($request);
 
@@ -114,7 +117,7 @@ class IssuedCertificateController extends Controller
     public function preview(
         Request $request,
         CertificateRequest $certificate_request
-    ) {
+    ): View|RedirectResponse {
         $this->authorizeStaff($request);
 
         $certificateRequest = $certificate_request->load([
@@ -202,7 +205,7 @@ class IssuedCertificateController extends Controller
             'suffix' => $resident->suffix,
 
             'birth_date' => $resident->birth_date
-                ? $resident->birth_date->format('F d, Y')
+                ? Carbon::parse($resident->birth_date)->format('F d, Y')
                 : '',
 
             'birthplace' => $resident->birthplace,
@@ -239,9 +242,8 @@ class IssuedCertificateController extends Controller
                     $customFields,
                     array_flip($editableFields)
                 ),
-                fn ($value, $field) =>
-                    ! app(\App\Services\CertificatePlaceholderService::class)
-                        ->isProtected($field)
+                fn ($value, $field) => ! app(CertificatePlaceholderService::class)
+                    ->isProtected($field)
                     && (is_scalar($value) || $value === null),
                 ARRAY_FILTER_USE_BOTH
             )
@@ -249,7 +251,7 @@ class IssuedCertificateController extends Controller
 
         $data = array_merge(
             $previewData,
-            is_array($customFields) ? $customFields : []
+            $customFields
         );
 
         // Safely replace template placeholders.
@@ -323,8 +325,7 @@ class IssuedCertificateController extends Controller
                     'action' => 'certificate.pdf_recovered',
                     'subject_type' => IssuedCertificate::class,
                     'subject_id' => $issuedCertificate->getKey(),
-                    'description' =>
-                        "Recovered PDF for certificate "
+                    'description' => 'Recovered PDF for certificate '
                         ."{$issuedCertificate->certificate_number}.",
                 ]);
             }
@@ -388,8 +389,7 @@ class IssuedCertificateController extends Controller
             'action' => 'certificate.issued',
             'subject_type' => IssuedCertificate::class,
             'subject_id' => $issuedCertificate->getKey(),
-            'description' =>
-                "Issued certificate "
+            'description' => 'Issued certificate '
                 ."{$issuedCertificate->certificate_number}.",
         ]);
 
@@ -479,8 +479,7 @@ class IssuedCertificateController extends Controller
             'action' => 'certificate.downloaded',
             'subject_type' => IssuedCertificate::class,
             'subject_id' => $certificate->getKey(),
-            'description' =>
-                "Downloaded certificate "
+            'description' => 'Downloaded certificate '
                 ."{$certificate->certificate_number}.",
         ]);
     }

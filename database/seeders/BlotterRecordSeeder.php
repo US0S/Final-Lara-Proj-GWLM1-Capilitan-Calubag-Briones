@@ -56,14 +56,11 @@ class BlotterRecordSeeder extends Seeder
         $actions = [
             'open' => null,
 
-            'ongoing' =>
-                'Both parties were contacted and scheduled for mediation.',
+            'ongoing' => 'Both parties were contacted and scheduled for mediation.',
 
-            'settled' =>
-                'Both parties reached a peaceful agreement through barangay mediation.',
+            'settled' => 'Both parties reached a peaceful agreement through barangay mediation.',
 
-            'referred' =>
-                'The matter was referred to the appropriate authority for further assessment.',
+            'referred' => 'The matter was referred to the appropriate authority for further assessment.',
         ];
 
         $created = 0;
@@ -120,10 +117,9 @@ class BlotterRecordSeeder extends Seeder
                             ($i % 10) + 1
                         ),
 
-                        'incident_description' =>
-                            '[DEMO ONLY] Fictional training scenario: '
-                            . $incident
-                            . '. Barangay assistance was requested.',
+                        'incident_description' => '[DEMO ONLY] Fictional training scenario: '
+                            .$incident
+                            .'. Barangay assistance was requested.',
 
                         'action_taken' => $actions[$status],
 
@@ -138,8 +134,8 @@ class BlotterRecordSeeder extends Seeder
         });
 
         $this->command?->info(
-            "Blotter demonstration seeding completed. "
-            . "{$created} new records created."
+            'Blotter demonstration seeding completed. '
+            ."{$created} new records created."
         );
     }
 }

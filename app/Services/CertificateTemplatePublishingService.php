@@ -3,9 +3,9 @@
 namespace App\Services;
 
 use App\Http\Requests\SaveCertificateTemplateRequest;
-use App\Models\CertificateType;
 use App\Models\CertificateTemplateSetting;
 use App\Models\CertificateTemplateVersion;
+use App\Models\CertificateType;
 use App\Models\StaffLog;
 use App\Models\User;
 use Illuminate\Support\Arr;
@@ -56,8 +56,7 @@ class CertificateTemplatePublishingService
         private readonly CertificateTemplateSanitizer $sanitizer,
         private readonly CertificatePlaceholderService $placeholders,
         private readonly CertificateAssetService $assets
-    ) {
-    }
+    ) {}
 
     public function publish(
         CertificateType $certificateType,
@@ -103,7 +102,7 @@ class CertificateTemplatePublishingService
         ) {
             $type = CertificateType::query()
                 ->lockForUpdate()
-                ->findOrFail($certificateType->getKey());
+                ->findOrFail((int) $certificateType->getKey());
 
             $published = $type->templateSetting()->first();
 
@@ -111,8 +110,7 @@ class CertificateTemplatePublishingService
 
             if (! $draft) {
                 throw ValidationException::withMessages([
-                    'template' =>
-                        'There is no saved draft to publish.',
+                    'template' => 'There is no saved draft to publish.',
                 ]);
             }
 
@@ -121,8 +119,7 @@ class CertificateTemplatePublishingService
                 $expectedRevision
             )) {
                 throw ValidationException::withMessages([
-                    'revision_token' =>
-                        'The draft revision has changed. Reload and review it before publishing.',
+                    'revision_token' => 'The draft revision has changed. Reload and review it before publishing.',
                 ]);
             }
 
@@ -131,19 +128,17 @@ class CertificateTemplatePublishingService
                 $expectedDraftHash
             )) {
                 throw ValidationException::withMessages([
-                    'template' =>
-                        'The draft content has changed. Reload and review it before publishing.',
+                    'template' => 'The draft content has changed. Reload and review it before publishing.',
                 ]);
             }
 
             $currentVersion = (int) (
-                $published?->version ?? 0
+                $published->version ?? 0
             );
 
             if ($draft->base_version !== $currentVersion) {
                 throw ValidationException::withMessages([
-                    'base_version' =>
-                        'The draft is outdated. Reload the latest published template.',
+                    'base_version' => 'The draft is outdated. Reload the latest published template.',
                 ]);
             }
 
@@ -154,7 +149,7 @@ class CertificateTemplatePublishingService
 
             $data['base_version'] = $currentVersion;
 
-            $formRequest = new SaveCertificateTemplateRequest();
+            $formRequest = new SaveCertificateTemplateRequest;
 
             $data = Validator::make(
                 $data,
@@ -191,8 +186,7 @@ class CertificateTemplatePublishingService
                     || ! $this->assets->exists($path)
                 )) {
                     throw ValidationException::withMessages([
-                        $field =>
-                            'The saved image is invalid or missing. Replace or remove it before publishing.',
+                        $field => 'The saved image is invalid or missing. Replace or remove it before publishing.',
                     ]);
                 }
 
@@ -214,8 +208,7 @@ class CertificateTemplatePublishingService
                         'template_snapshot' => $currentSnapshot,
                         'published_by' => null,
                         'published_at' => null,
-                        'change_summary' =>
-                            'Existing published template preserved before publishing a new version.',
+                        'change_summary' => 'Existing published template preserved before publishing a new version.',
                     ]);
                 } elseif (
                     $this->canonicalSnapshot(
@@ -225,8 +218,7 @@ class CertificateTemplatePublishingService
                     )
                 ) {
                     throw ValidationException::withMessages([
-                        'template' =>
-                            'Published template history does not match the current configuration. Reconciliation is required.',
+                        'template' => 'Published template history does not match the current configuration. Reconciliation is required.',
                     ]);
                 }
             }
@@ -248,7 +240,7 @@ class CertificateTemplatePublishingService
                 'logo_path' => $assetPaths['logo_path'],
                 'seal_path' => $assetPaths['seal_path'],
 
-                'is_active' => $published?->is_active ?? true,
+                'is_active' => $published->is_active ?? true,
             ]);
 
             if ($published) {
@@ -279,14 +271,16 @@ class CertificateTemplatePublishingService
                 'action' => 'certificate_template.published',
                 'subject_type' => CertificateType::class,
                 'subject_id' => $type->getKey(),
-                'description' =>
-                    "Published version {$nextVersion} of {$type->name}.",
+                'description' => "Published version {$nextVersion} of {$type->name}.",
             ]);
 
             return $published;
         }, 3);
     }
 
+    /**
+     * @param  array<array-key, mixed>  $data
+     */
     public function draftHash(array $data): string
     {
         return hash(
@@ -300,6 +294,10 @@ class CertificateTemplatePublishingService
         );
     }
 
+    /**
+     * @param  array<array-key, mixed>  $data
+     * @return array<array-key, mixed>
+     */
     private function canonicalSnapshot(array $data): array
     {
         if (! array_is_list($data)) {
@@ -315,6 +313,9 @@ class CertificateTemplatePublishingService
         return $data;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function snapshot(
         CertificateTemplateSetting $template
     ): array {

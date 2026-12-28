@@ -23,7 +23,8 @@ class RoleAuthorizationTest extends TestCase
         $this->assertDatabaseCount('residents', 0);
         $this->assertDatabaseCount('certificate_types', 0);
         $this->assertDatabaseCount('certificate_requests', 0);
-        $this->assertFalse(Schema::hasTable('payments'));
+        $this->assertTrue(Schema::hasTable('payments'));
+        $this->assertDatabaseCount('payments', 0);
         $this->assertFalse(Schema::hasColumn('certificate_requests', 'or_number'));
         $this->assertTrue(Schema::hasTable('blotter_records'));
         $this->assertTrue(Schema::hasColumn('households', 'head_resident_id'));
@@ -65,7 +66,7 @@ class RoleAuthorizationTest extends TestCase
         }
     }
 
-    public function test_admin_and_staff_shell_routes_are_role_restricted_and_content_is_empty(): void
+    public function test_admin_and_staff_routes_respect_role_permissions(): void
     {
         $this->seed(DatabaseSeeder::class);
         $admin = User::query()->where('role', 'admin')->firstOrFail();
@@ -73,7 +74,7 @@ class RoleAuthorizationTest extends TestCase
 
         $adminRoutes = [
             'dashboard' => 'Dashboard',
-            'blotter.index' => 'Blotter',
+            'blotter.index' => 'Blotter Management',
             'admin.reports.index' => 'Report',
             'admin.logs.index' => 'Log',
             'settings.edit' => 'Account Settings',
@@ -85,18 +86,18 @@ class RoleAuthorizationTest extends TestCase
             $response = $this->get(route($route));
             $response->assertOk()->assertSee($label);
             $response->assertSee('class="navigation-link is-active"', false);
-            $response->assertSee('class="page-title">'.$label.'</h1>', false);
-            $this->assertMatchesRegularExpression('/<main class="workspace">\s*<\/main>/', $response->getContent());
+            $this->assertMatchesRegularExpression('/<h1\s+class="page-title">\s*'.preg_quote($label, '/').'\s*<\/h1>/', $response->getContent());
+            $response->assertSee('<main class="workspace">', false);
         }
 
-        $this->get(route('households.index'))->assertForbidden();
-        $this->get(route('certificates.index'))->assertForbidden();
+        $this->get(route('households.index'))->assertOk();
+        $this->get(route('certificates.index'))->assertOk();
 
         $staffRoutes = [
             'dashboard' => 'Dashboard',
-            'households.index' => 'Households',
+            'households.index' => 'Household Registry',
             'certificates.index' => 'Certificate Requests',
-            'blotter.index' => 'Blotter',
+            'blotter.index' => 'Blotter Management',
             'settings.edit' => 'Account Settings',
         ];
 
@@ -106,8 +107,8 @@ class RoleAuthorizationTest extends TestCase
             $response = $this->get(route($route));
             $response->assertOk()->assertSee($label);
             $response->assertSee('class="navigation-link is-active"', false);
-            $response->assertSee('class="page-title">'.$label.'</h1>', false);
-            $this->assertMatchesRegularExpression('/<main class="workspace">\s*<\/main>/', $response->getContent());
+            $this->assertMatchesRegularExpression('/<h1\s+class="page-title">\s*'.preg_quote($label, '/').'\s*<\/h1>/', $response->getContent());
+            $response->assertSee('<main class="workspace">', false);
             $response->assertDontSee('href="'.route('admin.staff.index').'"', false);
             $response->assertDontSee('href="'.route('admin.logs.index').'"', false);
             $response->assertDontSee('href="'.route('admin.reports.index').'"', false);

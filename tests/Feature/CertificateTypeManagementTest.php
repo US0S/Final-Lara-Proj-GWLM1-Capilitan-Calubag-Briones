@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Models\CertificateType;
 use App\Models\CertificateRequest;
+use App\Models\CertificateType;
 use App\Models\Household;
 use App\Models\Purok;
 use App\Models\Resident;
@@ -17,7 +17,9 @@ class CertificateTypeManagementTest extends TestCase
     use RefreshDatabase;
 
     private User $admin;
+
     private User $staff;
+
     private CertificateType $certificateType;
 
     protected function setUp(): void

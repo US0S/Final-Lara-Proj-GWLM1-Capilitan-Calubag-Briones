@@ -15,10 +15,15 @@ class HouseholdManagementTest extends TestCase
     use RefreshDatabase;
 
     private User $admin;
+
     private User $staff;
+
     private Purok $purok;
+
     private Household $household;
+
     private Household $emptyHousehold;
+
     private Resident $resident;
 
     protected function setUp(): void

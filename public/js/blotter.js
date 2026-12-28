@@ -1,6 +1,5 @@
-
-document.addEventListener('DOMContentLoaded', function () {
-    'use strict';
+document.addEventListener("DOMContentLoaded", function () {
+    "use strict";
 
     /*
     |--------------------------------------------------------------------------
@@ -8,14 +7,14 @@ document.addEventListener('DOMContentLoaded', function () {
     |--------------------------------------------------------------------------
     */
 
-    document.querySelectorAll(
-        '[data-blotter-delete-form]'
-    ).forEach(function (form) {
-        form.addEventListener('submit', function (event) {
-            if (!window.confirm(
-                'Are you sure you want to delete this blotter record? '
-                + 'This action cannot be undone.'
-            )) {
+    document.querySelectorAll("[data-blotter-delete-form]").forEach(function (form) {
+        form.addEventListener("submit", function (event) {
+            if (
+                !window.confirm(
+                    "Are you sure you want to delete this blotter record? " +
+                        "This action cannot be undone.",
+                )
+            ) {
                 event.preventDefault();
             }
         });
@@ -27,34 +26,22 @@ document.addEventListener('DOMContentLoaded', function () {
     |--------------------------------------------------------------------------
     */
 
-    const dateFrom = document.getElementById(
-        'blotter-date-from'
-    );
+    const dateFrom = document.getElementById("blotter-date-from");
 
-    const dateTo = document.getElementById(
-        'blotter-date-to'
-    );
+    const dateTo = document.getElementById("blotter-date-to");
 
-    const filterForm = document.getElementById(
-        'blotter-filter-form'
-    );
+    const filterForm = document.getElementById("blotter-filter-form");
 
     function validateDateRange() {
         if (!dateFrom || !dateTo) {
             return true;
         }
 
-        dateTo.min = dateFrom.value || '';
-        dateTo.setCustomValidity('');
+        dateTo.min = dateFrom.value || "";
+        dateTo.setCustomValidity("");
 
-        if (
-            dateFrom.value
-            && dateTo.value
-            && dateTo.value < dateFrom.value
-        ) {
-            dateTo.setCustomValidity(
-                'The ending date cannot be earlier than the starting date.'
-            );
+        if (dateFrom.value && dateTo.value && dateTo.value < dateFrom.value) {
+            dateTo.setCustomValidity("The ending date cannot be earlier than the starting date.");
 
             return false;
         }
@@ -63,14 +50,14 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     if (dateFrom && dateTo) {
-        dateFrom.addEventListener('change', validateDateRange);
-        dateTo.addEventListener('change', validateDateRange);
+        dateFrom.addEventListener("change", validateDateRange);
+        dateTo.addEventListener("change", validateDateRange);
 
         validateDateRange();
     }
 
     if (filterForm) {
-        filterForm.addEventListener('submit', function (event) {
+        filterForm.addEventListener("submit", function (event) {
             if (!validateDateRange()) {
                 event.preventDefault();
                 dateTo.reportValidity();
@@ -84,36 +71,25 @@ document.addEventListener('DOMContentLoaded', function () {
     |--------------------------------------------------------------------------
     */
 
-    const pickers = Array.from(
-        document.querySelectorAll('[data-resident-picker]')
-    ).map(function (container) {
+    const pickers = Array.from(document.querySelectorAll("[data-resident-picker]")).map(
+        function (container) {
+            const select = container.querySelector("[data-resident-select]");
 
-        const select = container.querySelector(
-            '[data-resident-select]'
-        );
-
-        return {
-            container: container,
-            select: select,
-            search: container.querySelector(
-                '[data-resident-search]'
-            ),
-            count: container.querySelector(
-                '[data-resident-count]'
-            ),
-            summary: container.querySelector(
-                '[data-resident-summary]'
-            ),
-            options: Array.from(select.options).map(
-                function (option) {
+            return {
+                container: container,
+                select: select,
+                search: container.querySelector("[data-resident-search]"),
+                count: container.querySelector("[data-resident-count]"),
+                summary: container.querySelector("[data-resident-summary]"),
+                options: Array.from(select.options).map(function (option) {
                     return option.cloneNode(true);
-                }
-            )
-        };
-    });
+                }),
+            };
+        },
+    );
 
     function normalize(value) {
-        return String(value || '')
+        return String(value || "")
             .toLowerCase()
             .trim();
     }
@@ -128,20 +104,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
         picker.summary.hidden = false;
 
-        picker.summary.querySelector(
-            '[data-summary-name]'
-        ).textContent = option.dataset.name || '';
+        picker.summary.querySelector("[data-summary-name]").textContent = option.dataset.name || "";
 
-        picker.summary.querySelector(
-            '[data-summary-code]'
-        ).textContent = option.dataset.code || '';
+        picker.summary.querySelector("[data-summary-code]").textContent = option.dataset.code || "";
 
-        picker.summary.querySelector(
-            '[data-summary-address]'
-        ).textContent =
-            (option.dataset.household || '')
-            + ' | '
-            + (option.dataset.purok || '');
+        picker.summary.querySelector("[data-summary-address]").textContent =
+            (option.dataset.household || "") + " | " + (option.dataset.purok || "");
     }
 
     function refreshPicker(picker) {
@@ -151,13 +119,9 @@ document.addEventListener('DOMContentLoaded', function () {
             return item !== picker;
         });
 
-        const excludedValue = otherPicker
-            ? otherPicker.select.value
-            : '';
+        const excludedValue = otherPicker ? otherPicker.select.value : "";
 
-        const terms = normalize(picker.search.value)
-            .split(/\s+/)
-            .filter(Boolean);
+        const terms = normalize(picker.search.value).split(/\s+/).filter(Boolean);
 
         let matchCount = 0;
 
@@ -171,11 +135,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
 
-            const searchText = normalize(
-                option.dataset.search
-                + ' '
-                + option.textContent
-            );
+            const searchText = normalize(option.dataset.search + " " + option.textContent);
 
             const matches = terms.every(function (term) {
                 return searchText.includes(term);
@@ -187,10 +147,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 matchCount++;
             }
 
-            if (
-                option.value === currentValue
-                || (matches && !excluded)
-            ) {
+            if (option.value === currentValue || (matches && !excluded)) {
                 option.disabled = excluded;
                 picker.select.appendChild(option);
             }
@@ -199,14 +156,11 @@ document.addEventListener('DOMContentLoaded', function () {
         picker.select.value = currentValue;
 
         if (picker.select.value !== currentValue) {
-            picker.select.value = '';
+            picker.select.value = "";
         }
 
         picker.count.textContent =
-            matchCount
-            + (matchCount === 1
-                ? ' matching resident'
-                : ' matching residents');
+            matchCount + (matchCount === 1 ? " matching resident" : " matching residents");
 
         updateSummary(picker);
     }
@@ -219,34 +173,29 @@ document.addEventListener('DOMContentLoaded', function () {
         const complainant = pickers[0].select;
         const respondent = pickers[1].select;
 
-        respondent.setCustomValidity('');
+        respondent.setCustomValidity("");
 
-        if (
-            complainant.value
-            && respondent.value
-            && complainant.value === respondent.value
-        ) {
+        if (complainant.value && respondent.value && complainant.value === respondent.value) {
             respondent.setCustomValidity(
-                'The complainant and respondent must be different residents.'
+                "The complainant and respondent must be different residents.",
             );
         }
     }
 
     pickers.forEach(function (picker) {
-
-        picker.search.addEventListener('input', function () {
+        picker.search.addEventListener("input", function () {
             refreshPicker(picker);
             validateParties();
         });
 
-        picker.search.addEventListener('keydown', function (event) {
-            if (event.key === 'Enter') {
+        picker.search.addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
                 event.preventDefault();
                 picker.select.focus();
             }
         });
 
-        picker.select.addEventListener('change', function () {
+        picker.select.addEventListener("change", function () {
             pickers.forEach(refreshPicker);
             validateParties();
         });
@@ -261,31 +210,20 @@ document.addEventListener('DOMContentLoaded', function () {
     |--------------------------------------------------------------------------
     */
 
-    const status = document.getElementById(
-        'blotter-case-status'
-    );
+    const status = document.getElementById("blotter-case-status");
 
-    const actionTaken = document.getElementById(
-        'blotter-action-taken'
-    );
+    const actionTaken = document.getElementById("blotter-action-taken");
 
     function updateActionRequirement() {
         if (!status || !actionTaken) {
             return;
         }
 
-        actionTaken.required = [
-            'ongoing',
-            'settled',
-            'referred'
-        ].includes(status.value);
+        actionTaken.required = ["ongoing", "settled", "referred"].includes(status.value);
     }
 
     if (status && actionTaken) {
-        status.addEventListener(
-            'change',
-            updateActionRequirement
-        );
+        status.addEventListener("change", updateActionRequirement);
 
         updateActionRequirement();
     }

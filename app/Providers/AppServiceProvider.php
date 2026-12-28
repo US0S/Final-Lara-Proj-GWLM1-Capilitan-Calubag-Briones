@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\User;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
@@ -24,7 +25,7 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::define('isAdmin', fn (User $user): bool => $user->isAdmin());
 
-        \Illuminate\Pagination\Paginator::defaultView('pagination.barangay');
+        Paginator::defaultView('pagination.barangay');
 
         Vite::prefetch(concurrency: 3);
     }

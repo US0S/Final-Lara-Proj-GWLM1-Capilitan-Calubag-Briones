@@ -32,9 +32,9 @@ return new class extends Migration
                             ->value('fee');
 
                         if ($currentFee === null) {
-                            throw new \RuntimeException(
+                            throw new RuntimeException(
                                 'Certificate type missing for request ID: '
-                                . $request->id
+                                .$request->id
                             );
                         }
 

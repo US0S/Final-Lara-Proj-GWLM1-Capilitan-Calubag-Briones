@@ -1,4 +1,3 @@
-
 /* =========================================
    CERTIFICATE TYPES MANAGEMENT
 ========================================= */
@@ -408,14 +407,13 @@
     }
 }
 
-
 /* Destructive action styling */
 .certificate-delete-link {
     color: #dc2626;
     font-weight: 650;
 }
 
-. {
+.certificate-delete-link:hover {
     color: #b91c1c;
     text-decoration: underline;
 }

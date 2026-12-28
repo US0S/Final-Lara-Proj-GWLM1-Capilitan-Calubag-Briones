@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\CertificateTemplateSetting;
+use App\Models\CertificateTemplateVersion;
 use App\Models\CertificateType;
 use Illuminate\Database\Seeder;
 
@@ -184,7 +185,7 @@ class CertificateTemplateSeeder extends Seeder
                 ]
             );
             if ($setting->wasRecentlyCreated) {
-                \App\Models\CertificateTemplateVersion::query()->create([
+                CertificateTemplateVersion::query()->create([
                     'certificate_type_id' => $certificateType->id,
                     'version' => $setting->version,
                     'template_snapshot' => $setting->fresh()->only([

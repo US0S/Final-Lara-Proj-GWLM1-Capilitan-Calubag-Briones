@@ -5,11 +5,15 @@ namespace App\Services;
 use App\Models\CertificateRequest;
 use App\Models\IssuedCertificate;
 use App\Models\User;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class CertificateGenerationService
 {
+    /**
+     * @param  array<string, mixed>  $customFields
+     */
     public function issue(
         CertificateRequest $request,
         User $issuer,
@@ -40,16 +44,14 @@ class CertificateGenerationService
             // Only released requests can generate certificates.
             if ($certificateRequest->status !== 'released') {
                 throw ValidationException::withMessages([
-                    'certificate' =>
-                        'Only released certificate requests can generate official certificates.',
+                    'certificate' => 'Only released certificate requests can generate official certificates.',
                 ]);
             }
 
             // Prevent duplicate certificate issuance.
             if ($certificateRequest->issuedCertificate) {
                 throw ValidationException::withMessages([
-                    'certificate' =>
-                        'An issued certificate already exists for this request. Download the existing PDF instead.',
+                    'certificate' => 'An issued certificate already exists for this request. Download the existing PDF instead.',
                 ]);
             }
 
@@ -61,8 +63,7 @@ class CertificateGenerationService
             // Never interpret a missing fee as a free certificate.
             if ($requiredFee === null) {
                 throw ValidationException::withMessages([
-                    'payment' =>
-                        'The required fee is missing. This request requires reconciliation before issuance.',
+                    'payment' => 'The required fee is missing. This request requires reconciliation before issuance.',
                 ]);
             }
 
@@ -75,8 +76,7 @@ class CertificateGenerationService
 
                 if (! $isPaid) {
                     throw ValidationException::withMessages([
-                        'payment' =>
-                            'The full certificate fee must be paid before issuance.',
+                        'payment' => 'The full certificate fee must be paid before issuance.',
                     ]);
                 }
             }
@@ -88,8 +88,7 @@ class CertificateGenerationService
 
             if (! $template) {
                 throw ValidationException::withMessages([
-                    'template' =>
-                        'No active template is configured for this certificate type.',
+                    'template' => 'No active template is configured for this certificate type.',
                 ]);
             }
 
@@ -105,8 +104,7 @@ class CertificateGenerationService
                 if ($path !== null
                     && ! app(CertificateAssetService::class)->exists($path)) {
                     throw ValidationException::withMessages([
-                        'template' =>
-                            'A published branding image is missing. Contact the administrator.',
+                        'template' => 'A published branding image is missing. Contact the administrator.',
                     ]);
                 }
             }
@@ -117,8 +115,7 @@ class CertificateGenerationService
             foreach (array_keys($customFields) as $field) {
                 if (! in_array($field, $allowedFields, true)) {
                     throw ValidationException::withMessages([
-                        'custom_fields' =>
-                            "The field {$field} is not editable for this certificate.",
+                        'custom_fields' => "The field {$field} is not editable for this certificate.",
                     ]);
                 }
             }
@@ -161,7 +158,7 @@ class CertificateGenerationService
                 'suffix' => $resident->suffix,
 
                 'birth_date' => $resident->birth_date
-                    ? $resident->birth_date->format('F d, Y')
+                    ? Carbon::parse($resident->birth_date)->format('F d, Y')
                     : null,
 
                 'birthplace' => $resident->birthplace,

@@ -9,7 +9,7 @@ class SaveCertificateTemplateRequest extends FormRequest
     public function authorize(): bool
     {
         return $this->user()?->isAdmin() === true
-            && $this->user()?->is_active === true;
+            && $this->user()->is_active === true;
     }
 
     protected function prepareForValidation(): void
@@ -21,6 +21,9 @@ class SaveCertificateTemplateRequest extends FormRequest
         }
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function rules(): array
     {
         return [
@@ -94,44 +97,31 @@ class SaveCertificateTemplateRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'template_name.required' =>
-                'Please enter a template name.',
+            'template_name.required' => 'Please enter a template name.',
 
-            'barangay_name.required' =>
-                'Please enter the barangay name.',
+            'barangay_name.required' => 'Please enter the barangay name.',
 
-            'title.required' =>
-                'Please enter the certificate title.',
+            'title.required' => 'Please enter the certificate title.',
 
-            'body_template.required' =>
-                'Please enter the certificate content.',
+            'body_template.required' => 'Please enter the certificate content.',
 
-            'body_template.max' =>
-                'The certificate content is too long.',
+            'body_template.max' => 'The certificate content is too long.',
 
-            'paper_size.in' =>
-                'Please select a supported paper size.',
+            'paper_size.in' => 'Please select a supported paper size.',
 
-            'orientation.in' =>
-                'Please select portrait or landscape orientation.',
+            'orientation.in' => 'Please select portrait or landscape orientation.',
 
-            'editable_fields.list' =>
-                'Custom fields must be provided as a list.',
+            'editable_fields.list' => 'Custom fields must be provided as a list.',
 
-            'editable_fields.max' =>
-                'A template may contain up to 30 editable fields.',
+            'editable_fields.max' => 'A template may contain up to 30 editable fields.',
 
-            'editable_fields.*.distinct' =>
-                'Custom field names must be unique.',
+            'editable_fields.*.distinct' => 'Custom field names must be unique.',
 
-            'editable_fields.*.regex' =>
-                'Field names must begin with a lowercase letter and contain only lowercase letters, numbers, and underscores.',
+            'editable_fields.*.regex' => 'Field names must begin with a lowercase letter and contain only lowercase letters, numbers, and underscores.',
 
-            'base_version.required' =>
-                'The template version is required. Reload the editor and try again.',
+            'base_version.required' => 'The template version is required. Reload the editor and try again.',
 
-            'revision_token.uuid' =>
-                'The draft revision is invalid. Reload the editor and try again.',
+            'revision_token.uuid' => 'The draft revision is invalid. Reload the editor and try again.',
         ];
     }
 }

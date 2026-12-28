@@ -2,10 +2,11 @@
 
 namespace App\Services;
 
-use App\Models\CertificateType;
 use App\Models\CertificateTemplateDraft;
+use App\Models\CertificateType;
 use App\Models\StaffLog;
 use App\Models\User;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -32,9 +33,11 @@ class CertificateTemplateService
     public function __construct(
         private readonly CertificateTemplateSanitizer $sanitizer,
         private readonly CertificateAssetService $assets
-    ) {
-    }
+    ) {}
 
+    /**
+     * @param  array<string, mixed>  $data
+     */
     public function saveDraft(
         CertificateType $certificateType,
         User $administrator,
@@ -49,19 +52,18 @@ class CertificateTemplateService
         ) {
             $type = CertificateType::query()
                 ->lockForUpdate()
-                ->findOrFail($certificateType->getKey());
+                ->findOrFail((int) $certificateType->getKey());
 
             $published = $type->templateSetting()->first();
 
-            $currentVersion = (int) ($published?->version ?? 0);
+            $currentVersion = (int) ($published->version ?? 0);
 
             if (
                 ! array_key_exists('base_version', $data)
                 || (int) $data['base_version'] !== $currentVersion
             ) {
                 throw ValidationException::withMessages([
-                    'base_version' =>
-                        'The published template has changed. Reload the editor before saving.',
+                    'base_version' => 'The published template has changed. Reload the editor before saving.',
                 ]);
             }
 
@@ -77,8 +79,7 @@ class CertificateTemplateService
                 && $draft->base_version !== $currentVersion
             ) {
                 throw ValidationException::withMessages([
-                    'base_version' =>
-                        'This draft is outdated. Discard it and reopen the latest published template.',
+                    'base_version' => 'This draft is outdated. Discard it and reopen the latest published template.',
                 ]);
             }
 
@@ -93,7 +94,7 @@ class CertificateTemplateService
                         )
                     )
                     : [],
-                $draft?->template_data ?? [],
+                $draft->template_data ?? [],
                 Arr::only($data, self::EDITABLE_ATTRIBUTES)
             );
 
@@ -104,13 +105,12 @@ class CertificateTemplateService
 
                 if ($upload !== null && $remove) {
                     throw ValidationException::withMessages([
-                        $asset.'_image' =>
-                            'Choose either replacement or removal, not both.',
+                        $asset.'_image' => 'Choose either replacement or removal, not both.',
                     ]);
                 }
 
                 if ($upload !== null) {
-                    if (! $upload instanceof \Illuminate\Http\UploadedFile) {
+                    if (! $upload instanceof UploadedFile) {
                         throw ValidationException::withMessages([
                             $asset.'_image' => 'Invalid image upload.',
                         ]);
@@ -182,19 +182,17 @@ class CertificateTemplateService
         ) {
             $target = CertificateType::query()
                 ->lockForUpdate()
-                ->findOrFail($destination->getKey());
+                ->findOrFail((int) $destination->getKey());
 
             if ($source->getKey() === $target->getKey()) {
                 throw ValidationException::withMessages([
-                    'destination_id' =>
-                        'Select a different certificate type.',
+                    'destination_id' => 'Select a different certificate type.',
                 ]);
             }
 
             if ($target->templateDraft()->exists()) {
                 throw ValidationException::withMessages([
-                    'destination_id' =>
-                        'The destination already has a saved draft.',
+                    'destination_id' => 'The destination already has a saved draft.',
                 ]);
             }
 
@@ -234,11 +232,10 @@ class CertificateTemplateService
             foreach (['logo_path', 'seal_path'] as $field) {
                 if (
                     $data[$field] !== null
-                    && !$this->assets->exists($data[$field])
+                    && ! $this->assets->exists($data[$field])
                 ) {
                     throw ValidationException::withMessages([
-                        'destination_id' =>
-                            'A source branding image is unavailable.',
+                        'destination_id' => 'A source branding image is unavailable.',
                     ]);
                 }
             }
@@ -247,7 +244,7 @@ class CertificateTemplateService
 
             $draft = CertificateTemplateDraft::create([
                 'certificate_type_id' => $target->getKey(),
-                'base_version' => (int) ($published?->version ?? 0),
+                'base_version' => (int) ($published->version ?? 0),
                 'revision_token' => (string) Str::uuid(),
                 'template_data' => $data,
                 'created_by' => $administrator->getKey(),
@@ -279,7 +276,7 @@ class CertificateTemplateService
         ) {
             $type = CertificateType::query()
                 ->lockForUpdate()
-                ->findOrFail($certificateType->getKey());
+                ->findOrFail((int) $certificateType->getKey());
 
             $draft = $type->templateDraft()->first();
 
@@ -315,8 +312,7 @@ class CertificateTemplateService
                 && $expectedRevision !== ''
             ) {
                 throw ValidationException::withMessages([
-                    'revision_token' =>
-                        'The draft no longer exists. Reload the editor before continuing.',
+                    'revision_token' => 'The draft no longer exists. Reload the editor before continuing.',
                 ]);
             }
 
@@ -332,12 +328,14 @@ class CertificateTemplateService
             )
         ) {
             throw ValidationException::withMessages([
-                'revision_token' =>
-                    'The draft has changed. Reload the editor before continuing.',
+                'revision_token' => 'The draft has changed. Reload the editor before continuing.',
             ]);
         }
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function defaultTemplateData(
         CertificateType $type
     ): array {

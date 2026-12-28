@@ -1,6 +1,5 @@
-
-document.addEventListener('DOMContentLoaded', () => {
-    const filterForm = document.querySelector('#household-filter-form');
+document.addEventListener("DOMContentLoaded", () => {
+    const filterForm = document.querySelector("#household-filter-form");
 
     if (filterForm) {
         const searchInput = filterForm.querySelector('input[name="search"]');
@@ -9,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let searchTimeout;
 
         if (searchInput) {
-            searchInput.addEventListener('input', () => {
+            searchInput.addEventListener("input", () => {
                 clearTimeout(searchTimeout);
 
                 searchTimeout = setTimeout(() => {
@@ -19,17 +18,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (purokSelect) {
-            purokSelect.addEventListener('change', () => {
+            purokSelect.addEventListener("change", () => {
                 filterForm.requestSubmit();
             });
         }
     }
 
-    document.querySelectorAll('[data-delete-form]').forEach((form) => {
-        form.addEventListener('submit', (event) => {
-            const confirmed = window.confirm(
-                'Are you sure you want to delete this household?'
-            );
+    document.querySelectorAll("[data-delete-form]").forEach((form) => {
+        form.addEventListener("submit", (event) => {
+            const confirmed = window.confirm("Are you sure you want to delete this household?");
 
             if (!confirmed) {
                 event.preventDefault();

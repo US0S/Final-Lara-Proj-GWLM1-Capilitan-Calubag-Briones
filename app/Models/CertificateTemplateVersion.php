@@ -6,6 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use LogicException;
 
+/**
+ * @property array<string, mixed> $template_snapshot
+ */
 class CertificateTemplateVersion extends Model
 {
     protected $fillable = [
@@ -41,11 +44,17 @@ class CertificateTemplateVersion extends Model
         });
     }
 
+    /**
+     * @return BelongsTo<CertificateType, $this>
+     */
     public function certificateType(): BelongsTo
     {
         return $this->belongsTo(CertificateType::class);
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function publisher(): BelongsTo
     {
         return $this->belongsTo(User::class, 'published_by');

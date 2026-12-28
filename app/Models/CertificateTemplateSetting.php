@@ -6,6 +6,9 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property list<string>|null $editable_fields
+ */
 #[Fillable([
     'certificate_type_id',
     'template_name',
@@ -38,6 +41,9 @@ class CertificateTemplateSetting extends Model
         ];
     }
 
+    /**
+     * @return BelongsTo<CertificateType, $this>
+     */
     public function certificateType(): BelongsTo
     {
         return $this->belongsTo(CertificateType::class);

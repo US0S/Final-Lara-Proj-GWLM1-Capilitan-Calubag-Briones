@@ -16,8 +16,11 @@ class BlotterManagementTest extends TestCase
     use RefreshDatabase;
 
     private User $admin;
+
     private User $staff;
+
     private Resident $complainant;
+
     private Resident $respondent;
 
     protected function setUp(): void

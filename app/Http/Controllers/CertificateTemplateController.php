@@ -6,10 +6,12 @@ use App\Http\Requests\SaveCertificateTemplateRequest;
 use App\Models\CertificateType;
 use App\Models\User;
 use App\Services\CertificatePlaceholderService;
-use App\Services\CertificateTemplateService;
+use App\Services\CertificateTemplatePreviewService;
 use App\Services\CertificateTemplatePublishingService;
+use App\Services\CertificateTemplateService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\View\View;
 
 class CertificateTemplateController extends Controller
@@ -18,8 +20,7 @@ class CertificateTemplateController extends Controller
         private readonly CertificateTemplateService $templates,
         private readonly CertificateTemplatePublishingService $publisher,
         private readonly CertificatePlaceholderService $placeholders
-    ) {
-    }
+    ) {}
 
     private function authorizeAdministrator(Request $request): User
     {
@@ -137,10 +138,10 @@ class CertificateTemplateController extends Controller
         $templateData = array_replace(
             $defaults,
             $published?->toArray() ?? [],
-            $draft?->template_data ?? []
+            $draft->template_data ?? []
         );
 
-        $baseVersion = (int) ($published?->version ?? 0);
+        $baseVersion = (int) ($published->version ?? 0);
 
         $revisionToken = $draft?->revision_token;
 
@@ -265,14 +266,14 @@ class CertificateTemplateController extends Controller
     public function preview(
         Request $request,
         CertificateType $certificate_type,
-        \App\Services\CertificateTemplatePreviewService $previewService
-    ): \Illuminate\Http\Response {
+        CertificateTemplatePreviewService $previewService
+    ): Response {
         $this->authorizeAdministrator($request);
 
         $draft = $certificate_type->templateDraft()->first();
 
         abort_unless(
-            $draft,
+            $draft !== null,
             404,
             'Save a template draft before previewing.'
         );
@@ -280,7 +281,7 @@ class CertificateTemplateController extends Controller
         $published = $certificate_type->templateSetting()->first();
 
         abort_if(
-            $draft->base_version !== (int) ($published?->version ?? 0),
+            $draft->base_version !== (int) ($published->version ?? 0),
             409,
             'This draft is outdated. Reload the template editor.'
         );
@@ -316,8 +317,8 @@ class CertificateTemplateController extends Controller
         Request $request,
         CertificateType $certificate_type,
         int $version,
-        \App\Services\CertificateTemplatePreviewService $previewService
-    ): \Illuminate\Http\Response {
+        CertificateTemplatePreviewService $previewService
+    ): Response {
         $this->authorizeAdministrator($request);
 
         $templateVersion = $certificate_type
@@ -347,7 +348,7 @@ class CertificateTemplateController extends Controller
         ]);
 
         $destination = CertificateType::findOrFail(
-            $validated['destination_id']
+            (int) $validated['destination_id']
         );
 
         $this->templates->duplicateTemplate(

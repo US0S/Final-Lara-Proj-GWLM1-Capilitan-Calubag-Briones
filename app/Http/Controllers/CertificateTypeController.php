@@ -112,7 +112,7 @@ class CertificateTypeController extends Controller
     ): RedirectResponse {
         abort_unless(
             $request->user()?->isAdmin()
-                && $request->user()?->is_active === true,
+                && $request->user()->is_active === true,
             403
         );
 
@@ -122,7 +122,7 @@ class CertificateTypeController extends Controller
         ): bool {
             $type = CertificateType::query()
                 ->lockForUpdate()
-                ->findOrFail($certificate_type->getKey());
+                ->findOrFail((int) $certificate_type->getKey());
 
             if (
                 $type->requests()->exists()

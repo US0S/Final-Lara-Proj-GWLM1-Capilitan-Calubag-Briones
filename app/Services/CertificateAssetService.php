@@ -56,7 +56,7 @@ class CertificateAssetService
             imagedestroy($image);
         }
 
-        if (!$encoded || !$normalized) {
+        if (! $encoded || ! $normalized) {
             throw ValidationException::withMessages([
                 'image' => 'Unable to process the uploaded image.',
             ]);
@@ -68,8 +68,8 @@ class CertificateAssetService
 
         $disk = Storage::disk('local');
 
-        if (!$disk->exists($path)) {
-            if (!$disk->put($path, $normalized)) {
+        if (! $disk->exists($path)) {
+            if (! $disk->put($path, $normalized)) {
                 throw ValidationException::withMessages([
                     'image' => 'Unable to store the certificate image.',
                 ]);
@@ -81,7 +81,7 @@ class CertificateAssetService
 
     public function isValidPath(?string $path): bool
     {
-        if (!$path) {
+        if (! $path) {
             return false;
         }
 
@@ -99,13 +99,13 @@ class CertificateAssetService
 
     public function dataUri(?string $path): ?string
     {
-        if (!$this->exists($path)) {
+        if (! $this->exists($path)) {
             return null;
         }
 
         $contents = Storage::disk('local')->get($path);
 
-        if ($contents === null || $contents === false) {
+        if (! is_string($contents)) {
             return null;
         }
 

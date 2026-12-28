@@ -78,8 +78,7 @@ class SaveHouseholdRequest extends FormRequest
 
             'house_number.required' => 'House number is required.',
 
-            'head_resident_id.exists' =>
-                'The selected household head must be a resident of this household.',
+            'head_resident_id.exists' => 'The selected household head must be a resident of this household.',
         ];
     }
 }

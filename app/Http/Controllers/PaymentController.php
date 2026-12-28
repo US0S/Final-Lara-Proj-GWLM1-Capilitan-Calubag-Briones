@@ -58,7 +58,7 @@ class PaymentController extends Controller
 
         return view('certificates.requests.payment', [
             'certificateRequest' => $certificate_request,
-            'payment' => new Payment(),
+            'payment' => new Payment,
             'requiredFee' => $requiredFee,
         ]);
     }
@@ -92,11 +92,9 @@ class PaymentController extends Controller
                 'missing',
             ],
         ], [
-            'amount.missing' =>
-                'The payment amount is determined automatically.',
+            'amount.missing' => 'The payment amount is determined automatically.',
 
-            'required_fee.missing' =>
-                'The required fee cannot be submitted manually.',
+            'required_fee.missing' => 'The required fee cannot be submitted manually.',
         ]);
 
         DB::transaction(function () use (
@@ -159,8 +157,7 @@ class PaymentController extends Controller
                 'action' => 'certificate_payment.received',
                 'subject_type' => Payment::class,
                 'subject_id' => $payment->getKey(),
-                'description' =>
-                    "Received payment for certificate request "
+                'description' => 'Received payment for certificate request '
                     ."{$certificateRequest->control_number}. "
                     ."OR Number: {$payment->or_number}.",
             ]);

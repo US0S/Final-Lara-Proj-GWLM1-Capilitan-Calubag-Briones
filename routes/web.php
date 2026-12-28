@@ -1,16 +1,16 @@
 <?php
 
+use App\Http\Controllers\BlotterController;
+use App\Http\Controllers\CertificateRequestController;
+use App\Http\Controllers\CertificateTemplateController;
+use App\Http\Controllers\CertificateTypeController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\HouseholdController;
+use App\Http\Controllers\IssuedCertificateController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ResidentController;
 use App\Http\Controllers\StaffController;
-use App\Http\Controllers\HouseholdController;
-use App\Http\Controllers\CertificateTypeController;
-use App\Http\Controllers\CertificateRequestController;
-use App\Http\Controllers\PaymentController;
-use App\Http\Controllers\IssuedCertificateController;
-use App\Http\Controllers\BlotterController;
-use App\Http\Controllers\CertificateTemplateController;
 use App\Http\Middleware\EnsureTeamMembership;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -59,7 +59,7 @@ Route::middleware('auth')->group(function () use ($roleView) {
         ResidentController::class,
         'destroy',
     ])->middleware('admin')
-      ->name('residents.destroy');
+        ->name('residents.destroy');
 
     // Blotter Management - Admin and Staff
     Route::resource('blotter', BlotterController::class)
@@ -73,7 +73,7 @@ Route::middleware('auth')->group(function () use ($roleView) {
         BlotterController::class,
         'destroy',
     ])->middleware('admin')
-      ->name('blotter.destroy');
+        ->name('blotter.destroy');
 
     // Account Settings
     Route::get('/settings', fn (Request $request) => $roleView(
@@ -103,7 +103,7 @@ Route::middleware('auth')->group(function () use ($roleView) {
         HouseholdController::class,
         'destroy',
     ])->middleware('admin')
-      ->name('households.destroy');
+        ->name('households.destroy');
 
     // Certificate Types - Admin and Staff can view
     Route::get('/certificate-types', [
@@ -185,19 +185,19 @@ Route::middleware('auth')->group(function () use ($roleView) {
                 CertificateTemplateController::class,
                 'previewVersion',
             ])->whereNumber('version')
-              ->name('preview-version');
+                ->name('preview-version');
 
             Route::post('/{certificate_type}/history/{version}/duplicate', [
                 CertificateTemplateController::class,
                 'duplicateVersion',
             ])->whereNumber('version')
-              ->name('duplicate-version');
+                ->name('duplicate-version');
 
             Route::get('/{certificate_type}/history/{version}', [
                 CertificateTemplateController::class,
                 'showVersion',
             ])->whereNumber('version')
-              ->name('show-version');
+                ->name('show-version');
         });
 
     // Certificate Requests - Admin and Staff
@@ -205,14 +205,14 @@ Route::middleware('auth')->group(function () use ($roleView) {
         'certificate-requests',
         CertificateRequestController::class
     )->names('certificates')
-      ->except(['destroy']);
+        ->except(['destroy']);
 
     // Certificate Request deletion - Admin only
     Route::delete('/certificate-requests/{certificate_request}', [
         CertificateRequestController::class,
         'destroy',
     ])->middleware('admin')
-      ->name('certificates.destroy');
+        ->name('certificates.destroy');
 
     // Certificate Payments - Admin and Staff
     Route::get(

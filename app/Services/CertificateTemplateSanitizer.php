@@ -44,10 +44,10 @@ class CertificateTemplateSanitizer
         try {
             $loaded = $document->loadHTML(
                 '<!DOCTYPE html><html><head>'
-                . '<meta charset="UTF-8">'
-                . '</head><body>'
-                . $html
-                . '</body></html>',
+                .'<meta charset="UTF-8">'
+                .'</head><body>'
+                .$html
+                .'</body></html>',
                 LIBXML_NONET
             );
 
@@ -103,8 +103,7 @@ class CertificateTemplateSanitizer
                     || str_contains($attribute->value, '}')
                 ) {
                     throw ValidationException::withMessages([
-                        'body_template' =>
-                            'Placeholders cannot appear inside HTML attributes.',
+                        'body_template' => 'Placeholders cannot appear inside HTML attributes.',
                     ]);
                 }
             }
@@ -209,6 +208,7 @@ class CertificateTemplateSanitizer
 
             if (! $child instanceof DOMElement) {
                 $parent->removeChild($child);
+
                 continue;
             }
 
@@ -226,6 +226,7 @@ class CertificateTemplateSanitizer
                 || ($tag === 'span' && in_array('ql-ui', $classes, true))
             ) {
                 $parent->removeChild($child);
+
                 continue;
             }
 
@@ -237,6 +238,7 @@ class CertificateTemplateSanitizer
                 }
 
                 $parent->removeChild($child);
+
                 continue;
             }
 

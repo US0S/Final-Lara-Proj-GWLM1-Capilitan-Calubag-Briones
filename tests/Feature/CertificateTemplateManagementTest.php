@@ -2,10 +2,14 @@
 
 namespace Tests\Feature;
 
+use App\Models\CertificateTemplateSetting;
+use App\Models\CertificateTemplateVersion;
 use App\Models\CertificateType;
 use App\Models\User;
-use App\Services\CertificateTemplateService;
 use App\Services\CertificateTemplatePublishingService;
+use App\Services\CertificateTemplateService;
+use Database\Seeders\CertificateTemplateSeeder;
+use Database\Seeders\CertificateTemplateWordingSeeder;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
@@ -15,9 +19,10 @@ class CertificateTemplateManagementTest extends TestCase
 {
     use RefreshDatabase;
 
-
     private User $admin;
+
     private User $staff;
+
     private CertificateType $type;
 
     protected function setUp(): void
@@ -229,7 +234,8 @@ class CertificateTemplateManagementTest extends TestCase
             ->get(route('certificate-templates.show-version', [$this->type, 999]))
             ->assertNotFound();
     }
-        public function test_template_seeder_preserves_published_history(): void
+
+    public function test_template_seeder_preserves_published_history(): void
     {
         foreach (['BC', 'CR', 'CI', 'GM', 'FTJ', 'BP', 'SP', 'SC', 'TR', 'CO'] as $code) {
             CertificateType::firstOrCreate(
@@ -242,29 +248,29 @@ class CertificateTemplateManagementTest extends TestCase
             );
         }
 
-        $this->seed(\Database\Seeders\CertificateTemplateSeeder::class);
+        $this->seed(CertificateTemplateSeeder::class);
 
         $this->assertDatabaseCount('certificate_template_settings', 10);
         $this->assertDatabaseCount('certificate_template_versions', 10);
 
-        $before = \App\Models\CertificateTemplateVersion::orderBy('id')
+        $before = CertificateTemplateVersion::orderBy('id')
             ->get()->toArray();
 
-        $settings = \App\Models\CertificateTemplateSetting::orderBy('id')
+        $settings = CertificateTemplateSetting::orderBy('id')
             ->get()->toArray();
 
-        $this->seed(\Database\Seeders\CertificateTemplateSeeder::class);
-        $this->seed(\Database\Seeders\CertificateTemplateWordingSeeder::class);
+        $this->seed(CertificateTemplateSeeder::class);
+        $this->seed(CertificateTemplateWordingSeeder::class);
 
         $this->assertSame(
             $before,
-            \App\Models\CertificateTemplateVersion::orderBy('id')
+            CertificateTemplateVersion::orderBy('id')
                 ->get()->toArray()
         );
 
         $this->assertSame(
             $settings,
-            \App\Models\CertificateTemplateSetting::orderBy('id')
+            CertificateTemplateSetting::orderBy('id')
                 ->get()->toArray()
         );
     }

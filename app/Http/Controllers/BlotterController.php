@@ -7,6 +7,7 @@ use App\Models\BlotterRecord;
 use App\Models\Resident;
 use App\Models\StaffLog;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -85,18 +86,15 @@ class BlotterController extends Controller
             )
             ->when(
                 $filters['status'] ?? null,
-                fn (Builder $query, string $status) =>
-                    $query->where('status', $status)
+                fn (Builder $query, string $status) => $query->where('status', $status)
             )
             ->when(
                 $filters['date_from'] ?? null,
-                fn (Builder $query, string $date) =>
-                    $query->whereDate('incident_date', '>=', $date)
+                fn (Builder $query, string $date) => $query->whereDate('incident_date', '>=', $date)
             )
             ->when(
                 $filters['date_to'] ?? null,
-                fn (Builder $query, string $date) =>
-                    $query->whereDate('incident_date', '<=', $date)
+                fn (Builder $query, string $date) => $query->whereDate('incident_date', '<=', $date)
             )
             ->latest('incident_date')
             ->latest('id')
@@ -234,7 +232,7 @@ class BlotterController extends Controller
         ): void {
             $record = BlotterRecord::query()
                 ->lockForUpdate()
-                ->findOrFail($blotterRecord->getKey());
+                ->findOrFail((int) $blotterRecord->getKey());
 
             if ($this->isFinalized($record)) {
                 throw ValidationException::withMessages([
@@ -272,8 +270,7 @@ class BlotterController extends Controller
                     'action' => 'blotter.status_changed',
                     'subject_type' => BlotterRecord::class,
                     'subject_id' => $record->getKey(),
-                    'description' =>
-                        "Blotter {$record->blotter_number} status changed "
+                    'description' => "Blotter {$record->blotter_number} status changed "
                         ."from {$previousStatus} to {$record->status}.",
                 ]);
             }
@@ -297,7 +294,7 @@ class BlotterController extends Controller
         ): bool {
             $record = BlotterRecord::query()
                 ->lockForUpdate()
-                ->findOrFail($blotterRecord->getKey());
+                ->findOrFail((int) $blotterRecord->getKey());
 
             if (
                 $record->status !== 'open'
@@ -316,8 +313,7 @@ class BlotterController extends Controller
                 'action' => 'blotter.deleted',
                 'subject_type' => BlotterRecord::class,
                 'subject_id' => $recordId,
-                'description' =>
-                    "Deleted blotter record {$recordNumber}.",
+                'description' => "Deleted blotter record {$recordNumber}.",
             ]);
 
             return true;
@@ -335,7 +331,10 @@ class BlotterController extends Controller
             ->with('success', 'Blotter record deleted successfully.');
     }
 
-    private function getResidents()
+    /**
+     * @return Collection<int, Resident>
+     */
+    private function getResidents(): Collection
     {
         return Resident::query()
             ->with(['household.purok'])
@@ -402,8 +401,7 @@ class BlotterController extends Controller
             'action' => "blotter.{$action}",
             'subject_type' => BlotterRecord::class,
             'subject_id' => $record->getKey(),
-            'description' =>
-                ucfirst($action)
+            'description' => ucfirst($action)
                 ." blotter record {$record->blotter_number}.",
         ]);
     }

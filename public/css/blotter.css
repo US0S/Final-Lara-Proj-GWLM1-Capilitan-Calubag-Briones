@@ -1,4 +1,3 @@
-
 /* =========================================
    BLOTTER MANAGEMENT
 ========================================= */
@@ -657,15 +656,13 @@
     font-size: 0.8rem;
 }
 
-
-
 /* Destructive action styling */
 .blotter-delete-link {
     color: #dc2626;
     font-weight: 650;
 }
 
-. {
+.blotter-delete-link:hover {
     color: #b91c1c;
     text-decoration: underline;
 }

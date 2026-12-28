@@ -12,9 +12,11 @@ class CertificateTemplatePreviewService
         private readonly CertificateAssetService $assets,
         private readonly CertificateTemplateSanitizer $sanitizer,
         private readonly CertificatePlaceholderService $placeholders
-    ) {
-    }
+    ) {}
 
+    /**
+     * @param  array<string, mixed>  $template
+     */
     public function preview(
         CertificateType $type,
         array $template
@@ -62,8 +64,7 @@ class CertificateTemplatePreviewService
 
         $body = preg_replace_callback(
             '/{{\s*([a-zA-Z0-9_]+)\s*}}/',
-            fn (array $matches): string =>
-                e((string) ($data[$matches[1]] ?? '')),
+            fn (array $matches): string => e((string) ($data[$matches[1]] ?? '')),
             $bodyTemplate
         );
 
@@ -97,8 +98,7 @@ class CertificateTemplatePreviewService
 
         return response($pdf->output(), 200, [
             'Content-Type' => 'application/pdf',
-            'Content-Disposition' =>
-                'inline; filename="certificate-draft-preview.pdf"',
+            'Content-Disposition' => 'inline; filename="certificate-draft-preview.pdf"',
             'Cache-Control' => 'private, no-store',
         ]);
     }

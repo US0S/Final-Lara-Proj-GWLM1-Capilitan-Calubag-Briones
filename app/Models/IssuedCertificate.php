@@ -7,6 +7,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @property array<string, mixed>|null $data_snapshot
+ * @property array<string, mixed>|null $template_snapshot
+ * @property array<string, mixed>|null $custom_fields
+ */
 #[Fillable([
     'certificate_request_id',
     'resident_id',
@@ -34,26 +39,41 @@ class IssuedCertificate extends Model
         ];
     }
 
+    /**
+     * @return BelongsTo<CertificateRequest, $this>
+     */
     public function certificateRequest(): BelongsTo
     {
         return $this->belongsTo(CertificateRequest::class);
     }
 
+    /**
+     * @return BelongsTo<Resident, $this>
+     */
     public function resident(): BelongsTo
     {
         return $this->belongsTo(Resident::class);
     }
 
+    /**
+     * @return BelongsTo<CertificateType, $this>
+     */
     public function certificateType(): BelongsTo
     {
         return $this->belongsTo(CertificateType::class);
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function issuer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'issued_by');
     }
 
+    /**
+     * @return HasMany<CertificatePrintLog, $this>
+     */
     public function printLogs(): HasMany
     {
         return $this->hasMany(CertificatePrintLog::class);

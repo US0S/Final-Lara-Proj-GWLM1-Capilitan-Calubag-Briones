@@ -59,8 +59,7 @@ return new class extends Migration
 
                         DB::table('certificate_template_versions')
                             ->insert([
-                                'certificate_type_id' =>
-                                    $template->certificate_type_id,
+                                'certificate_type_id' => $template->certificate_type_id,
 
                                 'version' => $template->version,
 
@@ -73,8 +72,7 @@ return new class extends Migration
 
                                 'published_by' => null,
 
-                                'change_summary' =>
-                                    'Existing template preserved during version history initialization.',
+                                'change_summary' => 'Existing template preserved during version history initialization.',
 
                                 'published_at' => null,
 
@@ -88,7 +86,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        throw new \RuntimeException(
+        throw new RuntimeException(
             'Certificate template history cannot be automatically removed.'
         );
     }

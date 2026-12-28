@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\CertificateType;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -12,11 +13,14 @@ class SaveCertificateTypeRequest extends FormRequest
         return $this->user()?->isAdmin() === true;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function rules(): array
     {
         $certificateType = $this->route('certificate_type');
 
-        $certificateTypeId = $certificateType?->id;
+        $certificateTypeId = $certificateType instanceof CertificateType ? $certificateType->id : null;
 
         return [
             'code' => [

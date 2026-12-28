@@ -1,4 +1,3 @@
-
 /* =========================================
    HOUSEHOLD REGISTRY
 ========================================= */
@@ -407,14 +406,13 @@
     }
 }
 
-
 /* Destructive action styling */
 .household-delete-link {
     color: #dc2626;
     font-weight: 650;
 }
 
-. {
+.household-delete-link:hover {
     color: #b91c1c;
     text-decoration: underline;
 }

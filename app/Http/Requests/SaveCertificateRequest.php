@@ -13,6 +13,9 @@ class SaveCertificateRequest extends FormRequest
         return $this->user() !== null;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function rules(): array
     {
         $isUpdate = $this->isMethod('put') || $this->isMethod('patch');
@@ -94,32 +97,23 @@ class SaveCertificateRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'resident_id.required' =>
-                'Please select a resident.',
+            'resident_id.required' => 'Please select a resident.',
 
-            'resident_id.exists' =>
-                'The selected resident does not exist.',
+            'resident_id.exists' => 'The selected resident does not exist.',
 
-            'certificate_type_id.required' =>
-                'Please select a certificate type.',
+            'certificate_type_id.required' => 'Please select a certificate type.',
 
-            'certificate_type_id.exists' =>
-                'The selected certificate type is inactive or has no active published template.',
+            'certificate_type_id.exists' => 'The selected certificate type is inactive or has no active published template.',
 
-            'required_fee.missing' =>
-                'The required fee is determined automatically and cannot be submitted manually.',
+            'required_fee.missing' => 'The required fee is determined automatically and cannot be submitted manually.',
 
-            'purpose.required' =>
-                'Please provide the purpose of the request.',
+            'purpose.required' => 'Please provide the purpose of the request.',
 
-            'status.required' =>
-                'Please select a request status.',
+            'status.required' => 'Please select a request status.',
 
-            'status.in' =>
-                'The selected request status is invalid.',
+            'status.in' => 'The selected request status is invalid.',
 
-            'remarks.required_if' =>
-                'Please provide a reason when rejecting a request.',
+            'remarks.required_if' => 'Please provide a reason when rejecting a request.',
         ];
     }
 }

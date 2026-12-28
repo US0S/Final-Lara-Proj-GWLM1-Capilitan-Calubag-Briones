@@ -55,11 +55,17 @@ class CertificatePlaceholderService
     private const PLACEHOLDER_PATTERN =
         '/\{\{[ \t\r\n]*([a-z][a-z0-9_]*)[ \t\r\n]*\}\}/';
 
+    /**
+     * @return list<string>
+     */
     public function automaticFields(): array
     {
         return self::AUTOMATIC_FIELDS;
     }
 
+    /**
+     * @return list<string>
+     */
     public function extractPlaceholders(string $html): array
     {
         $body = $this->parseHtml($html);
@@ -76,10 +82,9 @@ class CertificatePlaceholderService
             $matches
         );
 
-        if ($fields !== ($matches[1] ?? [])) {
+        if ($fields !== ($matches[1])) {
             throw ValidationException::withMessages([
-                'body_template' =>
-                    'Placeholders must use plain, uninterrupted text.',
+                'body_template' => 'Placeholders must use plain, uninterrupted text.',
             ]);
         }
 
@@ -98,6 +103,10 @@ class CertificatePlaceholderService
         );
     }
 
+    /**
+     * @param  array<array-key, mixed>  $editableFields
+     * @return array<array-key, mixed>
+     */
     public function validate(
         string $html,
         array $editableFields
@@ -106,8 +115,7 @@ class CertificatePlaceholderService
 
         if (! array_is_list($editableFields)) {
             throw ValidationException::withMessages([
-                'editable_fields' =>
-                    'Editable fields must be provided as a list.',
+                'editable_fields' => 'Editable fields must be provided as a list.',
             ]);
         }
 
@@ -186,10 +194,10 @@ class CertificatePlaceholderService
         try {
             $loaded = $document->loadHTML(
                 '<!DOCTYPE html><html><head>'
-                . '<meta charset="UTF-8">'
-                . '</head><body>'
-                . $html
-                . '</body></html>',
+                .'<meta charset="UTF-8">'
+                .'</head><body>'
+                .$html
+                .'</body></html>',
                 LIBXML_NONET
             );
 
@@ -210,6 +218,9 @@ class CertificatePlaceholderService
         }
     }
 
+    /**
+     * @param  list<string>  $fields
+     */
     private function inspectNode(
         DOMNode $node,
         array &$fields
@@ -223,7 +234,7 @@ class CertificatePlaceholderService
                 $matches
             );
 
-            foreach ($matches[1] ?? [] as $field) {
+            foreach ($matches[1] as $field) {
                 $fields[] = $field;
             }
 
@@ -239,8 +250,7 @@ class CertificatePlaceholderService
                 || str_contains($remaining, '}')
             ) {
                 throw ValidationException::withMessages([
-                    'body_template' =>
-                        'A placeholder is malformed or split across formatting elements.',
+                    'body_template' => 'A placeholder is malformed or split across formatting elements.',
                 ]);
             }
 
@@ -254,8 +264,7 @@ class CertificatePlaceholderService
                     || str_contains($attribute->value, '}')
                 ) {
                     throw ValidationException::withMessages([
-                        'body_template' =>
-                            'Placeholders cannot appear inside HTML attributes.',
+                        'body_template' => 'Placeholders cannot appear inside HTML attributes.',
                     ]);
                 }
             }
