@@ -24,6 +24,8 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::define('isAdmin', fn (User $user): bool => $user->isAdmin());
 
+        \Illuminate\Pagination\Paginator::defaultView('pagination.barangay');
+
         Vite::prefetch(concurrency: 3);
     }
 }
