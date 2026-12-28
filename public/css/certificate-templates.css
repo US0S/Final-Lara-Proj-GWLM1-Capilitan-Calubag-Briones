@@ -1,0 +1,229 @@
+
+/* =========================================
+   CERTIFICATE TEMPLATE MANAGEMENT
+========================================= */
+
+.template-management {
+    min-width: 0;
+}
+
+.template-heading-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.template-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.template-stat-card {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid #d1d5db;
+    border-top: 3px solid #6b7280;
+    background: #fff;
+}
+
+.template-stat-card p {
+    margin: 0 0 10px;
+    color: #374151;
+    font-size: 0.85rem;
+    font-weight: 650;
+}
+
+.template-stat-card strong {
+    display: block;
+    margin-bottom: 8px;
+    color: #111827;
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.template-stat-card small {
+    display: block;
+    color: #6b7280;
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+.template-stat-published {
+    border-top-color: #04391a;
+}
+
+.template-stat-published strong {
+    color: #04391a;
+}
+
+.template-stat-draft {
+    border-top-color: #b7791f;
+}
+
+.template-stat-draft strong {
+    color: #92400e;
+}
+
+.template-stat-unconfigured {
+    border-top-color: #9ca3af;
+}
+
+/* =========================================
+   INFORMATION PANEL
+========================================= */
+
+.template-information {
+    margin-bottom: 20px;
+    padding: 14px 16px;
+    border: 1px solid #d1d5db;
+    border-left: 3px solid #04391a;
+    background: #f6f7f5;
+}
+
+.template-information strong {
+    color: #04391a;
+    font-size: 0.9rem;
+}
+
+.template-information p {
+    margin: 5px 0 0;
+    color: #4b5563;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+/* =========================================
+   TEMPLATE TABLE
+========================================= */
+
+.template-table {
+    min-width: 940px;
+}
+
+.template-secondary-text {
+    display: block;
+    margin-top: 4px;
+    color: #6b7280;
+    font-size: 0.78rem;
+    font-weight: 400;
+}
+
+.template-muted {
+    color: #6b7280;
+    font-size: 0.8rem;
+}
+
+.template-version {
+    display: inline-block;
+    padding: 4px 9px;
+    border: 1px solid #d1d5db;
+    background: #f6f7f5;
+    color: #04391a;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* =========================================
+   TEMPLATE STATUS
+========================================= */
+
+.template-status-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.template-status-draft {
+    border-color: #e8c88b;
+    background: #fffbeb;
+    color: #92400e;
+}
+
+.template-status-unconfigured {
+    border-color: #d1d5db;
+    background: #f3f4f6;
+    color: #4b5563;
+}
+
+/* =========================================
+   ACTIONS
+========================================= */
+
+.template-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+}
+
+.template-row-actions .certificate-button {
+    min-height: 34px;
+    padding: 6px 10px;
+    font-size: 0.8rem;
+}
+
+.template-history-link {
+    color: #04391a;
+    font-size: 0.85rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.template-history-link:hover {
+    text-decoration: underline;
+}
+
+.template-management a:focus-visible,
+.template-management button:focus-visible {
+    outline: 2px solid #04391a;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+    .template-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .template-heading-actions {
+        width: 100%;
+    }
+
+    .template-stat-card {
+        padding: 14px;
+    }
+
+    .template-stat-card strong {
+        font-size: 1.5rem;
+    }
+
+    .template-information {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 420px) {
+    .template-statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .template-heading-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
