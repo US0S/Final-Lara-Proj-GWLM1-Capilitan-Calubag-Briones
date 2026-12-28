@@ -485,4 +485,3 @@ class IssuedCertificateController extends Controller
         ]);
     }
 }
-

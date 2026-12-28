@@ -297,4 +297,3 @@ class BlotterManagementTest extends TestCase
         ]);
     }
 }
-

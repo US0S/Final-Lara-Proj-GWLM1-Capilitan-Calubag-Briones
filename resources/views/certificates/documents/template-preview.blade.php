@@ -202,7 +202,7 @@
             font-weight: bold;
             color: #333333;
         }
-    
+
         /* Compact shared certificate layout */
         @page {
             margin: 22pt 30pt;
