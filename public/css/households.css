@@ -1,0 +1,418 @@
+/* =========================================
+   HOUSEHOLD REGISTRY
+========================================= */
+
+.household-heading,
+.household-heading-actions,
+.household-filter-actions,
+.household-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.household-heading {
+    margin-bottom: 22px;
+}
+
+.household-heading h2 {
+    margin: 3px 0 5px;
+    color: #111827;
+    font-size: 1.65rem;
+    font-weight: 700;
+}
+
+.household-eyebrow {
+    margin: 0;
+    color: #76501d;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.household-subtitle {
+    margin: 0;
+    color: #4b5563;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.household-button {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 2px;
+    background: #fff;
+    color: #111827;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.household-button-primary {
+    border-color: #04391a;
+    background: #04391a;
+    color: #fff;
+}
+
+.household-button-primary:hover {
+    background: #064e24;
+}
+
+.household-button-secondary {
+    background: #fff;
+    color: #04391a;
+}
+
+.household-button-secondary:hover {
+    background: #f0f7f1;
+}
+
+/* =========================================
+   ALERTS
+========================================= */
+
+.household-alert {
+    margin: 0 0 18px;
+    padding: 12px 14px;
+    border: 1px solid;
+}
+
+.household-alert-success {
+    border-color: #9ac5a5;
+    background: #f0f7f1;
+    color: #04391a;
+}
+
+.household-alert-error {
+    border-color: #e6aaa5;
+    background: #fff5f4;
+    color: #8d1c14;
+}
+
+/* =========================================
+   FILTERS AND CARDS
+========================================= */
+
+.household-filters,
+.household-ledger,
+.household-form,
+.household-profile-card {
+    border: 1px solid #d1d5db;
+    background: #fff;
+}
+
+.household-filters {
+    display: grid;
+    grid-template-columns: minmax(230px, 2fr) minmax(170px, 1fr) auto;
+    align-items: end;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 16px;
+}
+
+.household-filters label,
+.household-form label {
+    display: grid;
+    gap: 6px;
+    color: #374151;
+    font-size: 0.85rem;
+    font-weight: 650;
+}
+
+.household-filters input,
+.household-filters select,
+.household-form input,
+.household-form select {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid #c8ced3;
+    border-radius: 2px;
+    background: #fff;
+    color: #111827;
+    font: inherit;
+}
+
+.household-filters input:focus,
+.household-filters select:focus,
+.household-form input:focus,
+.household-form select:focus {
+    border-color: #04391a;
+    outline: 2px solid rgba(4, 57, 26, 0.16);
+}
+
+.household-search {
+    min-width: 220px;
+}
+
+.household-filter-actions {
+    justify-content: flex-start;
+}
+
+.household-clear,
+.household-actions a,
+.household-delete-link {
+    color: #04391a;
+    font-weight: 650;
+}
+
+/* =========================================
+   HOUSEHOLD TABLE
+========================================= */
+
+.household-ledger-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid #d1d5db;
+}
+
+.household-ledger-header h3 {
+    margin: 0;
+    color: #111827;
+    font-size: 1rem;
+}
+
+.household-ledger-header p {
+    margin: 4px 0 0;
+    color: #6b7280;
+    font-size: 0.85rem;
+}
+
+.household-ledger-header > span {
+    color: #4b5563;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.household-table-scroll {
+    overflow-x: auto;
+}
+
+.household-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.household-table th {
+    padding: 11px 14px;
+    background: #f6f7f5;
+    color: #374151;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.household-table td {
+    padding: 12px 14px;
+    border-top: 1px solid #e5e7eb;
+    color: #374151;
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+.household-table td small {
+    display: block;
+    margin-top: 3px;
+    color: #6b7280;
+    font-size: 0.78rem;
+}
+
+.household-member-count {
+    display: inline-block;
+    min-width: 28px;
+    padding: 4px 7px;
+    border: 1px solid #9ac5a5;
+    background: #f0f7f1;
+    color: #04391a;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.household-muted {
+    color: #9ca3af;
+    font-size: 0.85rem;
+}
+
+.household-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+}
+
+.household-actions form {
+    display: inline;
+}
+
+.household-delete-link {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+}
+
+.household-delete-link:hover,
+.household-actions a:hover,
+.household-clear:hover {
+    text-decoration: underline;
+}
+
+.household-empty {
+    padding: 30px !important;
+    color: #6b7280 !important;
+    text-align: center;
+}
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.household-pagination {
+    padding: 14px 16px;
+    border-top: 1px solid #e5e7eb;
+    overflow-x: auto;
+}
+
+.household-pagination nav {
+    display: block;
+}
+
+.household-pagination svg {
+    width: 16px !important;
+    height: 16px !important;
+    max-width: 16px !important;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* Desktop: show numbered pagination only */
+@media (min-width: 640px) {
+    .household-pagination nav > div:first-child {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        width: 100%;
+    }
+
+    .household-pagination nav > div:nth-child(2) {
+        display: none !important;
+    }
+}
+
+/* Mobile: show Previous and Next only */
+@media (max-width: 639px) {
+    .household-pagination nav > div:first-child {
+        display: none !important;
+    }
+
+    .household-pagination nav > div:nth-child(2) {
+        display: flex !important;
+        justify-content: space-between;
+        width: 100%;
+    }
+}
+
+/* =========================================
+   HOUSEHOLD FORMS
+========================================= */
+
+.household-form-section {
+    padding: 18px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.household-form-section h3 {
+    margin: 0 0 16px;
+    color: #111827;
+    font-size: 1rem;
+}
+
+.household-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.household-field-wide {
+    grid-column: 1 / -1;
+}
+
+.household-field-error {
+    color: #b42318;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.household-form-actions {
+    justify-content: flex-end;
+    padding: 16px 18px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+    .household-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .household-search {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 700px) {
+    .household-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .household-filters,
+    .household-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .household-search,
+    .household-field-wide {
+        grid-column: auto;
+    }
+
+    .household-filter-actions {
+        flex-wrap: wrap;
+    }
+
+    .household-ledger-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+/* Destructive action styling */
+.household-delete-link {
+    color: #dc2626;
+    font-weight: 650;
+}
+
+.household-delete-link:hover {
+    color: #b91c1c;
+    text-decoration: underline;
+}
