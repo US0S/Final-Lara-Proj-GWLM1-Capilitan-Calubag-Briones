@@ -270,7 +270,7 @@
 .household-delete-link:hover,
 .household-actions a:hover,
 .household-clear:hover {
-    text-decoration: underline;
+    text-decoration: none;
 }
 
 .household-empty {
@@ -414,5 +414,5 @@
 
 .household-delete-link:hover {
     color: #b91c1c;
-    text-decoration: underline;
+    text-decoration: none;
 }

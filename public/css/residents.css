@@ -255,7 +255,7 @@
 }
 
 .resident-name:hover {
-    text-decoration: underline;
+    text-decoration: none;
 }
 
 .resident-status {

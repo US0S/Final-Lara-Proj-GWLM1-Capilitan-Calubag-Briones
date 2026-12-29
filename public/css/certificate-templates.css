@@ -179,7 +179,7 @@
 }
 
 .template-history-link:hover {
-    text-decoration: underline;
+    text-decoration: none;
 }
 
 .template-management a:focus-visible,

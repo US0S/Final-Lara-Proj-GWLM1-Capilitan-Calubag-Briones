@@ -156,6 +156,13 @@
                 ],
 
                 [
+                    'label' => 'Report',
+                    'route' => 'admin.reports.index',
+                    'active' => 'admin.reports.*',
+                    'icon' => 'M3 3v18h18 M18 17V9 M13 17V5 M8 17v-3'
+                ],
+
+                [
                     'label' => 'Account Settings',
                     'route' => 'settings.edit',
                     'active' => 'settings.edit',
@@ -291,9 +298,11 @@
 
                 </button>
 
-                <h1 class="page-title">
-                    @yield('page-title', $currentPage['label'] ?? 'Workspace')
-                </h1>
+                <div class="header-heading">
+                    <h1 class="page-title">
+                        @yield('page-title', $currentPage['label'] ?? 'Workspace')
+                    </h1>
+                </div>
 
                 <span class="user-identity">
 
@@ -318,7 +327,10 @@
 
     </div>
 
+    @include('partials.delete-modal')
+
     <script src="{{ asset('js/app.js') }}"></script>
+    <script src="{{ asset('js/global-ui.js') }}" defer></script>
 
     @stack('scripts')
 

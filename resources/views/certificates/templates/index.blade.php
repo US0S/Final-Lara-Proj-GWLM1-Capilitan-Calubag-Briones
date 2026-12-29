@@ -61,44 +61,6 @@
         </div>
     </section>
 
-    {{-- Statistics --}}
-    <section class="template-statistics"
-             aria-label="Template statistics">
-
-        <article class="template-stat-card">
-            <p>Total Certificate Types</p>
-            <strong>
-                {{ number_format($statistics['total_types']) }}
-            </strong>
-            <small>Registered certificate types</small>
-        </article>
-
-        <article class="template-stat-card template-stat-published">
-            <p>Published Templates</p>
-            <strong>
-                {{ number_format($statistics['published']) }}
-            </strong>
-            <small>Types with a published version</small>
-        </article>
-
-        <article class="template-stat-card template-stat-draft">
-            <p>Unpublished Drafts</p>
-            <strong>
-                {{ number_format($statistics['drafts']) }}
-            </strong>
-            <small>Templates with saved changes</small>
-        </article>
-
-        <article class="template-stat-card template-stat-unconfigured">
-            <p>Unconfigured Types</p>
-            <strong>
-                {{ number_format($statistics['unconfigured']) }}
-            </strong>
-            <small>No published template or draft</small>
-        </article>
-
-    </section>
-
     {{-- Information --}}
     <div class="template-information">
         <strong>Template version management</strong>

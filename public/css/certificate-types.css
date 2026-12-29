@@ -274,7 +274,7 @@
 .certificate-actions a:hover,
 .certificate-delete-link:hover,
 .certificate-clear:hover {
-    text-decoration: underline;
+    text-decoration: none;
 }
 
 .certificate-empty {
@@ -415,5 +415,5 @@
 
 .certificate-delete-link:hover {
     color: #b91c1c;
-    text-decoration: underline;
+    text-decoration: none;
 }

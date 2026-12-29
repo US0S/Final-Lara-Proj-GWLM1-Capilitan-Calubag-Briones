@@ -60,7 +60,7 @@
         }
 
         .household-back-link:hover {
-            text-decoration: underline;
+            text-decoration: none;
         }
 
         @media (max-width: 700px) {

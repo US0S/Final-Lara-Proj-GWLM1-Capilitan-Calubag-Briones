@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AccountSettingController;
 use App\Http\Controllers\BlotterController;
 use App\Http\Controllers\CertificateRequestController;
 use App\Http\Controllers\CertificateTemplateController;
@@ -17,22 +18,6 @@ use App\Http\Middleware\EnsureTeamMembership;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-$roleView = static function (Request $request, string $page) {
-    $isAdmin = $request->user()->isAdmin();
-
-    return match ($page) {
-        'dashboard' => $isAdmin
-            ? view('admin.dashboard')
-            : view('staff.dashboard'),
-
-        'account-settings' => $isAdmin
-            ? view('admin.account-settings')
-            : view('staff.account-settings'),
-
-        default => abort(404),
-    };
-};
-
 Route::get('/', function (Request $request) {
     if (! $request->user()) {
         return redirect()->guest(route('login'));
@@ -41,13 +26,11 @@ Route::get('/', function (Request $request) {
     return to_route('dashboard');
 })->name('home');
 
-Route::middleware('auth')->group(function () use ($roleView) {
+Route::middleware('auth')->group(function () {
 
     // Dashboard
-    Route::get('/dashboard', fn (Request $request) => $roleView(
-        $request,
-        'dashboard',
-    ))->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+        ->name('dashboard');
 
     Route::get('/{current_team}/dashboard', DashboardController::class)
         ->middleware(['verified', EnsureTeamMembership::class])
@@ -78,10 +61,16 @@ Route::middleware('auth')->group(function () use ($roleView) {
         ->name('blotter.destroy');
 
     // Account Settings
-    Route::get('/settings', fn (Request $request) => $roleView(
-        $request,
-        'account-settings',
-    ))->name('settings.edit');
+    Route::get('/settings', [AccountSettingController::class, 'edit'])
+        ->name('settings.edit');
+    Route::patch('/account-settings/profile', [
+        AccountSettingController::class,
+        'updateProfile',
+    ])->name('account-settings.profile.update');
+    Route::put('/account-settings/password', [
+        AccountSettingController::class,
+        'updatePassword',
+    ])->name('account-settings.password.update');
 
     // Administrator-only management
     Route::middleware('admin')->group(function () {
@@ -90,11 +79,14 @@ Route::middleware('auth')->group(function () use ($roleView) {
             ->except(['show'])
             ->names('admin.staff');
 
-        Route::view('/reports', 'admin.report')
-            ->name('admin.reports.index');
+        Route::resource('logs', StaffLogController::class)
+            ->only(['index', 'show'])
+            ->names('admin.logs');
 
-        Route::view('/logs', 'admin.log')
-            ->name('admin.logs.index');
+        Route::get('/reports', [ReportsController::class, 'index'])
+            ->name('admin.reports.index');
+        Route::post('/reports/print', [ReportsController::class, 'print'])
+            ->name('admin.reports.print');
     });
 
     // Household Management

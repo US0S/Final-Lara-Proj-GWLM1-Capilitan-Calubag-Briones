@@ -18,7 +18,7 @@
         <div class="flex items-center justify-between">
             <label class="inline-flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" name="remember" class="rounded border-slate-300 text-emerald-700 focus:ring-emerald-700"> Remember me</label>
             @if ($canResetPassword)
-                <a href="{{ route('password.request') }}" class="text-sm font-medium text-emerald-800 hover:underline">Forgot password?</a>
+                <a href="{{ route('password.request') }}" class="text-sm font-medium text-emerald-800">Forgot password?</a>
             @endif
         </div>
         <button type="submit" class="w-full rounded-lg bg-emerald-700 px-4 py-3 text-sm font-semibold text-white hover:bg-emerald-800">Sign in</button>
