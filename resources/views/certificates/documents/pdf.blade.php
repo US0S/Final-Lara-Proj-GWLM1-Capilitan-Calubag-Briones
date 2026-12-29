@@ -92,7 +92,7 @@
 
         .signature-name {
             font-weight: bold;
-            text-decoration: underline;
+            text-decoration: none;
             margin-bottom: 0;
         }
 

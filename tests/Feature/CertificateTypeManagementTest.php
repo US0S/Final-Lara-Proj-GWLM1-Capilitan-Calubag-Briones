@@ -58,10 +58,9 @@ class CertificateTypeManagementTest extends TestCase
 
     private function createCertificateRequest(): CertificateRequest
     {
-        $purok = Purok::query()->create([
-            'code' => 'P-01',
-            'name' => 'Purok 1',
-        ]);
+        $purok = Purok::query()
+            ->where('code', 'P-01')
+            ->firstOrFail();
 
         $household = Household::query()->create([
             'purok_id' => $purok->id,

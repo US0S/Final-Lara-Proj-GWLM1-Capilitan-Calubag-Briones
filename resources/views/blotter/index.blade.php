@@ -52,41 +52,6 @@
         </a>
     </section>
 
-    <section class="blotter-statistics"
-             aria-label="Blotter statistics">
-
-        <div class="blotter-stat-card">
-            <span>Total Records</span>
-            <strong>{{ number_format($statistics['total']) }}</strong>
-            <small>All registered cases</small>
-        </div>
-
-        <div class="blotter-stat-card blotter-stat-open">
-            <span>Open Cases</span>
-            <strong>{{ number_format($statistics['open']) }}</strong>
-            <small>Awaiting action</small>
-        </div>
-
-        <div class="blotter-stat-card blotter-stat-ongoing">
-            <span>Ongoing Cases</span>
-            <strong>{{ number_format($statistics['ongoing']) }}</strong>
-            <small>Under investigation or mediation</small>
-        </div>
-
-        <div class="blotter-stat-card blotter-stat-settled">
-            <span>Settled Cases</span>
-            <strong>{{ number_format($statistics['settled']) }}</strong>
-            <small>Successfully resolved</small>
-        </div>
-
-        <div class="blotter-stat-card blotter-stat-referred">
-            <span>Referred Cases</span>
-            <strong>{{ number_format($statistics['referred']) }}</strong>
-            <small>Referred to another authority</small>
-        </div>
-
-    </section>
-
     <form method="GET"
           action="{{ route('blotter.index') }}"
           class="blotter-filters"

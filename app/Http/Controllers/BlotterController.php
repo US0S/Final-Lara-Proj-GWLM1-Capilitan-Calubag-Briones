@@ -101,24 +101,11 @@ class BlotterController extends Controller
             ->paginate(15)
             ->withQueryString();
 
-        $statistics = [
-            'total' => BlotterRecord::query()->count(),
-            'open' => BlotterRecord::query()
-                ->where('status', 'open')->count(),
-            'ongoing' => BlotterRecord::query()
-                ->where('status', 'ongoing')->count(),
-            'settled' => BlotterRecord::query()
-                ->where('status', 'settled')->count(),
-            'referred' => BlotterRecord::query()
-                ->where('status', 'referred')->count(),
-        ];
-
         $statuses = self::STATUSES;
 
         return view('blotter.index', compact(
             'records',
             'filters',
-            'statistics',
             'statuses'
         ));
     }

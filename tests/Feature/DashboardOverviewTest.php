@@ -101,12 +101,15 @@ class DashboardOverviewTest extends TestCase
             ->assertSee('role="status"', false);
     }
 
-    public function test_deferred_workspace_shells_keep_their_main_content_blank(): void
+    public function test_household_workspace_renders_its_management_content(): void
     {
         $staff = User::factory()->create(['role' => 'staff']);
-        $response = $this->actingAs($staff)->get(route('households.index'))->assertOk();
-        $this->assertStringNotContainsString('dashboard-welcome', $response->getContent());
-        $this->assertSame('', $this->mainContent($response->getContent()));
+        $this->actingAs($staff)
+            ->get(route('households.index'))
+            ->assertOk()
+            ->assertSee('Household Registry')
+            ->assertSee('Registered Households')
+            ->assertSee('Apply Filters');
     }
 
     private function createResident(bool $voter = false): Resident
@@ -131,12 +134,5 @@ class DashboardOverviewTest extends TestCase
             'is_registered_voter' => $voter,
             'residency_status' => 'active',
         ]);
-    }
-
-    private function mainContent(string $html): string
-    {
-        preg_match('/<main class="workspace">(.*?)<\\/main>/s', $html, $matches);
-
-        return trim($matches[1] ?? '');
     }
 }

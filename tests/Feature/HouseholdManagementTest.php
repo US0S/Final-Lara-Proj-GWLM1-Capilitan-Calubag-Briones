@@ -40,10 +40,9 @@ class HouseholdManagementTest extends TestCase
             ->where('role', 'staff')
             ->firstOrFail();
 
-        $this->purok = Purok::query()->create([
-            'code' => 'P-01',
-            'name' => 'Purok 1',
-        ]);
+        $this->purok = Purok::query()
+            ->where('code', 'P-01')
+            ->firstOrFail();
 
         $this->household = Household::query()->create([
             'purok_id' => $this->purok->id,
@@ -109,7 +108,7 @@ class HouseholdManagementTest extends TestCase
             $this->householdData()
         )->assertRedirect(route('login'));
 
-        $this->assertDatabaseCount('households', 2);
+        $this->assertDatabaseCount('households', 202);
     }
 
     public function test_inactive_staff_cannot_access_households(): void
@@ -150,7 +149,7 @@ class HouseholdManagementTest extends TestCase
             'house_number' => '14',
         ]);
 
-        $this->assertDatabaseCount('households', 3);
+        $this->assertDatabaseCount('households', 203);
     }
 
     public function test_duplicate_household_code_is_rejected(): void
@@ -165,7 +164,7 @@ class HouseholdManagementTest extends TestCase
             )
             ->assertSessionHasErrors('household_code');
 
-        $this->assertDatabaseCount('households', 2);
+        $this->assertDatabaseCount('households', 202);
     }
 
     public function test_nonexistent_purok_is_rejected(): void
@@ -180,7 +179,7 @@ class HouseholdManagementTest extends TestCase
             )
             ->assertSessionHasErrors('purok_id');
 
-        $this->assertDatabaseCount('households', 2);
+        $this->assertDatabaseCount('households', 202);
     }
 
     public function test_required_fields_are_validated(): void
@@ -194,7 +193,7 @@ class HouseholdManagementTest extends TestCase
                 'house_number',
             ]);
 
-        $this->assertDatabaseCount('households', 2);
+        $this->assertDatabaseCount('households', 202);
     }
 
     public function test_staff_can_update_household(): void
@@ -314,7 +313,7 @@ class HouseholdManagementTest extends TestCase
             'id' => $this->emptyHousehold->id,
         ]);
 
-        $this->assertDatabaseCount('households', 1);
+        $this->assertDatabaseCount('households', 201);
     }
 
     public function test_household_crud_activity_logs_are_generated(): void

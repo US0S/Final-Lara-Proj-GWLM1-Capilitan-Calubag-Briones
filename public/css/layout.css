@@ -16,6 +16,10 @@
     font-variant-numeric: tabular-nums;
 }
 
+a {
+    text-decoration: none;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -224,11 +228,15 @@ textarea:focus-visible {
 }
 
 .page-title {
+    min-width: 0;
+    overflow: hidden;
     margin: 0;
     color: var(--ink);
     font-family: Georgia, "Times New Roman", serif;
     font-size: 21px;
     font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .header-date {
@@ -260,6 +268,7 @@ textarea:focus-visible {
     display: flex;
     align-items: flex-end;
     flex-direction: column;
+    flex-shrink: 0;
     gap: 3px;
     padding-left: 18px;
     border-left: 1px solid var(--border-soft);
@@ -595,6 +604,35 @@ a.pagination-link:hover {
 }
 
 @media (max-width: 540px) {
+    .site-header {
+        gap: 8px;
+        padding: 8px 10px;
+    }
+
+    .navigation-toggle {
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
+    }
+
+    .page-title {
+        font-size: 16px;
+    }
+
+    .user-identity {
+        padding-left: 8px;
+    }
+
+    .user-name {
+        max-width: 100px;
+        font-size: 11px;
+    }
+
+    .user-role {
+        padding: 2px 5px;
+        font-size: 9px;
+    }
+
     .pagination-nav {
         align-items: flex-start;
         flex-direction: column;

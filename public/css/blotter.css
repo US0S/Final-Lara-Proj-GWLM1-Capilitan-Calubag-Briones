@@ -115,62 +115,6 @@
 }
 
 /* =========================================
-   STATISTICS
-========================================= */
-
-.blotter-statistics {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 12px;
-    margin-bottom: 20px;
-}
-
-.blotter-stat-card {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    min-width: 0;
-    padding: 16px;
-    border: 1px solid #d1d5db;
-    border-top: 3px solid #64748b;
-    background: #fff;
-}
-
-.blotter-stat-card span {
-    color: #4b5563;
-    font-size: 0.82rem;
-    font-weight: 650;
-}
-
-.blotter-stat-card strong {
-    color: #111827;
-    font-size: 1.8rem;
-    font-weight: 700;
-    line-height: 1.2;
-}
-
-.blotter-stat-card small {
-    color: #6b7280;
-    font-size: 0.75rem;
-}
-
-.blotter-stat-open {
-    border-top-color: #2563eb;
-}
-
-.blotter-stat-ongoing {
-    border-top-color: #b7791f;
-}
-
-.blotter-stat-settled {
-    border-top-color: #04391a;
-}
-
-.blotter-stat-referred {
-    border-top-color: #76501d;
-}
-
-/* =========================================
    FILTERS AND PANELS
 ========================================= */
 
@@ -251,7 +195,7 @@
 
 .blotter-clear:hover,
 .blotter-actions a:hover {
-    text-decoration: underline;
+    text-decoration: none;
 }
 
 /* =========================================
@@ -416,7 +360,7 @@
 }
 
 .blotter-delete-link:hover {
-    text-decoration: underline;
+    text-decoration: none;
 }
 
 /* =========================================
@@ -556,10 +500,6 @@
 ========================================= */
 
 @media (max-width: 1200px) {
-    .blotter-statistics {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
     .blotter-filters {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -569,10 +509,6 @@
     .blotter-heading {
         align-items: flex-start;
         flex-direction: column;
-    }
-
-    .blotter-statistics {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .blotter-filters,
@@ -598,10 +534,6 @@
 }
 
 @media (max-width: 400px) {
-    .blotter-statistics {
-        grid-template-columns: 1fr;
-    }
-
     .blotter-pagination-controls {
         flex-wrap: wrap;
     }
@@ -664,5 +596,5 @@
 
 .blotter-delete-link:hover {
     color: #b91c1c;
-    text-decoration: underline;
+    text-decoration: none;
 }

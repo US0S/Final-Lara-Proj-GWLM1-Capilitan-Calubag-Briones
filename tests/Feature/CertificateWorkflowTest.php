@@ -30,10 +30,9 @@ class CertificateWorkflowTest extends TestCase
         parent::setUp();
         $this->seed(DatabaseSeeder::class);
         $this->staff = User::where('role', 'staff')->firstOrFail();
-        $purok = Purok::query()->create([
-            'code' => 'P-01',
-            'name' => 'Purok 1',
-        ]);
+        $purok = Purok::query()
+            ->where('code', 'P-01')
+            ->firstOrFail();
 
         $household = Household::query()->create([
             'purok_id' => $purok->id,
@@ -131,7 +130,7 @@ class CertificateWorkflowTest extends TestCase
     public function test_client_cannot_set_required_fee(): void
     {
         $this->actingAs($this->staff)->post(route('certificates.store'), $this->data(['required_fee' => 0]))->assertSessionHasErrors('required_fee');
-        $this->assertDatabaseCount('certificate_requests', 0);
+        $this->assertDatabaseCount('certificate_requests', 100);
     }
 
     public function test_inactive_type_cannot_be_requested(): void

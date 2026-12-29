@@ -18,11 +18,11 @@ class RoleAuthorizationTest extends TestCase
         $this->seed(DatabaseSeeder::class);
 
         $this->assertDatabaseCount('users', 2);
-        $this->assertDatabaseCount('puroks', 0);
-        $this->assertDatabaseCount('households', 0);
-        $this->assertDatabaseCount('residents', 0);
-        $this->assertDatabaseCount('certificate_types', 0);
-        $this->assertDatabaseCount('certificate_requests', 0);
+        $this->assertDatabaseCount('puroks', 10);
+        $this->assertDatabaseCount('households', 200);
+        $this->assertDatabaseCount('residents', 600);
+        $this->assertDatabaseCount('certificate_types', 10);
+        $this->assertDatabaseCount('certificate_requests', 100);
         $this->assertTrue(Schema::hasTable('payments'));
         $this->assertDatabaseCount('payments', 0);
         $this->assertFalse(Schema::hasColumn('certificate_requests', 'or_number'));
@@ -81,8 +81,8 @@ class RoleAuthorizationTest extends TestCase
         $adminRoutes = [
             'dashboard' => 'Dashboard',
             'blotter.index' => 'Blotter Management',
-            'admin.reports.index' => 'Report',
-            'admin.logs.index' => 'Log',
+            'admin.reports.index' => 'Certificate Request Report',
+            'admin.logs.index' => 'Activity Logs',
             'settings.edit' => 'Account Settings',
         ];
 
@@ -121,7 +121,8 @@ class RoleAuthorizationTest extends TestCase
 
         $this->get(route('admin.staff.index'))->assertForbidden();
         $this->get(route('admin.logs.index'))->assertForbidden();
-        $this->get(route('admin.reports.index'))->assertOk();
+        $this->get(route('admin.reports.index'))->assertForbidden();
+        $this->post(route('admin.reports.print'))->assertForbidden();
     }
 
     public function test_root_redirects_to_login_or_the_signed_in_users_role_dashboard(): void

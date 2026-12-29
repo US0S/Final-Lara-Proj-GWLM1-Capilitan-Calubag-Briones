@@ -37,10 +37,9 @@ class BlotterManagementTest extends TestCase
             ->where('role', 'staff')
             ->firstOrFail();
 
-        $purok = Purok::query()->create([
-            'code' => 'P-01',
-            'name' => 'Purok 1',
-        ]);
+        $purok = Purok::query()
+            ->where('code', 'P-01')
+            ->firstOrFail();
 
         $household = Household::query()->create([
             'purok_id' => $purok->id,
@@ -157,6 +156,19 @@ class BlotterManagementTest extends TestCase
             ]);
 
         $this->assertGuest();
+    }
+
+    public function test_blotter_index_hides_summary_cards_and_keeps_record_filters(): void
+    {
+        $this->actingAs($this->staff)
+            ->get(route('blotter.index'))
+            ->assertOk()
+            ->assertSee('Search records')
+            ->assertDontSee('Total Records')
+            ->assertDontSee('Open Cases')
+            ->assertDontSee('Ongoing Cases')
+            ->assertDontSee('Settled Cases')
+            ->assertDontSee('Referred Cases');
     }
 
     public function test_staff_cannot_delete_blotter_directly(): void
