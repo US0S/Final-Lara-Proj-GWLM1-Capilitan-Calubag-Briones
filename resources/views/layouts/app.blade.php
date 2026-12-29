@@ -298,9 +298,11 @@
 
                 </button>
 
-                <h1 class="page-title">
-                    @yield('page-title', $currentPage['label'] ?? 'Workspace')
-                </h1>
+                <div class="header-heading">
+                    <h1 class="page-title">
+                        @yield('page-title', $currentPage['label'] ?? 'Workspace')
+                    </h1>
+                </div>
 
                 <span class="user-identity">
 

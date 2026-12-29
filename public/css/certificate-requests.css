@@ -162,7 +162,7 @@
 }
 
 .request-clear:hover {
-    text-decoration: underline;
+    text-decoration: none;
 }
 
 /* REQUEST TABLE */
@@ -259,7 +259,7 @@
 }
 
 .request-actions a:hover {
-    text-decoration: underline;
+    text-decoration: none;
 }
 
 .request-actions form {
@@ -278,7 +278,7 @@
 }
 
 .request-delete-link:hover {
-    text-decoration: underline;
+    text-decoration: none;
 }
 
 .request-empty {
@@ -496,5 +496,5 @@
 
 .request-delete-link:hover {
     color: #b91c1c;
-    text-decoration: underline;
+    text-decoration: none;
 }

@@ -15,7 +15,8 @@ Route::middleware('guest')->group(function () {
     Route::get('login', [FortifyAuthenticatedSessionController::class, 'create'])
         ->name('login');
 
-    Route::post('login', [FortifyAuthenticatedSessionController::class, 'store']);
+    Route::post('login', [FortifyAuthenticatedSessionController::class, 'store'])
+        ->middleware('throttle:5,1');
 
     Route::get('forgot-password', [PasswordResetLinkController::class, 'create'])
         ->name('password.request');

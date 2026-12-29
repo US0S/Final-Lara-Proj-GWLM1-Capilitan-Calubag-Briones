@@ -82,6 +82,11 @@ Route::middleware('auth')->group(function () {
         Route::resource('logs', StaffLogController::class)
             ->only(['index', 'show'])
             ->names('admin.logs');
+
+        Route::get('/reports', [ReportsController::class, 'index'])
+            ->name('admin.reports.index');
+        Route::post('/reports/print', [ReportsController::class, 'print'])
+            ->name('admin.reports.print');
     });
 
     // Household Management
@@ -93,12 +98,6 @@ Route::middleware('auth')->group(function () {
         'destroy',
     ])->middleware('admin')
         ->name('households.destroy');
-
-    // Reports are available to both authenticated roles.
-    Route::get('/reports', [ReportsController::class, 'index'])
-        ->name('admin.reports.index');
-    Route::post('/reports/print', [ReportsController::class, 'print'])
-        ->name('admin.reports.print');
 
     // Certificate Types - Admin and Staff can view
     Route::get('/certificate-types', [

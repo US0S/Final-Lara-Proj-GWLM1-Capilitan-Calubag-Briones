@@ -151,7 +151,7 @@
     }
 
     .document-signatories strong {
-        text-decoration: underline;
+        text-decoration: none;
     }
 
     .document-footer {

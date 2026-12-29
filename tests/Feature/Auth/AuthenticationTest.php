@@ -64,13 +64,36 @@ test('inertia login performs a full-page navigation to the blade dashboard', fun
 test('users who select remember me are remembered after login', function () {
     $user = User::factory()->create(['remember_token' => null]);
 
-    $this->post('/login', [
+    $response = $this->post('/login', [
         'email' => $user->email,
         'password' => 'password',
         'remember' => true,
-    ])->assertRedirect(route('dashboard', absolute: false));
+    ]);
+
+    $response->assertRedirect(route('dashboard', absolute: false));
 
     $this->assertNotNull($user->fresh()->remember_token);
+    $this->assertTrue(
+        collect($response->headers->getCookies())
+            ->contains(fn ($cookie): bool => str_starts_with(
+                $cookie->getName(),
+                'remember_web_',
+            )),
+    );
+});
+
+test('login attempts are limited to five per minute', function () {
+    foreach (range(1, 5) as $attempt) {
+        $this->post('/login', [
+            'email' => 'missing@example.test',
+            'password' => 'wrong-password',
+        ])->assertSessionHasErrors('email');
+    }
+
+    $this->post('/login', [
+        'email' => 'missing@example.test',
+        'password' => 'wrong-password',
+    ])->assertStatus(429);
 });
 
 test('users can not authenticate with invalid password', function () {

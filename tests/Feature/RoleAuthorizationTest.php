@@ -103,7 +103,6 @@ class RoleAuthorizationTest extends TestCase
             'dashboard' => 'Dashboard',
             'households.index' => 'Household Registry',
             'certificates.index' => 'Certificate Requests',
-            'admin.reports.index' => 'Certificate Request Report',
             'blotter.index' => 'Blotter Management',
             'settings.edit' => 'Account Settings',
         ];
@@ -122,7 +121,8 @@ class RoleAuthorizationTest extends TestCase
 
         $this->get(route('admin.staff.index'))->assertForbidden();
         $this->get(route('admin.logs.index'))->assertForbidden();
-        $this->get(route('admin.reports.index'))->assertOk();
+        $this->get(route('admin.reports.index'))->assertForbidden();
+        $this->post(route('admin.reports.print'))->assertForbidden();
     }
 
     public function test_root_redirects_to_login_or_the_signed_in_users_role_dashboard(): void

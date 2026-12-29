@@ -14,13 +14,13 @@ class MemberThreeModulesTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_staff_can_filter_and_print_certificate_request_reports(): void
+    public function test_admin_can_filter_and_print_certificate_request_reports(): void
     {
         $this->seed(DatabaseSeeder::class);
         $this->seed(StaffLogSeeder::class);
-        $staff = User::query()->where('email', 'staff@barangay.local')->firstOrFail();
+        $admin = User::query()->where('email', 'admin@barangay.local')->firstOrFail();
 
-        $this->actingAs($staff)
+        $this->actingAs($admin)
             ->get(route('admin.reports.index', [
                 'date_from' => today()->subDays(40)->toDateString(),
                 'date_to' => today()->subDays(20)->toDateString(),
@@ -40,12 +40,12 @@ class MemberThreeModulesTest extends TestCase
 
         $this->assertDatabaseCount('staff_logs', 10);
 
-        $this->actingAs($staff)
+        $this->actingAs($admin)
             ->post(route('admin.reports.print'))
             ->assertNoContent();
 
         $this->assertDatabaseHas('staff_logs', [
-            'user_id' => $staff->id,
+            'user_id' => $admin->id,
             'action' => 'printed',
             'module' => 'reports',
         ]);

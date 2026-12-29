@@ -158,6 +158,19 @@ class BlotterManagementTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_blotter_index_hides_summary_cards_and_keeps_record_filters(): void
+    {
+        $this->actingAs($this->staff)
+            ->get(route('blotter.index'))
+            ->assertOk()
+            ->assertSee('Search records')
+            ->assertDontSee('Total Records')
+            ->assertDontSee('Open Cases')
+            ->assertDontSee('Ongoing Cases')
+            ->assertDontSee('Settled Cases')
+            ->assertDontSee('Referred Cases');
+    }
+
     public function test_staff_cannot_delete_blotter_directly(): void
     {
         $record = $this->createBlotter();
