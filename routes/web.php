@@ -81,13 +81,15 @@ Route::middleware('auth')->group(function () {
 
         Route::resource('logs', StaffLogController::class)
             ->only(['index', 'show'])
-            ->names('admin.logs');
-
-        Route::get('/reports', [ReportsController::class, 'index'])
-            ->name('admin.reports.index');
-        Route::post('/reports/print', [ReportsController::class, 'print'])
-            ->name('admin.reports.print');
+            ->names('admin.logs')
+            ->whereNumber('log');
     });
+
+    // Reports - Admin and Staff
+    Route::get('/reports', [ReportsController::class, 'index'])
+        ->name('admin.reports.index');
+    Route::post('/reports/print', [ReportsController::class, 'print'])
+        ->name('admin.reports.print');
 
     // Household Management
     Route::resource('households', HouseholdController::class)
