@@ -3,15 +3,22 @@
 Barangay Records & Issuance System for managing resident records, certificate
 requests, staff activity, and account settings.
 
-## Member 3 contribution
+## Team members and module assignment
 
 - **Group:** Barangay Records project team
-- **Group members:** Capilitan (Group Leader), Calubag, Briones (Nicholas Daniel)
+- **Group members:** CJ Capilitan, Niño Calubag, and Nicholas Daniel Briones
 - **Section:** GWLM1
-- **System:** Barangay Records & Issuance System
-- **Member:** Nicholas Daniel (Member 3)
-- **Branch:** `dev-Member3-Briones`
-- **Modules:** Reports, Staff Activity Logs, and Account Settings
+- **System:** Barangay Records System
+
+| Member                                | Branch                  | Module assignment                                                                                                                                                         |
+| ------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CJ Capilitan — Member 1, Group Leader | `dev-Member1-Capilitan` | Authentication and Laravel Breeze login/registration, Admin and Staff roles, shared layout and navigation, Dashboard with summary cards and Chart.js, and Resident Module |
+| Niño Calubag — Member 2               | `dev-Member2-Calubag`   | Household Module, Certificate Types and Requests Module, and Blotter Records Module                                                                                       |
+| Nicholas Daniel Briones — Member 3    | `dev-Member3-Briones`   | Reports Module with date/status filters and printable CSS, Staff Logs Module, and Account Settings                                                                        |
+
+Each member is responsible for the migration, model, controller, Blade views,
+seeder, validation, relationship, and JavaScript features for their assigned
+module.
 
 ### ERD overview
 
@@ -20,20 +27,27 @@ Reports use `certificate_requests` as transaction records, related to
 logs reference their user and actor accounts. Users retain the existing
 `admin`/`staff` role values.
 
-### Module screenshots
-
-- Reports: `docs/screenshots/reports.png`
-- Staff Logs: `docs/screenshots/staff-logs.png`
-- Account Settings: `docs/screenshots/account-settings.png`
-
-Capture screenshots in these locations when preparing the group presentation.
-
 ## Project requirements
 
 - PHP 8.3+ (the existing Composer project requires PHP 8.3)
 - Composer
-- Node.js and npm
-- MySQL server (pgAdmin is Recommended for database management)
+- Node.js 22+ and npm
+- PostgreSQL 16+ (pgAdmin is recommended for database management)
+
+## Technical requirements
+
+- Every member owns migrations, models, controllers, and Blade views for their
+  assigned module.
+- Use Eloquent relationships instead of raw SQL for database operations.
+- Use server-side form validation and display field errors with flash success
+  messages after create, update, and delete operations.
+- Use the shared layout and protect every application page with authentication.
+- Admin and Staff roles must be enforced by server-side middleware or policies.
+- Only Admin may delete records.
+- Each module must include at least one JavaScript feature, such as delete
+  confirmation dialogs, live search, or automatic totals.
+- Each seeder must provide at least 10 records, and the system must be demo-ready
+  after `php artisan migrate --seed`.
 
 ## Run locally
 
@@ -43,22 +57,22 @@ Open PowerShell in the project directory and install the dependencies:
 composer install
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 php artisan key:generate
-npm install
+npm ci
+npm run build
+php artisan wayfinder:generate --with-form --no-interaction
 ```
 
-Configure the MySQL connection in `.env` and create the database named in
-`DB_DATABASE` (the example uses `barangay_records`). Make sure the MySQL server
+Configure the PostgreSQL connection in `.env` and create the database named in
+`DB_DATABASE` (the example uses `barangay_records_db`). Make sure PostgreSQL
 is running, then apply the migrations and seed the local demo accounts and
 sample barangay records:
 
 ```powershell
 php artisan migrate --seed
 php artisan storage:link
-php artisan wayfinder:generate --with-form --no-interaction
 ```
 
-In one PowerShell window, start the Vite development server and leave it
-running:
+For development, start Vite in one PowerShell window and leave it running:
 
 ```powershell
 npm run dev
@@ -76,6 +90,14 @@ Open `http://127.0.0.1:8000` in your browser. For an existing database, use
 `php artisan migrate` to apply pending schema changes without reseeding.
 `php artisan migrate:fresh --seed` rebuilds the database from scratch and
 **deletes all existing data**.
+
+When dependencies or environment configuration change, clear cached Laravel
+configuration:
+
+```powershell
+php artisan config:clear
+php artisan optimize:clear
+```
 
 ## Demo logins
 
@@ -135,14 +157,26 @@ page, and report print actions are recorded in the activity log.
 ```sh
 php artisan test
 php artisan migrate:fresh --seed
+npm run check
+npm run types:check
+npm run build
+composer lint:check
+composer types:check
 ```
 
 Visit `/login`, sign in with the Admin and Staff demo accounts, and verify
-that registration creates a Staff account. Use SQLite in the test environment
-or your configured PostgreSQL database.
+that registration creates a Staff account. Local tests can use the configured
+PostgreSQL test database or an isolated SQLite override. Never run
+`migrate:fresh` against the production database.
 
 ## Branch and review
 
-Member 3 work should remain on `dev-Member3-Briones` and be submitted to the
-group leader for review before merging. Do not commit `.env`, `vendor/`, or
-`node_modules/`.
+Each member must work only in their assigned branch:
+
+- `dev-Member1-Capilitan`
+- `dev-Member2-Calubag`
+- `dev-Member3-Briones`
+
+Submit changes through a Pull Request for review by the Group Leader before
+merging into `main`. Do not push directly to `main` or commit `.env`,
+`vendor/`, or `node_modules/`.
