@@ -78,7 +78,7 @@
                                         {{ $account->is_active ? 'Active' : 'Inactive' }}
                                     </span>
                                 </td>
-                                <td class="staff-date">{{ $account->created_at?->format('M j, Y') ?? '—' }}</td>
+                                <td class="staff-date">{{ $account->created_at?->copy()->timezone('Asia/Manila')->format('M j, Y') ?? '—' }}</td>
                                 <td class="staff-actions">
                                     <a href="{{ route('admin.staff.edit', $account) }}">
                                         {{ $account->getKey() === $currentUserId ? 'Edit profile' : 'Edit' }}
