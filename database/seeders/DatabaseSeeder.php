@@ -28,7 +28,6 @@ class DatabaseSeeder extends Seeder
             $user->forceFill(['role' => $account['role']])->save();
         }
 
-        // Uncomment after the UI is ready to populate it with sample records:
-        // $this->call(SampleBarangayDataSeeder::class);
+        $this->call(SampleBarangayDataSeeder::class);
     }
 }

@@ -95,6 +95,8 @@ class ResidentController extends Controller
             return $resident;
         });
 
+        DashboardController::clearCache();
+
         return to_route('residents.show', $resident)
             ->with('success', 'Resident record created.');
     }
@@ -141,6 +143,8 @@ class ResidentController extends Controller
             Storage::disk('public')->delete($previousPhotoPath);
         }
 
+        DashboardController::clearCache();
+
         return to_route('residents.show', $resident)
             ->with('success', 'Resident record updated.');
     }
@@ -172,6 +176,8 @@ class ResidentController extends Controller
         if ($photoPath !== null) {
             Storage::disk('public')->delete($photoPath);
         }
+
+        DashboardController::clearCache();
 
         return to_route('residents.index')->with('success', 'Resident record deleted.');
     }

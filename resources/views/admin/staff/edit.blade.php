@@ -17,10 +17,6 @@
             </div>
         </section>
 
-        @if (session('error'))
-            <p class="staff-alert staff-alert-error" role="alert">{{ session('error') }}</p>
-        @endif
-
         <form class="staff-form" method="POST" action="{{ route('admin.staff.update', $staff) }}">
             @csrf
             @method('PUT')

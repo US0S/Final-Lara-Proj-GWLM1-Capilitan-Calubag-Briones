@@ -81,6 +81,8 @@ class StaffController extends Controller
             return $staff;
         });
 
+        DashboardController::clearCache();
+
         return to_route('admin.staff.index')
             ->with('success', "{$staff->name} was added as an active account.");
     }
@@ -131,6 +133,8 @@ class StaffController extends Controller
             $this->logAction($request, 'updated', $staff);
         });
 
+        DashboardController::clearCache();
+
         return to_route('admin.staff.index')
             ->with('success', "{$staff->name}'s account was updated.");
     }
@@ -165,6 +169,8 @@ class StaffController extends Controller
                 'description' => "Deleted account for {$name}.",
             ]);
         });
+
+        DashboardController::clearCache();
 
         return to_route('admin.staff.index')->with('success', "{$staff->name}'s account was deleted.");
     }

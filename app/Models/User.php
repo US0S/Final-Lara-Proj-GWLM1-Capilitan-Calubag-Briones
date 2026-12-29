@@ -75,4 +75,10 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     {
         return $this->hasMany(BlotterRecord::class, 'recorded_by');
     }
+
+    /** @return HasMany<StaffLog, $this> */
+    public function staffLogs(): HasMany
+    {
+        return $this->hasMany(StaffLog::class);
+    }
 }

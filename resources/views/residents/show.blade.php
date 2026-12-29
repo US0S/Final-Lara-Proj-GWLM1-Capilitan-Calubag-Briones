@@ -8,13 +8,6 @@
 @endpush
 
 @section('content')
-    @if (session('success'))
-        <p class="resident-alert resident-alert-success" role="status">{{ session('success') }}</p>
-    @endif
-    @if (session('error'))
-        <p class="resident-alert resident-alert-error" role="alert">{{ session('error') }}</p>
-    @endif
-
     <section class="resident-heading">
         <div>
             <p class="resident-eyebrow">{{ $resident->resident_code }}</p>
@@ -54,8 +47,8 @@
         </dl>
     </section>
 
-    @can('isAdmin')
-        <form class="resident-delete-record" method="POST" action="{{ route('residents.destroy', $resident) }}" data-delete-form>
+    @can('admin-only')
+        <form class="resident-delete-record" method="POST" action="{{ route('residents.destroy', $resident) }}" data-delete-confirm data-delete-label="{{ trim($resident->first_name.' '.$resident->last_name) }}">
             @csrf
             @method('DELETE')
             <button class="resident-button resident-button-danger" type="submit">Delete resident record</button>

@@ -13,13 +13,6 @@
 
 @section('content')
     @can('isAdmin')
-        @if (session('success'))
-            <p class="staff-alert staff-alert-success" role="status">{{ session('success') }}</p>
-        @endif
-        @if (session('error'))
-            <p class="staff-alert staff-alert-error" role="alert">{{ session('error') }}</p>
-        @endif
-
         <section class="staff-heading">
             <div>
                 <p class="staff-eyebrow">Personnel registry</p>
@@ -103,21 +96,7 @@
                     </tbody>
                 </table>
             </div>
-            <div class="staff-pagination">{{ $accounts->links() }}</div>
+            <div class="staff-pagination">{{ $accounts->links('partials.pagination') }}</div>
         </section>
-
-        <dialog class="staff-delete-dialog" data-delete-dialog aria-labelledby="staff-delete-title">
-            <form method="POST" action="" data-delete-form>
-                @csrf
-                @method('DELETE')
-                <p class="staff-eyebrow">Account removal</p>
-                <h2 id="staff-delete-title">Delete this account?</h2>
-                <p>This will permanently remove <strong data-delete-name></strong> and revoke its access.</p>
-                <div class="staff-dialog-actions">
-                    <button class="staff-button staff-button-secondary" type="button" data-delete-cancel>Cancel</button>
-                    <button class="staff-button staff-button-danger" type="submit">Delete account</button>
-                </div>
-            </form>
-        </dialog>
     @endcan
 @endsection

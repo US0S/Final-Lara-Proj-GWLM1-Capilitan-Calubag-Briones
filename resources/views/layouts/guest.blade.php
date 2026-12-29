@@ -11,6 +11,7 @@
 </head>
 <body class="flex min-h-screen items-center justify-center bg-slate-100 px-4 py-10 font-sans text-slate-800 antialiased">
     <main class="w-full max-w-md">
+    @sectionMissing('hide-brand')
         <a href="{{ route('login') }}" class="mb-6 flex items-center justify-center gap-3 text-center">
             <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-700 text-sm font-bold text-white">BR</span>
             <span class="text-left">
@@ -18,6 +19,7 @@
                 <span class="block text-xs text-slate-500">Records & Issuance System</span>
             </span>
         </a>
+    @endif
         <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
             <h1 class="mb-6 text-xl font-semibold text-slate-900">@yield('title')</h1>
             @if (session('status'))
